@@ -260,3 +260,4 @@ INSERT OR IGNORE INTO resources(resource_id) VALUES('c9da47df33e53f6e581f808f040
 INSERT OR IGNORE INTO resources(resource_id) VALUES('917a526c4a2d811e6ff291cb719a681f');
 INSERT OR IGNORE INTO resources(resource_id) VALUES('1cf7a6e7c554829c5e209844b85df42b');
 INSERT OR IGNORE INTO resources(resource_id) VALUES('3710f5a4f649380ea91654b81bdefe76');
+INSERT OR IGNORE INTO resources(resource_id) VALUES('6fa570122a3dbdcce1f640717f0aad06');

@@ -365,6 +365,15 @@ window.AIHTML_METADATA = {
     "updatedAt": "2026-11-14T10:40:09Z",
     "commit": "5e4bad39dab6438fb546b5367ef2a791d599cb15"
   },
+  "./三上3.2各种各样的运动_运动轨迹追踪器/": {
+    "id": "6fa570122a3dbdcce1f640717f0aad06",
+    "updatedAt": "2026-11-29T09:26:46Z",
+    "commit": "60598589c33cdfb65dd72922f5052a76065ad997",
+    "updateSummary": "恢复 v3.1.1 相机运动追踪器，支持普通/慢动作/延时拍摄、等间隔叠影、小红点识别和轨迹记录；原课程模拟课件保留。",
+    "teachingType": "数字工具",
+    "teachingTypeCommit": "60598589c33cdfb65dd72922f5052a76065ad997",
+    "feedbackPending": true
+  },
   "./三上3.3直线运动和曲线运动/": {
     "id": "d19b7b167fd1bc069786aef9d1d03de2",
     "updatedAt": "2026-11-14T10:11:41Z",
