@@ -643,8 +643,9 @@ window.AIHTML_METADATA = {
   },
   "./四上3.4乐器的声音变化/": {
     "id": "41b09ed14241858ff3382fe0dc7f9837",
-    "updatedAt": "2026-11-14T10:42:46Z",
-    "commit": "a3e66f5fcff7a9b47a6f78bc7d409e2a5f0e2db4"
+    "updatedAt": "2026-11-29T09:44:33Z",
+    "commit": "4dcbd8c0797d36ac082f6a3a1d90265788b76472",
+    "updateSummary": "三页改为左侧乐器、右侧控制台，新增编钟正侧双音与七孔骨笛指法演奏，可用同一句短谱比较。"
   },
   "./四上3.5设计我们的乐器/": {
     "id": "234b95242eee02a7c22156758211ce67",
