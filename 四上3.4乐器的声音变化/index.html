@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f3ed">
-<meta name="description" content="乐器的声音变化：操作吉他琴弦和排箫空气柱，让声音、有效振动部分、慢放与同刻度对照联动。单体离线互动课堂。">
+<meta name="theme-color" content="#40394e">
+<meta name="description" content="乐器的声音变化：操作吉他琴弦和排箫空气柱；比较振动，再用编钟和七孔骨笛试奏同一句旋律。单体离线互动课堂。">
+<meta name="lesson-version" content="1.1">
 <meta name="aihtml-level" content="1">
 <title>乐器的声音变化 · 互动实验室</title>
 <style>
@@ -18,36 +19,217 @@
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 
-<style id="unit-visual-theme-v1" data-unit="4-3">
-/* Unit visual system v1: interface-only; preserves original content and simulation colors. */
-:root{--uv-bg:#f0f1f8;--uv-surface:#ffffff;--uv-soft:#e9e8f7;--uv-ink:#252c4b;--uv-muted:#5e6683;--uv-line:#d5d7e9;--uv-accent:#6153aa;--uv-on:#ffffff;--uv-head:#222a49;--uv-headink:#f3f4ff;--uv-focus:#087f8c;}
-html,body{background:var(--uv-bg)!important}body{color:var(--uv-ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif!important;-webkit-font-smoothing:antialiased}
-body > header,body > .app > header,body > .shell > header,body > #app > header,body > .frame > header,body .app-header,body .topbar,body header.header{background:var(--uv-head)!important;color:var(--uv-headink)!important;border-color:var(--uv-line)!important;box-shadow:0 1px 0 var(--uv-line)!important}
-body .card,body .evidence,body .controls,body .sidebar,body .inspector,body .workbench,body .stage,body .arena,body .box,body .tools-pane,body .dialog,body .modal,body .dialog-card,body .sheet-dialog,body .help-dialog,body .pro-controls,body .meter-column,body .control-card{background:var(--uv-surface)!important;color:var(--uv-ink);border-color:var(--uv-line)!important;border-radius:16px}
-body button:not(.record-button):not(.record-btn):not(.stop-button):not(.mic-state):not(.scope-button):not(.enable-mic):not(.ear-route-step):not(.scene-part):not(.instrument-part):not(.warm):not(.green):not(.phone-pinch){border-color:var(--uv-line);border-radius:11px;background-color:var(--uv-surface);color:var(--uv-ink);font-family:inherit;touch-action:manipulation}
-body button.primary,body button.primary-btn,body button.primary-button,body button.ear-primary,body button.phone-primary,body nav button[aria-selected="true"],body nav button[aria-pressed="true"],body button.tab.active,body button.nav-btn.active,body nav button.active,body nav button[aria-current="page"]{background:var(--uv-accent)!important;color:var(--uv-on)!important;border-color:var(--uv-accent)!important}
-body button:focus-visible,body input:focus-visible,body select:focus-visible,body textarea:focus-visible,body a:focus-visible{outline:3px solid var(--uv-focus)!important;outline-offset:3px}
-body input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),body textarea,body select{background:var(--uv-surface);color:var(--uv-ink);border-color:var(--uv-line);border-radius:9px}
-body footer,body .app-footer,body .footer,body .page-foot{color:var(--uv-muted);border-color:var(--uv-line)}
-body .notice,body .callout,body .side-note,body .side-hint,body .note-question{background:var(--uv-soft);color:var(--uv-ink);border-color:var(--uv-accent)}
-body .muted,body .rail-title,body .section-heading,body .control-label,body .control-hint,body .side-title{color:var(--uv-muted)}
-@media(hover:hover){body button:not(.record-button):not(.record-btn):not(.stop-button):not(.mic-state):not(.scope-button):not(.enable-mic):not(.ear-route-step):not(.scene-part):not(.instrument-part):not(.warm):not(.green):not(.phone-pinch):not(:disabled):hover{border-color:var(--uv-accent)}}
-body header h1,body header .brand h1,body header .brand,body header .heading{color:var(--uv-headink)!important}body header .eyebrow,body header .subtitle,body header .sub,body header .chapter{color:#b9c5e5!important}
-body header nav button,body header .tools button,body header .header-actions button,body header .header-tools button,body header .utilities button{background:#303957;color:#e2e6f7;border-color:#53617f}
-body .control-card,body .control-set,body .evidence-note,body .control-rule{border-color:var(--uv-line)}body .entry,body .case{border-color:var(--uv-line)}
-@media print{html,body{background:white!important;color:black!important}body header,body footer{background:white!important;color:black!important;box-shadow:none!important}body header h1,body header .brand,body header .heading{color:black!important}}
+
+<style id="classroom-split-layout">
+/* This lesson owns its viewport: two work surfaces, naturally sized to the actual display. */
+:root{
+  --uv-bg:#f3f1f5;--uv-head:#40394e;--uv-ink:#282332;--uv-muted:#6c6475;
+  --uv-line:#ddd7e4;--uv-soft:#ece7f2;--uv-accent:#5132a5;--uv-focus:#ac3575;
+  --paper:var(--uv-bg);--ink:var(--uv-ink);--muted:var(--uv-muted);--line:var(--uv-line);--white:#fff;
+  --lab-gap:clamp(10px,1.15vw,24px);
+  --lab-columns:minmax(0,1fr) clamp(315px,29vw,500px);
+}
+html,body{background:var(--paper);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.app{width:100%;height:100vh;height:100dvh;min-height:0;max-width:2240px;padding:clamp(6px,1.25vh,16px) clamp(9px,1.3vw,28px) 0;gap:var(--lab-gap)}
+.header{flex:0 0 auto;min-height:66px;gap:clamp(8px,1.4vw,26px);padding:8px clamp(10px,1.3vw,24px);border:0;border-radius:14px;background:var(--uv-head);color:#fff}
+.brand{gap:10px}.brandmark{width:40px;height:40px;background:#6c5e86;border-radius:11px}.brandmark svg{width:28px}
+.brand h1{font-size:clamp(20px,1.8vw,32px);letter-spacing:.025em}.brand p{margin:3px 0 0;line-height:1.3;color:#e0d8e9;font-size:12px}
+.nav{margin:0 auto;background:#51495e;border-radius:10px;gap:2px;padding:4px}
+.nav button{font-size:clamp(15px,1.2vw,23px);padding:0 clamp(9px,1.15vw,19px);min-height:40px;border-radius:7px;color:#f0eaf7;background:transparent}
+.nav .num{font-size:.72em;opacity:.7;margin-right:5px;font-variant-numeric:tabular-nums}
+.nav button[aria-selected=true]{background:#fff;color:#4c3484;box-shadow:0 1px 3px #1e142644}
+.header .tool{color:#f7f3fa;background:transparent;border:1px solid transparent;min-width:42px;min-height:42px;font-size:15px}.header .tool:hover{background:#554b64}.header .tool.is-muted{color:#ffcaa2}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #ac3575;outline-offset:2px}
+.workshop{display:grid;flex:1;min-height:0;grid-template-columns:var(--lab-columns);grid-template-rows:minmax(0,1fr);gap:var(--lab-gap);padding:0}
+.arena,.controls{min-width:0;min-height:0;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 2px 6px #35264405}
+.arena{overflow:hidden}.arena-top{padding:clamp(12px,1.6vh,22px) clamp(14px,1.6vw,28px) 0}
+.arena-top h2{font-size:clamp(20px,1.9vw,34px);line-height:1.25;color:#332a40}.arena-top p{font-size:clamp(13px,1.05vw,19px)}
+.scene{min-height:0}.scene>svg{max-height:none}
+.scene-caption{padding:3px clamp(14px,1.6vw,28px) 8px;font-size:clamp(12px,.95vw,17px)}
+.evidence{flex:0 0 auto;padding:8px clamp(12px,1.4vw,24px) 5px;background:#f6f8fa}
+.evidence-head,.evidence-head strong{font-size:clamp(13px,1vw,18px)}.evidence-head span{font-size:clamp(12px,.9vw,16px)}
+.evidence svg{height:clamp(82px,13vh,165px);min-height:0}
+.controls{display:flex;flex-direction:column;gap:clamp(8px,1.12vh,15px);padding:clamp(11px,1.45vh,22px) clamp(12px,1.35vw,23px);overflow:auto;overscroll-behavior:contain}
+.control-heading{align-items:center;min-height:26px;padding:0}.control-heading::before{content:"控制台";font-weight:750;letter-spacing:.05em;font-size:clamp(18px,1.55vw,27px);line-height:1.3}
+.control-heading #controlKicker{display:none}.control-heading strong{color:#665d73;font-size:clamp(13px,1vw,17px);font-weight:550;letter-spacing:.015em}
+.view-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}.view-tools .pill{font-size:clamp(14px,1vw,18px);min-height:40px;padding:5px 8px;border:1px solid var(--line);color:#55486d;background:#fff}
+.view-tools .pill[aria-pressed=true]{background:#f0eaf9;color:#553f86;border-color:#c9bcdd}
+.control-set{gap:clamp(5px,.9vh,13px)}.control-row{padding:0 0 clamp(3px,.6vh,8px);border-color:#e9e4ec}
+.control-row label{font-size:clamp(15px,1.15vw,22px);line-height:1.35;margin:0}.control-row output{font-size:clamp(17px,1.25vw,24px)}
+.control-row input{height:clamp(24px,3vh,40px);touch-action:pan-y}
+.range-ends{font-size:clamp(11px,.84vw,15px);line-height:1.2;margin-top:0;color:#6f6579}
+.pipe-tip{padding:2px 0 3px;margin:0;line-height:1.6;font-size:clamp(14px,1.05vw,19px)}
+.play-area .play-button{min-height:clamp(41px,5.5vh,60px);font-size:clamp(17px,1.3vw,24px);background:#55389b;box-shadow:none}.play-area .play-button:hover{background:#462d83}
+.sound-note{color:#6e6576;margin:2px 0 0;line-height:1.3;font-size:clamp(11px,.87vw,16px)}
+.compare-box{margin-top:auto;padding:0}
+.save-button{min-height:44px;border-color:#a89bb9;color:#514163;background:#faf8fc}
+.comparison{padding:8px 10px;border-color:#e5d6c5;background:#fffaf5}
+.comparison-header{min-height:24px}.comparison-header button{min-height:27px;padding:2px 6px;font-size:13px}
+.compare-values{margin:0}.compare-values strong{font-size:clamp(19px,1.5vw,28px)}.diff{min-height:0;margin:3px 0 5px;font-size:clamp(12px,.93vw,17px)}
+.compare-actions button{min-height:36px;padding:4px 7px;font-size:clamp(13px,1vw,17px)}
+.secondary-save{min-height:28px;margin-top:2px;font-size:clamp(12px,.91vw,16px)}
+.footer{min-height:25px;flex:0 0 auto;margin-top:calc(-.62 * var(--lab-gap));color:#6c6475}.footer button{color:#695e78;min-height:25px}.footer .stamp{opacity:.7}
+.modal a.play-button{color:#fff}.modal-backdrop{z-index:40}
+@media (min-width:1550px) and (min-height:900px){
+  .header{min-height:76px}.nav button,.header .tool{min-height:48px}.control-set{gap:16px}
+  .view-tools .pill,.compare-actions button{min-height:44px}.compare-box #referenceMeta{font-size:15px!important}
+  .comparison{padding:12px 16px}.secondary-save{min-height:34px}
+}
+@media (min-width:701px) and (max-height:820px){
+  .app{--lab-gap:10px}.header{min-height:58px;padding-top:5px;padding-bottom:5px}.controls{gap:7px;padding-top:10px;padding-bottom:10px}
+  .control-row{padding-bottom:3px}.control-set{gap:5px}.control-row input{height:25px}.range-ends{font-size:11px}
+  .comparison-header{min-height:20px}.comparison-header button{min-height:24px}.compare-actions button{min-height:34px}
+  .compare-box .secondary-save{min-height:25px}.compare-box #referenceMeta{margin:1px 0 2px!important}
+}
+@media (max-width:1100px){.header .tool-label{display:none}.brandmark{display:none}.brand h1{font-size:21px}.header-tools{gap:2px}.nav button{padding:0 10px}}
+@media (max-width:900px){:root{--lab-columns:minmax(0,1fr) minmax(283px,33%)}.nav .num{display:none}.header{gap:6px}.brand p{font-size:11px}.arena-top{padding-left:13px}.controls{padding-left:11px;padding-right:11px}.view-tools .pill{min-height:37px}.scene-caption{gap:3px 10px}.evidence-head{flex-wrap:wrap;gap:1px 8px}}
+/* A display at 125–150% OS scaling is also a landscape classroom surface. */
+@media (min-width:701px) and (max-height:660px){
+  .app{--lab-gap:6px;padding:4px 7px 0}.header{min-height:47px;padding:3px 9px;border-radius:10px}.brand h1{font-size:19px}.brandmark,.brand p,.nav .num{display:none}.nav button{min-height:33px;font-size:14px}.header .tool{min-height:34px}
+  .arena-top{padding:8px 14px 0}.arena-top h2{font-size:19px}.arena-top p{font-size:12px;margin:2px 0 0}
+  .scene-caption{font-size:11px;padding:0 12px 4px}.evidence{padding:4px 10px 2px}.evidence svg{height:clamp(45px,12vh,78px)}
+  .controls{gap:5px;padding:7px 9px}.control-heading{min-height:21px}.control-heading::before{font-size:16px}.control-heading strong{font-size:12px}
+  .view-tools .pill{min-height:31px;padding:3px 5px;font-size:13px}
+  .control-set{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+  .control-row{border-bottom:0;min-width:0}.control-row label{display:block;font-size:13px;line-height:1.3}.control-row output{margin-left:4px;font-size:14px}.control-row output small{font-size:11px;margin-left:2px}
+  .control-row input{height:23px}.range-ends{font-size:10px}.play-area .play-button{min-height:33px;font-size:15px}.sound-note{font-size:10px}
+  .comparison{padding:4px 7px}.comparison-header{font-size:12px}.compare-values strong{font-size:18px}.compare-box #referenceMeta{font-size:10px!important;line-height:1.1!important}
+  .diff{margin:2px 0;font-size:11px}.compare-actions button{min-height:27px;font-size:12px}.compare-box .secondary-save{min-height:20px;font-size:11px}.footer,.footer button{min-height:20px;font-size:11px}
+}
+@media (max-width:700px), (max-width:900px) and (orientation:portrait){
+  :root{--lab-columns:minmax(0,1fr);--lab-gap:10px}
+  .app{height:auto;min-height:100vh;min-height:100dvh;gap:10px;padding:8px}
+  .header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;padding:7px 9px}.brand p,.brandmark{display:none}
+  .header .brand h1{font-size:20px}.header-tools{grid-row:1;grid-column:2}.header .tool{min-width:36px;min-height:36px}
+  .nav{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;width:100%}.nav .num{display:none}.nav button{min-width:0;min-height:39px;padding:4px;font-size:clamp(13px,3.5vw,17px)}
+  .workshop{grid-template-rows:auto auto}.arena,.controls{border-radius:13px}.arena-top{padding:12px 14px 2px}.arena-top h2{font-size:20px}.arena-top p{font-size:13px}
+  .scene{flex:none;aspect-ratio:960/425;width:100%;min-height:0}.scene-caption{font-size:11px}.evidence{padding:7px 10px}.evidence svg{height:auto;aspect-ratio:900/126}
+  .evidence-head{align-items:baseline;flex-wrap:wrap;gap:2px 6px}.evidence-head span{font-size:11px}.controls{padding:13px;gap:10px;overflow:visible}
+  .control-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.control-row label{font-size:15px}.control-row output{font-size:16px}.control-row output small{font-size:11px}
+  .pipe-tip{display:none}.compare-box{margin-top:0}.footer{margin:0}.footer>span:first-child{display:none}
+}
+@media(max-width:400px){.control-row label{flex-wrap:wrap;column-gap:4px;row-gap:0}}
+
+/* Keep the new stage and the existing experiments on the same viewport grid.
+   More specific than the instrument skin; no fixed canvas or transform. */
+.app > #perform-page:not([hidden]){
+  display:grid;flex:1 1 0%;align-self:stretch;width:auto;min-width:0;min-height:0;
+  grid-template-columns:var(--lab-columns);grid-template-rows:minmax(0,1fr);gap:var(--lab-gap);
+}
+.app > #perform-page > .pf-panel{
+  min-width:0;min-height:0;overflow-x:hidden;overflow-y:auto;
+  justify-content:flex-start;overscroll-behavior:contain;
+}
+@media(max-width:700px),(max-width:900px) and (orientation:portrait){
+  .app > #perform-page:not([hidden]){flex:0 0 auto;height:auto;grid-template-rows:auto auto}
+  .app > #perform-page > .pf-panel{overflow:visible}
+}
+
 </style>
-<style id="classroom-fixed-frame">html{width:100%;height:100%;overflow:hidden!important}body{position:absolute!important;width:1600px!important;height:900px!important;min-height:900px!important;margin:0!important;overflow:hidden!important;transform-origin:0 0!important}body>.shell,body>.app,body>#app{width:1600px!important;height:900px!important;min-height:900px!important;max-width:none!important;margin:0!important}.phone-controls{overflow:visible!important}.phone-controls .phone-button{min-height:43px;font-size:18px}.phone-controls{gap:12px;padding:16px}.phone-primary{min-height:50px!important} @media print{body{position:static!important;transform:none!important;left:0!important;top:0!important;height:auto!important;overflow:visible!important}}</style></head>
+<style>
+#perform-page,#perform-page *{box-sizing:border-box}
+#perform-page[hidden],#perform-page [hidden]{display:none!important}
+#perform-page{
+ --pf-bg:#122e2d;--pf-gold:#e7c77c;--pf-ink:#203c3b;--pf-blue:#1b64a6;
+ color:var(--pf-ink);display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:var(--lab-columns,minmax(0,2.12fr) minmax(270px,.88fr));flex:1;
+ gap:var(--lab-gap,clamp(12px,1.25vw,22px));width:100%;min-height:0;align-self:stretch;
+}
+#perform-page button{font:inherit;cursor:pointer;touch-action:manipulation}
+#perform-page button:focus-visible,#perform-page [role=button]:focus-visible{outline:3px solid #e8a942;outline-offset:2px}
+.pf-stage,.pf-panel{border:1px solid #dcd9cd;border-radius:19px;overflow:hidden;min-width:0}
+.pf-stage{position:relative;color:#fcf5e6;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ background:radial-gradient(ellipse at 50% 48%,#284943 0,#183733 46%,#102d2c 83%);isolation:isolate}
+.pf-top{padding:clamp(18px,1.8vw,30px) clamp(20px,2.3vw,40px) 0;z-index:1}
+.pf-kicker,.pf-panel-label{font:600 11px/1.3 system-ui,sans-serif;letter-spacing:.16em;color:#d3b675}
+.pf-header-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+#perform-page h2,#perform-page h3,#perform-page p{margin:0}
+#perform-page .pf-header-row h2{font-size:clamp(25px,2.5vw,39px);color:#faf8e9;line-height:1.3;letter-spacing:.04em;font-family:Georgia,'Songti SC','SimSun',serif}
+.pf-counter{flex:none;font:600 12px/1 sans-serif;border:1px solid #6f8070;border-radius:20px;padding:7px 11px;color:#d8d5b6}
+#perform-page .pf-tip{color:#d5e0d2;font-size:clamp(13px,1.15vw,17px);margin-top:7px}
+.pf-art{min-height:0;position:relative;display:grid;align-items:center}
+.pf-art svg{display:block;width:100%;height:100%;min-height:0;max-height:450px;overflow:visible;user-select:none;touch-action:manipulation}
+.pf-art [role=button]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-art .pf-hit{fill:#000;fill-opacity:0;pointer-events:all}
+.pf-art .pf-chosen .pf-mark{fill:#fceab4;font-weight:800}
+.pf-art .pf-chosen .pf-mark-back{fill:#496658;stroke:#a89f6f}
+.pf-art .pf-mark,.pf-art .pf-mark-back,.pf-art .pf-hole-state{pointer-events:none}
+.pf-art .pf-swing{transform-box:fill-box;transform-origin:50% 0}
+.pf-art .pf-note-hit .pf-swing{animation:pf-strike .48s ease-out}
+.pf-art .pf-note-hit .pf-bell-echo{animation:pf-echo .52s ease-out}
+@keyframes pf-strike{0%{transform:rotate(0deg)}18%{transform:rotate(2.8deg)}45%{transform:rotate(-1.8deg)}72%{transform:rotate(.7deg)}100%{transform:rotate(0deg)}}
+@keyframes pf-echo{0%{opacity:.75}100%{opacity:0}}
+.pf-art .pf-inhale{opacity:.21;transition:opacity .16s}
+.pf-art .pf-blowing .pf-inhale{opacity:1}
+.pf-art .pf-blowing .pf-stream{animation:pf-breath .85s linear infinite}
+@keyframes pf-breath{to{stroke-dashoffset:-36}}
+.pf-foot{display:flex;align-items:end;justify-content:space-between;gap:10px;padding:10px clamp(20px,2.3vw,40px) clamp(17px,1.6vw,25px);color:#e7ede1}
+.pf-foot-label{font-size:13px;color:#aec1b3;display:block;margin-bottom:3px}
+#pf-note{font-size:clamp(21px,1.9vw,30px);font-weight:700;color:#f3da97}
+#pf-freq{color:#d1dfd4;font:500 15px/1.3 system-ui,sans-serif;margin-left:9px;white-space:nowrap}
+.pf-legend{font-size:13px;color:#c6d4c5;text-align:right;line-height:1.55}
+.pf-panel{min-height:0;overflow:auto;overscroll-behavior:contain;background:#fffcf5;display:flex;flex-direction:column;justify-content:center;padding:clamp(15px,1.65vw,27px);gap:clamp(12px,2.4vh,24px)}
+.pf-panel-label{color:#738077;font-size:11px}
+#perform-page .pf-panel h3{font-size:clamp(20px,1.8vw,29px);margin-top:3px;line-height:1.3}
+.pf-switch{display:flex;gap:5px;background:#eaece3;padding:4px;border-radius:12px}
+#perform-page .pf-switch button{border:0;background:transparent;color:#53615d;border-radius:9px;min-height:41px;flex:1;font-weight:700}
+#perform-page .pf-switch button[aria-pressed=true]{background:#234d46;color:white;box-shadow:0 2px 4px #12302d22}
+#perform-page .pf-section-title{display:block;font-weight:700;font-size:16px;color:#29403d}
+.pf-strike-mode{background:#f1ecdd}.pf-strike-mode button[aria-pressed=true]{background:#766540!important}.pf-keys{margin-top:9px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#perform-page .pf-key{min-height:39px;border-radius:8px;background:#fffef9;border:1px solid #d4d8ce;color:#34483f;font:700 21px/1.05 Georgia,serif}
+#perform-page .pf-key[aria-pressed=true]{color:#254e43;background:#ecf0dd;border:2px solid #4b7963}
+#perform-page .pf-action{width:100%;min-height:43px;border:0;border-radius:9px;color:white;font-weight:700;background:#2b6256;user-select:none}
+#perform-page .pf-action[aria-pressed=true]{background:#12493f;box-shadow:inset 0 0 0 2px #e8ca78}
+.pf-practice{border-top:1px solid #dcded1;padding-top:clamp(10px,1.7vh,18px)}
+.pf-seqbar{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#perform-page .pf-demo{color:#2e6558;background:#eff3e9;border:1px solid #cdd7c7;border-radius:8px;min-height:35px;padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.pf-score{margin-top:9px;display:flex;gap:3px;align-items:center;justify-content:space-between}
+.pf-score span{font:700 clamp(19px,1.6vw,25px)/1.28 Georgia,serif;color:#426459;flex:1;text-align:center;border-radius:5px}
+.pf-score span.pf-sep{border-right:1px solid #c8d0bf;border-radius:0}
+.pf-score span.pf-beat{background:#2e6757;color:white}
+#perform-page .pf-model{color:#5b685f;line-height:1.5;font-size:clamp(12px,1vw,14px)}
+#perform-page .pf-hint{color:#59675f;font-size:12px;line-height:1.4;margin-top:6px}
+@media(min-width:851px) and (max-height:730px){
+ .pf-panel{gap:10px;padding:14px 17px}.pf-top{padding-top:15px}.pf-foot{padding-bottom:13px}
+ #perform-page .pf-key{min-height:34px}.pf-keys{margin-top:6px}.pf-practice{padding-top:9px}
+}
+@media(min-width:701px) and (max-height:650px){
+ .pf-panel{gap:6px;padding:9px 12px;justify-content:flex-start}.pf-panel-label{display:none}
+ #perform-page .pf-panel h3{font-size:19px;margin:0}.pf-switch{padding:3px}
+ #perform-page .pf-switch button{min-height:31px;font-size:14px}.pf-top{padding:12px 18px 0}
+ #perform-page .pf-tip{font-size:12px;margin-top:4px}#perform-page .pf-header-row h2{font-size:25px}.pf-foot{padding:5px 18px 10px}.pf-counter{padding:5px 9px}
+ .pf-keys{gap:4px;margin-top:4px}#perform-page .pf-key{min-height:29px;font-size:18px}
+ #perform-page .pf-section-title{font-size:14px}#perform-page .pf-action{min-height:33px}
+ .pf-practice{padding-top:7px}.pf-score{margin-top:4px}#perform-page .pf-demo{min-height:28px}
+ #perform-page .pf-hint,#perform-page .pf-model{font-size:11px}#perform-page .pf-hint{margin-top:3px}
+}
+@media(max-width:700px),(max-width:900px) and (orientation:portrait){
+ #perform-page{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:10px}
+ .pf-stage{min-height:clamp(310px,45vh,550px)}.pf-art{min-height:185px}
+ .pf-panel{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;align-items:start;padding:17px}
+ .pf-panel-head{grid-column:1/-1;display:flex;align-items:center;gap:12px}.pf-panel-label{display:none}
+ .pf-switch{min-width:0}.pf-foot{padding-top:0}.pf-practice{border:0;padding-top:0}
+ #perform-page .pf-action{min-height:44px}#perform-page .pf-model{grid-column:1/-1}
+}
+@media(max-width:550px) and (orientation:portrait){
+ .pf-art svg{height:auto}.pf-stage{min-height:275px}.pf-art{min-height:150px}
+ .pf-panel{display:flex;gap:13px}.pf-keys{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+ #perform-page .pf-key{font-size:18px;min-height:39px}.pf-legend{font-size:11px}
+ .pf-header-row{margin-top:3px}.pf-foot{padding-bottom:13px}.pf-top{padding-top:14px}
+}
+@media(prefers-reduced-motion:reduce){#perform-page *,#perform-page *::after{animation:none!important;transition:none!important}}
+</style>
+<style>[hidden],#app [hidden]{display:none!important}</style>
+</head>
 <body>
 <div class="app" id="app">
   <header class="header">
     <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 16v1M10 8v16M16 4v24M22 10v12M28 15v2"/></svg></span><div><h1>乐器的声音变化</h1><p>声音实验室 · 四上 3.4</p></div></div>
-    <nav class="nav" role="tablist" aria-label="选择乐器"><button id="tab-guitar" role="tab" aria-selected="true" aria-controls="workshop" data-page="guitar"><span class="num">01</span>吉他的弦</button><button id="tab-pipe" role="tab" aria-selected="false" aria-controls="workshop" data-page="pipe"><span class="num">02</span>排箫的管</button></nav>
+    <nav class="nav" role="tablist" aria-label="切换乐器探究与演奏"><button id="tab-guitar" role="tab" aria-selected="true" aria-controls="workshop" data-page="guitar"><span class="num">01</span>吉他的弦</button><button id="tab-pipe" role="tab" aria-selected="false" aria-controls="workshop" data-page="pipe"><span class="num">02</span>排箫的管</button><button id="tab-perform" role="tab" aria-selected="false" aria-controls="perform-page" data-page="perform"><span class="num">03</span>编钟与骨笛</button></nav>
     <div class="header-tools"><button class="tool" id="soundToggle" aria-label="关闭声音" aria-pressed="true" title="声音开关"><svg id="soundIcon" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8q5 4 0 8M19 4q9 8 0 16"/></svg><span class="tool-label">声音</span></button><button class="tool" id="reset" aria-label="复位当前乐器" title="复位当前乐器"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg><span class="tool-label">复位</span></button><button class="tool" id="fullscreen" aria-label="全屏显示" title="全屏"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   </header>
   <main class="workshop" id="workshop" role="tabpanel" aria-labelledby="tab-guitar">
     <section class="arena" aria-label="乐器观察区">
-      <div class="arena-top"><div><h2 id="sceneTitle">拨动一根弦，听见什么？</h2><p id="sceneHint">点选琴弦 · 拖动按压点 · 拨弦试听</p></div><div class="view-tools"><button class="pill" id="modelToggle" aria-pressed="true">慢放透视：开</button><button class="pill" id="pause" aria-pressed="false">暂停慢放</button></div></div>
+      <div class="arena-top"><div><h2 id="sceneTitle">拨动一根弦，听见什么？</h2><p id="sceneHint">点选琴弦 · 拖动按压点 · 拨弦试听</p></div></div>
       <div class="scene" id="scene">
         <svg id="guitarSvg" viewBox="0 0 1000 430" role="group" aria-label="可操作的六弦吉他，拖动按压点改变有效振动长度，拖动琴弦后松开可拨弦">
           <defs>
@@ -113,6 +295,7 @@ body .control-card,body .control-set,body .evidence-note,body .control-rule{bord
     </section>
     <aside class="controls" aria-label="变量控制和比较">
       <div class="control-heading"><span id="controlKicker">GUITAR / 弦</span><strong id="controlTitle">一次只改变一个量</strong></div>
+      <div class="view-tools"><button class="pill" id="modelToggle" aria-pressed="true">慢放透视：开</button><button class="pill" id="pause" aria-pressed="false">暂停慢放</button></div>
       <div class="control-set" id="guitarControls">
         <div class="control-row"><label for="stringSelect">琴弦粗细 <output id="stringValue">3号弦</output></label><input id="stringSelect" type="range" min="0" max="5" step="1" value="2" aria-label="选择琴弦粗细"><div class="range-ends"><span>1号 · 细</span><span>6号 · 粗</span></div></div>
         <div class="control-row"><label for="stringLength">有效振动长度 <output id="lengthValue">65<small>cm</small></output></label><input id="stringLength" type="range" min="32.5" max="65" step="0.5" value="65" aria-label="琴弦有效振动长度，厘米"><div class="range-ends"><span>短</span><span>长</span></div></div>
@@ -128,10 +311,31 @@ body .control-card,body .control-set,body .evidence-note,body .control-rule{bord
       <div class="compare-box"><button class="save-button" id="saveReference">＋ 保留当前，做一次对照</button><div class="comparison" id="comparison" hidden><div class="comparison-header"><span>已保留条件 A</span><button id="clearReference">清除</button></div><p id="referenceMeta" style="font-size:12px;line-height:1.4;color:#947759;margin:2px 0 5px"></p><div class="compare-values"><div><span>A</span> <strong class="ref-color" id="referenceFrequency">—</strong> <span>Hz</span></div><span>→</span><div><span>B</span> <strong class="now-color" id="currentFrequency">—</strong> <span>Hz</span></div></div><p class="diff" id="differenceText">改变一个量，比较声音与轨迹。</p><div class="compare-actions"><button class="compare-play" id="compareSounds">A → B 试听</button><button id="exportComparison">保存对照图</button></div><button class="secondary-save" id="replaceReference">用当前条件更新 A</button></div></div>
     </aside>
   </main>
+
+<section id="perform-page" role="tabpanel" aria-labelledby="tab-perform" hidden aria-label="古乐演奏台">
+ <div class="pf-stage">
+  <div class="pf-top">
+   <div class="pf-kicker">古 乐 演 奏 台　/　SOUND STUDIO</div>
+   <div class="pf-header-row"><h2 id="pf-title">敲响一组编钟</h2><span class="pf-counter" id="pf-count">八枚钟</span></div>
+   <p class="pf-tip" id="pf-tip">从大钟敲到小钟，听一听声音怎样变化。</p>
+  </div>
+  <div class="pf-art" id="pf-art"></div>
+  <div class="pf-foot"><div><span class="pf-foot-label">所选的音</span><strong id="pf-note">1 · do</strong><span id="pf-freq">262 Hz</span></div><div class="pf-legend" id="pf-legend">低音 ← 从左到右 → 高音</div></div>
+ </div>
+ <aside class="pf-panel" aria-label="演奏控制台">
+  <div class="pf-panel-head"><span class="pf-panel-label">PLAY DESK　/　03</span><h3>演奏控制台</h3></div>
+  <div class="pf-switch" aria-label="选择乐器"><button type="button" id="pf-bell" aria-pressed="true">编钟</button><button type="button" id="pf-flute" aria-pressed="false">骨笛</button></div>
+  <div class="pf-switch pf-strike-mode" id="pf-strike-mode" aria-label="选择钟的敲击位置"><button type="button" id="pf-front" aria-pressed="true">敲正面</button><button type="button" id="pf-side" aria-pressed="false">敲侧面</button></div>
+  <div><span class="pf-section-title" id="pf-key-label">敲哪一枚钟？</span><div class="pf-keys" id="pf-keys"></div><p class="pf-hint" id="pf-key-hint">也可以用键盘 1–8 演奏。</p></div>
+  <button type="button" class="pf-action" id="pf-blow" hidden aria-pressed="false">按住吹奏</button>
+  <div class="pf-practice"><div class="pf-seqbar"><span class="pf-section-title">同一句，换乐器</span><button type="button" class="pf-demo" id="pf-demo">▷ 听示范</button></div><div class="pf-score" id="pf-score" aria-label="短句：1、2、3、5，5、3、2、1"></div></div>
+  <p class="pf-model" id="pf-model">正面和侧面能敲出不同的音。此处统一相差小三度，为教学合成音。</p>
+ </aside>
+</section>
   <footer class="footer"><span>模型帮助解释，真实乐器用来探究。</span><span><button id="modelInfo">模型说明与来源</button><span>离线可用</span></span><span class="stamp" aria-hidden="true">mutiw</span></footer>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<div class="modal-backdrop" id="infoModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="infoTitle"><div class="modal-head"><h2 id="infoTitle">这是怎样的模型？</h2><button class="modal-close" id="closeInfo" aria-label="关闭说明">×</button></div><p>本页辅助观察真实实验中难以看清的振动；轨迹、频率和长度都是<strong>模型计算</strong>，不是麦克风测量，也不能用来独立验证模型预设的规律。</p><h3>吉他：控制变量的六弦模型</h3><p>六根弦采用相同材质，基准张力相同；仅改变粗细时，长度、张力和拨动幅度保持不变。它不复制真实吉他的材料组合与标准定弦。按压点到琴桥是本模型的有效振动段。</p><p>弦基频 f = (1/2L)√(T/μ)。模型密度为1150 kg/m³，基准张力为45 N，直径依次为0.50、0.60、0.72、0.86、1.03、1.24 mm。拨动幅度不改变基频，是小振幅条件下的简化。</p><h3>排箫：一端开口、一端封闭</h3><p>声音来自空气柱的振动。空气质点在原位置附近沿管轴往复，管口的位移较大、封闭管底的位移为零；吹气喷流仅在管口附近示意，不贯穿封底的管子。</p><p>基频 f = 343/(4L)，L以米计；忽略端部修正，不作为制作乐器的精确下料尺寸。同一基音状态下，气息只改变振幅；真实吹奏过强可能改变音高或激发更高的共振。</p><h3>声音、慢放与对照</h3><p>声音为合成示意音色，保持模型音高；画面统一按1/120速度循环慢放，并放大位移，不演示振幅衰减。轨迹只画基频分量，横轴均为10毫秒，纵向刻度一致。不同乐器的示意振幅不能直接当作同样的响度。</p><p>暂停只暂停慢放并停止声音；复位恢复当前乐器参数并清除本页对照。页面不请求麦克风、不上传数据。声音需浏览器支持Web Audio，首次点击后启用；静音状态仍可观察模型。</p><h3>依据</h3><p>本项目所附教科版四上教材第67—69页、《教师用书》本课，以及 <a href="https://www.phys.unsw.edu.au/jw/strings.html" target="_blank" rel="noopener">UNSW弦振动资料</a>、<a href="https://www.phys.unsw.edu.au/jw/flutes.v.clarinets.html" target="_blank" rel="noopener">UNSW开闭管资料</a>、<a href="https://www.phys.unsw.edu.au/music/people/publications/Fletcher2005.pdf" target="_blank" rel="noopener">Fletcher（2005）排箫声学研究</a>。来源链接需要联网，课件本身可离线运行。</p></section></div>
+<div class="modal-backdrop" id="infoModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="infoTitle"><div class="modal-head"><h2 id="infoTitle">这是怎样的模型？</h2><button class="modal-close" id="closeInfo" aria-label="关闭说明">×</button></div><p>本页辅助观察真实实验中难以看清的振动；轨迹、频率和长度都是<strong>模型计算</strong>，不是麦克风测量，也不能用来独立验证模型预设的规律。</p><h3>吉他：控制变量的六弦模型</h3><p>六根弦采用相同材质，基准张力相同；仅改变粗细时，长度、张力和拨动幅度保持不变。它不复制真实吉他的材料组合与标准定弦。按压点到琴桥是本模型的有效振动段。</p><p>弦基频 f = (1/2L)√(T/μ)。模型密度为1150 kg/m³，基准张力为45 N，直径依次为0.50、0.60、0.72、0.86、1.03、1.24 mm。拨动幅度不改变基频，是小振幅条件下的简化。</p><h3>排箫：一端开口、一端封闭</h3><p>声音来自空气柱的振动。空气质点在原位置附近沿管轴往复，管口的位移较大、封闭管底的位移为零；吹气喷流仅在管口附近示意，不贯穿封底的管子。</p><p>基频 f = 343/(4L)，L以米计；忽略端部修正，不作为制作乐器的精确下料尺寸。同一基音状态下，气息只改变振幅；真实吹奏过强可能改变音高或激发更高的共振。</p><h3>声音、慢放与对照</h3><p>声音为合成示意音色，保持模型音高；画面统一按1/120速度循环慢放，并放大位移，不演示振幅衰减。轨迹只画基频分量，横轴均为10毫秒，纵向刻度一致。不同乐器的示意振幅不能直接当作同样的响度。</p><p>暂停只暂停慢放并停止声音；复位恢复当前乐器参数并清除本页对照。页面不请求麦克风、不上传数据。声音需浏览器支持Web Audio，首次点击后启用；静音状态仍可观察模型。</p><h3>编钟与骨笛：两种方法演奏同一句</h3><p>教材第69页展示贾湖骨笛和曾侯乙编钟。曾侯乙编钟的一口钟，在正鼓和侧鼓可敲出不同的音；河南博物院所藏的这支骨笛有七个音孔。演奏台用简化的八钟和七孔笛练习：钟音和指法映射采用现代音阶，声音由浏览器合成，不是对馆藏文物的原声、定音或古代乐曲的复原。</p><p><a href="https://www.hbww.org.cn/hhfz70n/p/9134.html" target="_blank" rel="noopener">湖北省博物馆：编钟的一钟双音</a>　<a href="https://www.chnmus.net/ch/collection/treasure/details.html?id=508164979145447651" target="_blank" rel="noopener">河南博物院：贾湖骨笛</a></p><h3>依据</h3><p>本项目所附教科版四上教材第67—69页、《教师用书》本课，以及 <a href="https://www.phys.unsw.edu.au/jw/strings.html" target="_blank" rel="noopener">UNSW弦振动资料</a>、<a href="https://www.phys.unsw.edu.au/jw/flutes.v.clarinets.html" target="_blank" rel="noopener">UNSW开闭管资料</a>、<a href="https://www.phys.unsw.edu.au/music/people/publications/Fletcher2005.pdf" target="_blank" rel="noopener">Fletcher（2005）排箫声学研究</a>。来源链接需要联网，课件本身可离线运行。</p></section></div>
 <div class="modal-backdrop" id="exportModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="exportTitle" style="max-width:1000px"><div class="modal-head"><h2 id="exportTitle">本次模型对照</h2><button class="modal-close" id="closeExport" aria-label="关闭对照图">×</button></div><img id="exportPreview" alt="当前两组条件与同刻度振动轨迹的模型对照图" style="width:100%;display:block;border:1px solid #dbe1e5;margin:15px 0;border-radius:8px"><a id="exportDownload" class="play-button" style="text-decoration:none;max-width:290px;margin:12px auto" href="#" download>下载 SVG 对照图</a><p style="text-align:center">对照图可在浏览器中打开、缩放或打印。</p></section></div>
 <script>
 /*
@@ -558,7 +762,16 @@ body .control-card,body .control-set,body .evidence-note,body .control-rule{bord
   function updateTrace(){var s=snapshot(),ref=getReference();attr($('nowTrace'),'d',tracePath(s,33));text('nowTraceTitle',ref?'当前 B':'当前');text('nowTraceHz',Math.round(frequency(s))+' Hz');text('currentFrequency',Math.round(frequency(s)));text('referenceFrequency',ref?Math.round(frequency(ref)):'—');$('tracePlaceholder').style.display=ref?'none':'';text('refTraceHz',ref?Math.round(frequency(ref))+' Hz':'尚未保留');attr($('refTrace'),'d',ref?tracePath(ref,82):'');$('saveReference').hidden=!!ref;$('comparison').hidden=!ref;if(ref){text('differenceText',difference(s,ref));text('referenceMeta',ref.type==='guitar'?(ref.string+1)+'号弦 · '+number(ref.length)+' cm · '+(ref.tension/100).toFixed(2)+'× · 幅度'+ref.power+'%':(ref.selected+1)+'号管 · '+number(ref.length)+' cm · 气息'+ref.power+'%');}}
   function difference(a,b){var changes=[];if(a.type==='guitar'){if(a.string!==b.string){changes.push('琴弦粗细');}if(Math.abs(a.length-b.length)>.04){changes.push('有效长度');}if(a.tension!==b.tension){changes.push('松紧');}}else{if(Math.abs(a.length-b.length)>.04){changes.push('空气柱长度');}}if(a.power!==b.power){changes.push(a.type==='guitar'?'拨动幅度':'气息');}if(!changes.length){return 'A、B条件相同。改变一个量，再比较。';}if(changes.length===1){return '只改变了'+changes[0]+'。声音和轨迹有何变化？';}return '同时改变了'+changes.length+'项：'+changes.join('、')+'。';}
   function updateAll(rebuild){if(state.page==='guitar'){updateGuitar();}else{updatePipes(rebuild!==false);}updateTrace();updatePause();}
-  function setPage(page){if(state.page===page){return;}cancelComparison();state.drag=null;state.page=page;state.motion=false;state.phase=0;state.paused=false;var g=page==='guitar';setHidden('guitarSvg',!g);setHidden('pipeSvg',g);$('guitarControls').hidden=!g;$('pipeControls').hidden=g;$('pipeTip').hidden=g;attr($('tab-guitar'),'aria-selected',g?'true':'false');attr($('tab-pipe'),'aria-selected',g?'false':'true');attr($('workshop'),'aria-labelledby',g?'tab-guitar':'tab-pipe');text('sceneTitle',g?'拨动一根弦，听见什么？':'看不见的空气，怎样发声？');text('sceneHint',g?'点选琴弦 · 拖动按压点 · 拨弦试听':'点选管口试听 · 拖动右侧管底改变长度');text('controlKicker',g?'GUITAR / 弦':'PANPIPES / 管');text('controlTitle','一次只改变一个量');text('playText',g?'拨弦试听':'吹奏试听');text('modelShort',g?'同材质琴弦模型 · 非真实吉他定弦':'封底管模型 · 数字为近似空气柱长（cm）');updateAll(true);}
+  function setPage(page){
+    if(state.page===page){return;}
+    cancelComparison();state.drag=null;state.motion=false;state.phase=0;state.paused=false;
+    if(state.page==='perform'){window.PerformanceLab.leave();}
+    state.page=page;
+    var concert=page==='perform',g=page==='guitar';
+    setHidden('workshop',concert);setHidden('perform-page',!concert);
+    ['guitar','pipe','perform'].forEach(function(k){var btn=$('tab-'+k);attr(btn,'aria-selected',k===page?'true':'false');btn.tabIndex=k===page?0:-1;});
+    if(concert){window.PerformanceLab.setMuted(!!(window.LessonAudio&&window.LessonAudio.isMuted()));window.PerformanceLab.enter();return;}
+    setHidden('guitarSvg',!g);setHidden('pipeSvg',g);$('guitarControls').hidden=!g;$('pipeControls').hidden=g;$('pipeTip').hidden=g;attr($('tab-guitar'),'aria-selected',g?'true':'false');attr($('tab-pipe'),'aria-selected',g?'false':'true');attr($('workshop'),'aria-labelledby',g?'tab-guitar':'tab-pipe');text('sceneTitle',g?'拨动一根弦，听见什么？':'看不见的空气，怎样发声？');text('sceneHint',g?'点选琴弦 · 拖动按压点 · 拨弦试听':'点选管口试听 · 拖动右侧管底改变长度');text('controlKicker',g?'GUITAR / 弦':'PANPIPES / 管');text('controlTitle','一次只改变一个量');text('playText',g?'拨弦试听':'吹奏试听');text('modelShort',g?'同材质琴弦模型 · 非真实吉他定弦':'封底管模型 · 数字为近似空气柱长（cm）');updateAll(true);}
   function changed(rebuild){cancelComparison();updateAll(rebuild);}
   function bindRange(id,callback,rebuild){$(id).addEventListener('input',function(){callback(Number(this.value));changed(rebuild);});$(id).addEventListener('change',playCurrent);}
   function keepReference(){cancelComparison();state.reference[state.page]=snapshot();updateAll(false);toast('已保留 A。现在改变一个量，再比较。');}
@@ -570,17 +783,23 @@ body .control-card,body .control-set,body .evidence-note,body .control-rule{bord
   function pointerEnd(event){if(!state.drag){return;}if(state.drag.pointerId!==undefined&&event.pointerId!==undefined&&event.pointerId!==state.drag.pointerId){return;}var cancel=event.type==='pointercancel'||event.type==='touchcancel';state.drag=null;if(!cancel){playCurrent();}else{updateAll(false);}}
   function bindPointer(svg){if(window.PointerEvent){svg.addEventListener('pointerdown',pointerStart);svg.addEventListener('pointermove',pointerMove);svg.addEventListener('pointerup',pointerEnd);svg.addEventListener('pointercancel',pointerEnd);}else{svg.addEventListener('mousedown',pointerStart);svg.addEventListener('touchstart',pointerStart,{passive:false});svg.addEventListener('touchmove',pointerMove,{passive:false});svg.addEventListener('touchend',pointerEnd);svg.addEventListener('touchcancel',pointerEnd);}}
   function instrumentKeys(event){var target=event.target,page=state.page;var kind=target.getAttribute('data-drag'),idx=target.getAttribute(page==='guitar'?'data-string':'data-pipe');if(idx!==null&&(event.key==='Enter'||event.key===' ')){event.preventDefault();if(page==='guitar'){state.guitar.string=Number(idx);}else{state.pipe.selected=Number(idx);}updateAll(true);playCurrent();return;}if(!kind){return;}var dir=event.key==='ArrowRight'||event.key==='ArrowUp'?1:event.key==='ArrowLeft'||event.key==='ArrowDown'?-1:0;if(!dir){return;}event.preventDefault();if(kind==='length'){state.guitar.length=clamp(state.guitar.length+dir*.5,32.5,65);}else if(kind==='tension'){state.guitar.tension=clamp(state.guitar.tension+dir*5,50,150);}else if(kind==='pipe-length'){state.pipe.lengths[state.pipe.selected]=clamp(round(state.pipe.lengths[state.pipe.selected]+dir*.5,.1),12,40);}changed(true);playCurrent();}
-  function reset(){cancelComparison();state.drag=null;if(state.page==='guitar'){state.guitar=initialGuitar();}else{state.pipe=initialPipe();}state.reference[state.page]=null;state.motion=false;state.phase=0;state.paused=false;updateAll(true);toast('已恢复当前乐器的初始状态');}
+  function reset(){cancelComparison();state.drag=null;if(state.page==='perform'){window.PerformanceLab.reset();toast('已复位演奏台');return;}if(state.page==='guitar'){state.guitar=initialGuitar();}else{state.pipe=initialPipe();}state.reference[state.page]=null;state.motion=false;state.phase=0;state.paused=false;updateAll(true);toast('已恢复当前乐器的初始状态');}
   function escapeXML(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c];});}
   function describe(s){if(s.type==='guitar'){return (s.string+1)+'号弦（'+MODEL.diameters[s.string].toFixed(2)+' mm） · 有效长度 '+number(s.length)+' cm · 张力 '+(s.tension/100).toFixed(2)+'× · 拨动幅度 '+s.power+'%';}return '第'+(s.selected+1)+'根管 · 空气柱长 '+number(s.length)+' cm · 气息 '+s.power+'%';}
   var exportURL=null;
   function exportComparison(){cancelComparison();var ref=getReference();if(!ref){return;}var s=snapshot(),clone=$('traceSvg').cloneNode(true);clone.removeAttribute('id');clone.setAttribute('x','50');clone.setAttribute('y','190');clone.setAttribute('width','900');clone.setAttribute('height','160');var xml=new XMLSerializer().serializeToString(clone);var title='乐器的声音变化 · '+(s.type==='guitar'?'吉他':'排箫')+'对照';var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460"><rect width="1000" height="460" fill="#fffefa"/><g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif"><text x="50" y="51" font-size="28" font-weight="700" fill="#24364b">'+title+'</text><text x="50" y="88" font-size="17" fill="#6c7a8a">模型计算与合成声音的对照 · 非真实测量记录</text><text x="50" y="131" font-size="19" fill="#ad713f">A：'+escapeXML(describe(ref))+'</text><text x="50" y="166" font-size="19" fill="#176ac6">B：'+escapeXML(describe(s))+'</text>'+xml+'<text x="50" y="390" font-size="18" fill="#41546a">'+escapeXML(difference(s,ref))+'</text><text x="50" y="426" font-size="16" fill="#7a8795">相同的10毫秒时间窗，振幅采用相同刻度；Hz表示每秒振动次数。请结合真实乐器检验解释。</text></g></svg>';var blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});if(exportURL){URL.revokeObjectURL(exportURL);}exportURL=URL.createObjectURL(blob);$('exportPreview').src=exportURL;$('exportDownload').href=exportURL;$('exportDownload').download='四上3.4乐器的声音变化_'+(s.type==='guitar'?'吉他':'排箫')+'_模型对照.svg';$('exportModal').hidden=false;$('closeExport').focus();}
-  function toggleSound(){if(!window.LessonAudio){return;}cancelComparison();var muted=!window.LessonAudio.isMuted();window.LessonAudio.setMuted(muted);attr($('soundToggle'),'aria-pressed',muted?'false':'true');attr($('soundToggle'),'aria-label',muted?'开启声音':'关闭声音');$('soundToggle').classList.toggle('is-muted',muted);$('soundIcon').innerHTML=muted?'<path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/>':'<path d="M4 9h4l5-4v14l-5-4H4zM17 8q5 4 0 8M19 4q9 8 0 16"/>';soundStatus();}
-  function openInfo(){cancelComparison();$('infoModal').hidden=false;$('closeInfo').focus();}
+  function toggleSound(){if(!window.LessonAudio){return;}cancelComparison();var muted=!window.LessonAudio.isMuted();window.LessonAudio.setMuted(muted);window.PerformanceLab.setMuted(muted);attr($('soundToggle'),'aria-pressed',muted?'false':'true');attr($('soundToggle'),'aria-label',muted?'开启声音':'关闭声音');$('soundToggle').classList.toggle('is-muted',muted);$('soundIcon').innerHTML=muted?'<path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/>':'<path d="M4 9h4l5-4v14l-5-4H4zM17 8q5 4 0 8M19 4q9 8 0 16"/>';soundStatus();}
+  function openInfo(){cancelComparison();if(state.page==='perform'){window.PerformanceLab.stop();}$('infoModal').hidden=false;$('closeInfo').focus();}
   function closeInfo(){$('infoModal').hidden=true;$('modelInfo').focus();}
   function fullscreen(){var doc=document.documentElement,active=document.fullscreenElement||document.webkitFullscreenElement,fn=active?(document.exitFullscreen||document.webkitExitFullscreen):(doc.requestFullscreen||doc.webkitRequestFullscreen);if(!fn){toast('此浏览器不支持网页全屏，可横屏或添加到主屏幕');return;}try{var promise=fn.call(active?document:doc);if(promise&&promise.catch){promise.catch(function(){toast('全屏未开启，请使用浏览器的全屏功能');});}}catch(ignore){toast('全屏未开启，请使用浏览器的全屏功能');}}
   function tick(time){if(!state.previousTime){state.previousTime=time;}var dt=Math.min(.05,(time-state.previousTime)/1000);state.previousTime=time;if(state.motion&&!state.paused&&state.model&&!document.hidden){state.phase=(state.phase+2*Math.PI*frequency(snapshot())*dt/MODEL.slowFactor)%(Math.PI*2);if(state.page==='guitar'){drawGuitarMotion();}else{drawAirMotion();}}window.requestAnimationFrame(tick);}
   buildGuitar();buildPipes();
+  $('tab-pipe').tabIndex=-1;$('tab-perform').tabIndex=-1;
+  $('tab-perform').addEventListener('click',function(){setPage('perform');});
+  document.querySelector('.nav').addEventListener('keydown',function(e){var names=['guitar','pipe','perform'],i=names.indexOf(state.page);
+    if(e.key==='ArrowRight'){i=(i+1)%3;}else if(e.key==='ArrowLeft'){i=(i+2)%3;}else if(e.key==='Home'){i=0;}else if(e.key==='End'){i=2;}else{return;}
+    e.preventDefault();setPage(names[i]);$('tab-'+names[i]).focus();
+  });
   $('tab-guitar').addEventListener('click',function(){setPage('guitar');});$('tab-pipe').addEventListener('click',function(){setPage('pipe');});
   bindRange('stringSelect',function(v){state.guitar.string=v;},false);bindRange('stringLength',function(v){state.guitar.length=v;},false);bindRange('stringTension',function(v){state.guitar.tension=v;},false);bindRange('stringPower',function(v){state.guitar.power=v;},false);bindRange('pipeLength',function(v){state.pipe.lengths[state.pipe.selected]=v;},true);bindRange('pipePower',function(v){state.pipe.power=v;},false);
   $('play').addEventListener('click',playCurrent);$('reset').addEventListener('click',reset);$('soundToggle').addEventListener('click',toggleSound);$('fullscreen').addEventListener('click',fullscreen);$('saveReference').addEventListener('click',keepReference);$('replaceReference').addEventListener('click',keepReference);$('clearReference').addEventListener('click',function(){cancelComparison();state.reference[state.page]=null;updateAll(false);});$('compareSounds').addEventListener('click',compare);$('exportComparison').addEventListener('click',exportComparison);
@@ -590,15 +809,168 @@ body .control-card,body .control-set,body .evidence-note,body .control-rule{bord
   bindPointer($('guitarSvg'));bindPointer($('pipeSvg'));if(!window.PointerEvent){document.addEventListener('mousemove',pointerMove);document.addEventListener('mouseup',pointerEnd);}$('guitarSvg').addEventListener('keydown',instrumentKeys);$('pipeSvg').addEventListener('keydown',instrumentKeys);document.addEventListener('visibilitychange',function(){if(document.hidden){cancelComparison();state.drag=null;}});window.addEventListener('blur',function(){cancelComparison();state.drag=null;});
   updateAll(true);soundStatus();window.requestAnimationFrame(tick);
   /* Read-only diagnostics: values are model calculations, not measured data. */
-  window.InstrumentLab={getState:function(){return {page:state.page,current:snapshot(),reference:getReference()?JSON.parse(JSON.stringify(getReference())):null,frequency:frequency(snapshot()),paused:state.paused,modelVisible:state.model};},frequency:frequency};
+  window.InstrumentLab={getState:function(){if(state.page==='perform'){return {page:state.page,current:null,reference:null,frequency:null};}return {page:state.page,current:snapshot(),reference:getReference()?JSON.parse(JSON.stringify(getReference())):null,frequency:frequency(snapshot()),paused:state.paused,modelVisible:state.model};},frequency:frequency};
 }());
 </script>
-<script id="classroom-fixed-frame-script">(()=>{'use strict';function fitClassroomFrame(){const scale=Math.min(window.innerWidth/1600,window.innerHeight/900);document.body.style.transform='scale('+scale+')';document.body.style.left=((window.innerWidth-1600*scale)/2)+'px';document.body.style.top=((window.innerHeight-900*scale)/2)+'px'}window.addEventListener('resize',fitClassroomFrame);fitClassroomFrame()})();</script></body>
+<script id="performance-engine">
+/* Performance lab: visual instruments, classroom tunings and gesture-unlocked synthesis. */
+(function(){
+'use strict';
+var root=document.getElementById('perform-page'); if(!root)return;
+var el=function(id){return root.querySelector('#pf-'+id);};
+var noteNames=['1 · do','2 · re','3 · mi','4 · fa','5 · sol','6 · la','7 · si','高音 1 · do'];
+var sideNames=['降3 · mi♭','4 · fa','5 · sol','降6 · la♭','降7 · si♭','高音 1 · do','高音 2 · re','高音 降3 · mi♭'];
+var keys=['1','2','3','4','5','6','7','1̇'], offsets=[0,2,4,5,7,9,11,12];
+var stdPitch=['C4','D4','E4','F4','G4','A4','B4','C5'], sidePitch=['E♭4','F4','G4','A♭4','B♭4','C5','D5','E♭5'];
+var song=[0,1,2,4,4,2,1,0];
+var s={active:false,kind:'bell',i:0,side:false,bellI:0,fluteI:0,muted:false,blowing:false,playingDemo:false};
+var ctx=null,out=null,noise=null,voices=[],longVoice=null,demoTimers=[],heldBy=null,flashTimer=0,unavailable='';
+function pitch(){return 261.625565*Math.pow(2,(offsets[s.i]+(s.kind==='bell'&&s.side?3:0))/12);}
+function on(id,evt,cb){el(id).addEventListener(evt,cb);}
+function press(node,val){node.setAttribute('aria-pressed',String(!!val));}
+function resetVoice(v,release){
+ if(!v||v.dead)return;v.dead=true;var t=ctx.currentTime;
+ try{var param=v.g.gain;if(param.cancelAndHoldAtTime)param.cancelAndHoldAtTime(t);else{param.cancelScheduledValues(t);param.setValueAtTime(Math.max(.0001,param.value),t);}
+ param.exponentialRampToValueAtTime(.0001,t+release);
+ v.oscs.forEach(function(n){try{n.stop(t+release+.02);}catch(e){}});}catch(e){}
+}
+function stopSound(){if(ctx)voices.slice().forEach(function(v){resetVoice(v,.045);});longVoice=null;}
+function unlock(){
+ if(s.muted)return false;
+ try{if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('audio');ctx=new AC();out=ctx.createGain();out.gain.value=.37;out.connect(ctx.destination);
+ var size=Math.ceil(ctx.sampleRate*.32);noise=ctx.createBuffer(1,size,ctx.sampleRate);var buf=noise.getChannelData(0),seed=23;for(var i=0;i<size;i++){seed=(seed*16807)%2147483647;buf[i]=seed/1073741823.5-1;}
+ }if(ctx.state==='suspended'||ctx.state==='interrupted'){var promise=ctx.resume();if(promise&&promise.catch)promise.catch(function(){unavailable='声音未开启，请再次点按乐器。';renderStatus();});}return true;
+ }catch(e){unavailable='当前设备不能合成声音，可继续观察演奏。';renderStatus();return false;}
+}
+function sound(held){
+ if(!unlock())return null;
+ var t=ctx.currentTime,f=pitch(),g=ctx.createGain(),v={g:g,oscs:[],extras:[],dead:false};g.connect(out);voices.push(v);
+ if(voices.length>18)resetVoice(voices[0],.025);
+ function oscillator(r,level,decay,type){var o=ctx.createOscillator(),a=ctx.createGain();o.type=type||'sine';o.frequency.value=f*r;a.gain.setValueAtTime(level,t);if(decay)a.gain.exponentialRampToValueAtTime(.0001,t+decay);o.connect(a);a.connect(g);v.extras.push(a);v.oscs.push(o);}
+ var dur;
+ if(s.kind==='bell'){
+  dur=1.9;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.65,t+.007);g.gain.exponentialRampToValueAtTime(.00012,t+dur);
+  oscillator(1,.52,1.80);oscillator(2.41,.28,.95);oscillator(2.98,.12,.78);oscillator(4.13,.10,.42);oscillator(5.77,.09,.26);
+ }else{
+  if(longVoice)resetVoice(longVoice,.025);
+  dur=held?0:.46;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.46,t+.075);g.gain.linearRampToValueAtTime(.43,t+.16);
+  oscillator(1,.73,0);oscillator(2,.098,0);oscillator(3,.075,0);oscillator(4,.025,0);
+  var n=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),ng=ctx.createGain();n.buffer=noise;n.loop=true;bp.type='bandpass';bp.frequency.value=1850;bp.Q.value=.85;ng.gain.value=.043;n.connect(bp);bp.connect(ng);ng.connect(g);v.oscs.push(n);v.extras.push(bp,ng);
+  if(dur){g.gain.setValueAtTime(.42,t+dur-.08);g.gain.exponentialRampToValueAtTime(.0001,t+dur);}else longVoice=v;
+ }
+ var count=v.oscs.length;v.oscs.forEach(function(n){n.onended=function(){if(--count===0){var index=voices.indexOf(v);if(index>=0)voices.splice(index,1);if(longVoice===v)longVoice=null;[g].concat(v.oscs,v.extras).forEach(function(x){try{x.disconnect();}catch(e){}});}};n.start(t);if(dur)n.stop(t+dur+.02);});
+ return v;
+}
+function bellSVG(){
+ var defs='<defs><linearGradient id="pf-bronze" x1="0" y1="0" x2="1" y2=".15" gradientUnits="objectBoundingBox"><stop stop-color="#424f41"/><stop offset=".21" stop-color="#84835c"/><stop offset=".47" stop-color="#a99a68"/><stop offset=".7" stop-color="#746f50"/><stop offset="1" stop-color="#394a40"/></linearGradient><linearGradient id="pf-wood" x2="0" y2="1"><stop stop-color="#b86a44"/><stop offset=".35" stop-color="#8a4835"/><stop offset="1" stop-color="#542f2a"/></linearGradient><pattern id="pf-band" width="12" height="9" patternUnits="userSpaceOnUse"><path d="m0 7 4-4 3 3 5-5" stroke="#d8bd7e" fill="none" stroke-width="1.2" opacity=".75"/></pattern></defs>';
+ var body='<g fill="url(#pf-wood)" stroke="#b78a5d" stroke-width="1"><path d="M38 63h15v170l-2 6H39l-1-6z M670 63h15v170l-2 6h-12l-1-6z"/><rect x="31" y="43" width="662" height="24" rx="8"/><path d="M23 239q12-3 16-11h12q7 9 20 11v6H23z M652 239q14-3 18-11h13q8 9 20 11v6h-51z"/></g><path d="M33 49H691M37 60H687" stroke="#e5af78" opacity=".65" fill="none"/><g fill="url(#pf-band)"><rect x="33" y="50" width="658" height="8"/><rect x="40" y="80" width="11" height="132"/><rect x="672" y="80" width="11" height="132"/></g>';
+ var pat='';for(var y=46;y<=82;y+=15){for(var x=-23;x<=23;x+=9){if(Math.abs(x)<6)continue;pat+='<ellipse cx="'+x+'" cy="'+y+'" rx="2.4" ry="2.8" fill="#c9b47c" stroke="#514e3d" stroke-width="1"/>';}}
+ for(var i=0;i<8;i++){
+  var xx=83+i*79,sc=(1-i*.052).toFixed(3);
+  body+='<g class="pf-bell-key" role="button" tabindex="0" aria-label="敲第'+(i+1)+'枚钟" data-bell="'+i+'"><rect class="pf-hit" x="'+(xx-37)+'" y="67" width="74" height="206" rx="15"/><g transform="translate('+xx+' 69)"><g class="pf-swing"><path d="M-5-12v14C-5 9 6 9 6 2v-14" fill="none" stroke="#b8a475" stroke-width="4"/><g transform="scale('+sc+' '+sc+')"><path d="M-7 12Q-12 4-4 0q5-4 9 2 8 12 2 19h-12z" fill="url(#pf-bronze)" stroke="#b7a576" stroke-width="1.4"/><path d="M-10 18q-5 6-14 8l-7 3q-1 45-9 87 17-6 40-2 25-4 40 2-8-37-9-87l-10-4q-8-2-12-7z" fill="url(#pf-bronze)" stroke="#c1ad79" stroke-width="1.8"/><path d="M-30 32q29 10 60 0M-32 39q30 10 64 0M-37 92q38 9 74 0M-38 102q35 7 76 0" fill="none" stroke="#cbb57b" stroke-width="1.4"/><path d="M-6 40l-1 47q6-2 14 0L6 40z" stroke="#bba675" stroke-width="1.1" fill="#62654b"/><path d="M-35 94q34 7 70 0l1 6q-35 7-72 0z" fill="url(#pf-band)"/>'+pat+'<g class="pf-strike-target"><circle r="7" fill="#f7ce78" stroke="#574c34" stroke-width="1.6"/><circle class="pf-bell-echo" r="11" fill="none" stroke="#ffe7ad" stroke-width="2" opacity="0"/></g></g></g></g><rect class="pf-mark-back" x="'+(xx-16)+'" y="247" width="32" height="25" rx="8" fill="#24443d" stroke="#516653"/><text class="pf-mark" x="'+xx+'" y="265" font-family="system-ui,sans-serif" text-anchor="middle" font-size="16" fill="#e3d9b8">'+(i+1)+'</text></g>';
+ }return '<svg viewBox="0 20 725 275" role="group" aria-label="八枚可以敲击的编钟，左大右小">'+defs+body+'</svg>';
+}
+var mouthX=82,tubeEnd=679,teachingL=tubeEnd-mouthX;
+function holeX(i){return +(mouthX+teachingL*Math.pow(2,-offsets[7-i]/12)).toFixed(2);}
+function fluteSVG(){
+ var d='<defs><linearGradient id="pf-bone" x2="0" y2="1"><stop stop-color="#b29b78"/><stop offset=".19" stop-color="#f6e8be"/><stop offset=".48" stop-color="#dec99e"/><stop offset=".79" stop-color="#c4ac82"/><stop offset="1" stop-color="#978464"/></linearGradient><pattern id="pf-grain" width="40" height="21" patternUnits="userSpaceOnUse"><path d="m0 9 16-2 13 1" fill="none" stroke="#806b51" stroke-width="1" opacity=".25"/></pattern></defs>';
+ var tube='M75 111Q84 100 99 105C156 111 219 107 279 109C383 110 496 101 595 99Q641 98 666 90Q674 89 679 94L686 126Q685 133 675 137Q659 143 629 140C540 141 467 149 402 148C300 149 193 158 124 152Q90 156 80 151Z';
+ var body='<path d="'+tube+'" fill="url(#pf-bone)" stroke="#aa926b" stroke-width="2"/><path d="'+tube+'" fill="url(#pf-grain)"/><path d="M97 115q67 6 161 2m43 0q115-1 206-9m33 0q72-1 111-9M130 146q81 5 148-1m41 0q64-3 92-3" fill="none" stroke="#ab956f" stroke-width="1.4" opacity=".6"/><ellipse cx="81" cy="132" rx="8" ry="21" transform="rotate(-8 81 132)" fill="#807255" stroke="#e5d1a8" stroke-width="3"/><g class="pf-inhale" fill="none" stroke="#b1dfda" stroke-width="2.5" stroke-linecap="round"><path class="pf-stream" d="M16 110q32 0 58 18m-57 3q26-3 51 1m-47 21q25-10 47-13" stroke-dasharray="13 5"/></g><text x="80" y="76" text-anchor="middle" fill="#d2d9c1" font-size="15">吹口</text><path d="M82 82v17" stroke="#a8b49a"/><g stroke="#efca72" stroke-width="2.6" fill="none"><path id="pf-column"/><path id="pf-column-end"/></g><text id="pf-column-text" y="218" fill="#ead49b" text-anchor="middle" font-size="15">参与振动的空气柱（示意）</text>';
+ for(var i=0;i<7;i++){
+  var x=holeX(i),y=129-(x-300)*.021,lo=i===0?x-18:(x+holeX(i-1))/2,hi=i===6?x+25:(x+holeX(i+1))/2;
+  body+='<g class="pf-hole" role="button" tabindex="0" data-hole="'+i+'"><rect class="pf-hit" x="'+lo+'" y="'+(y-49)+'" width="'+(hi-lo)+'" height="99" rx="18"/><path d="M'+x+' '+(y-34)+'v16" stroke="#718978" stroke-dasharray="2 3"/><circle cx="'+x+'" cy="'+y+'" r="7.4" fill="#453f35" stroke="#a58c69" stroke-width="3"/><g class="pf-hole-state" transform="translate('+x+' '+y+')"><circle r="8.1" fill="#416a5c" stroke="#e7e0bd" stroke-width="1.7"/><path d="m-3.4 0 2.4 2.6 5-5.7" stroke="#f4edd7" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>';
+ }return '<svg viewBox="0 9 725 245" role="group" aria-label="七孔骨笛模型，左端为吹口">'+d+body+'</svg>';
+}
+function all(q){return Array.prototype.slice.call(root.querySelectorAll(q));}
+function renderStatus(){
+ var bell=s.kind==='bell';el('note').textContent=(bell&&s.side?sideNames:noteNames)[s.i];el('freq').textContent=(bell&&s.side?sidePitch:stdPitch)[s.i]+' · '+Math.round(pitch())+' Hz';
+ el('legend').textContent=unavailable||(s.muted?'静音 · 可继续观察':bell?(s.side?'侧面敲击 · 金点为敲击位置':'正面敲击 · 金点为敲击位置'):'✓ 盖住　 ● 打开');
+}
+function selection(){
+ renderStatus();
+ var bell=s.kind==='bell';press(el('front'),!s.side);press(el('side'),s.side);
+ all('[data-note]').forEach(function(k,i){press(k,i===s.i);k.textContent=bell?String(i+1):keys[i];k.setAttribute('aria-label',bell?'敲第'+(i+1)+'枚钟':'选择'+noteNames[i]+'的指法');});
+ if(bell){all('.pf-bell-key').forEach(function(k,i){k.classList.toggle('pf-chosen',i===s.i);k.querySelector('.pf-strike-target').setAttribute('transform','translate('+(s.side?27:0)+' '+(s.side?86:98)+')');k.querySelector('.pf-strike-target').style.opacity=i===s.i?'1':'.34';});}
+ else {
+  var nearest=7-s.i,x=nearest===7?tubeEnd:holeX(nearest);
+  all('.pf-hole').forEach(function(h,i){h.querySelector('.pf-hole-state').style.display=i<nearest?'':'none';h.setAttribute('aria-label','第'+(i+1)+'孔，'+(i<nearest?'已盖住':'已打开')+'；调整顺序开孔指法');});
+  el('column').setAttribute('d','M82 169v13h'+(x-82)+'v-8');el('column-end').setAttribute('d','M'+x+' 174v-14');el('column-text').setAttribute('x',Math.max(158,(x+82)/2));
+  el('art').querySelector('svg').classList.toggle('pf-blowing',s.blowing);press(el('blow'),s.blowing);el('blow').textContent=s.blowing?'吹奏中 · 松开停止':'按住吹奏';
+ }
+}
+function displayKind(){
+ var b=s.kind==='bell';press(el('bell'),b);press(el('flute'),!b);
+ el('title').textContent=b?'敲响一组编钟':'吹响一支骨笛';el('count').textContent=b?'八枚钟':'七个音孔';
+ el('tip').textContent=b?'敲一敲不同的钟，再听同一枚钟的两个位置。':'点笛孔改变指法，按住吹奏；观察下方空气柱。';
+ el('key-label').textContent=b?'敲哪一枚钟？':'选择指法';
+ el('key-hint').textContent=b?'钟号由大到小。键盘 1–8 也能敲钟。':'笛孔按顺序打开。键盘 1–8 可直接演奏。';
+ el('model').textContent=b?'一钟双音：这里把侧音设为比正音高小三度。音高、音色为教学示意。':'音孔按现代音阶示意，忽略管口修正。指法、尺寸和合成音色均非文物复原。';
+ el('blow').hidden=b;el('strike-mode').hidden=!b;el('art').innerHTML=b?bellSVG():fluteSVG();selection();
+}
+function endBlow(force){
+ if(!s.blowing||(!force&&heldBy===null))return;
+ clearTimeout(flashTimer);s.blowing=false;heldBy=null;if(longVoice){resetVoice(longVoice,.065);longVoice=null;}selection();
+}
+function startBlow(owner){if(!s.active||s.kind!=='flute')return;if(s.playingDemo)stopDemo();endBlow(true);s.blowing=true;heldBy=owner;sound(true);selection();}
+function animateBell(){var node=el('art').querySelector('[data-bell="'+s.i+'"]');
+ if(!node)return;node.classList.remove('pf-note-hit');void node.getBoundingClientRect().width;node.classList.add('pf-note-hit');
+}
+function pick(i,emit,demo){
+ if(!s.active)return;
+ if(!demo&&s.playingDemo)stopDemo();
+ s.i=i;if(s.kind==='bell'){s.bellI=i;selection();if(emit){sound(false);animateBell();}}
+ else {
+  s.fluteI=i;
+  if(heldBy!==null){sound(true);}
+  else if(emit){clearTimeout(flashTimer);s.blowing=true;sound(false);flashTimer=setTimeout(function(){if(heldBy===null&&s.kind==='flute'){s.blowing=false;selection();}},390);}
+  selection();
+ }
+}
+function moveHole(i){var now=7-s.i, dest=i===now?Math.min(7,i+1):i;pick(7-dest,false,false);}
+function hit(target){var bell=target.closest('[data-bell]'),h=target.closest('[data-hole]');
+ if(bell)pick(Number(bell.getAttribute('data-bell')),true,false);if(h)moveHole(Number(h.getAttribute('data-hole')));
+}
+function clearBeat(){all('[data-beat]').forEach(function(b){b.classList.remove('pf-beat');});}
+function stopDemo(){s.playingDemo=false;demoTimers.forEach(clearTimeout);demoTimers=[];clearBeat();el('demo').textContent='▷ 听示范';}
+function silence(){stopDemo();endBlow(true);stopSound();clearTimeout(flashTimer);s.blowing=false;heldBy=null;}
+function setKind(kind){if(!s.active||s.kind===kind)return;silence();s.kind=kind;s.i=kind==='bell'?s.bellI:s.fluteI;displayKind();}
+function setSide(side){if(!s.active||s.kind!=='bell')return;stopDemo();s.side=side;pick(s.i,true,false);}
+function demo(){
+ if(!s.active)return;if(s.playingDemo){silence();selection();return;}
+ silence();unlock();if(s.kind==='bell')s.side=false;
+ s.playingDemo=true;el('demo').textContent='■ 停示范';selection();
+ function tick(i){if(!s.playingDemo||!s.active)return;clearBeat();root.querySelector('[data-beat="'+i+'"]').classList.add('pf-beat');pick(song[i],true,true);}
+ tick(0);for(var i=1;i<song.length;i++)(function(n){demoTimers.push(setTimeout(function(){tick(n);},n*470+(n>=4?180:0)));})(i);
+ demoTimers.push(setTimeout(function(){stopDemo();},song.length*470+180));
+}
+el('keys').innerHTML=keys.map(function(t,i){return '<button type="button" class="pf-key" aria-pressed="false" data-note="'+i+'">'+t+'</button>';}).join('');
+el('score').innerHTML=song.map(function(n,i){return '<span data-beat="'+i+'" class="'+(i===3?'pf-sep':'')+'">'+keys[n]+'</span>';}).join('');
+on('bell','click',function(){setKind('bell');});on('flute','click',function(){setKind('flute');});on('front','click',function(){setSide(false);});on('side','click',function(){setSide(true);});on('demo','click',demo);
+on('art','click',function(e){hit(e.target);});
+on('art','keydown',function(e){if(e.key==='Enter'||e.key===' '){if(e.target.closest('[role="button"]')){e.preventDefault();if(!e.repeat)hit(e.target);}}});
+on('keys','click',function(e){var k=e.target.closest('[data-note]');if(k)pick(Number(k.getAttribute('data-note')),s.kind==='bell',false);});
+on('blow','pointerdown',function(e){if(e.button!==0||heldBy!==null)return;e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId);}catch(err){}startBlow(e.pointerId);});
+['pointerup','pointercancel','lostpointercapture'].forEach(function(evt){on('blow',evt,function(e){if(heldBy===e.pointerId)endBlow(true);});});
+on('blow','click',function(e){if(e.detail===0&&s.active&&!s.blowing)pick(s.i,true,false);});
+on('blow','keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)startBlow('blow-key');}});
+on('blow','keyup',function(e){if((e.key===' '||e.key==='Enter')&&heldBy==='blow-key'){e.preventDefault();endBlow(true);}});
+document.addEventListener('keydown',function(e){
+ if(!s.active||root.hidden||Array.prototype.some.call(document.querySelectorAll('dialog[open],[role="dialog"]'),function(d){return !!d.getClientRects().length;})||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.repeat)return;
+ var target=e.target;if(target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))return;
+ if(/^[1-8]$/.test(e.key)){e.preventDefault();pick(Number(e.key)-1,true,false);}
+});
+function loseFocus(){if(!s.active)return;silence();selection();}
+document.addEventListener('visibilitychange',function(){if(document.hidden)loseFocus();});window.addEventListener('blur',loseFocus);
+window.PerformanceLab={
+ enter:function(){s.active=true;root.hidden=false;displayKind();},
+ leave:function(){if(s.active)silence();s.active=false;root.hidden=true;},
+ stop:function(){silence();if(s.active)selection();},
+ reset:function(){silence();s.i=0;if(s.kind==='bell'){s.bellI=0;s.side=false;}else{s.fluteI=0;}unavailable='';displayKind();},
+ setMuted:function(m){s.muted=!!m;if(s.muted){silence();}if(s.active)selection();}
+};
+displayKind();
+})();
+
+</script>
+</body>
 </html>
-
-
-
-<style id="physical-stage-sound">
-:root{--uv-bg:#F3F1F5;--uv-head:#40394E;--uv-ink:#282332;--uv-muted:#6c6475;--uv-line:#ddd7e4;--uv-soft:#ece7f2;--uv-accent:#5132A5;--uv-focus:#ac3575;--paper:#F3F1F5;--ink:#282332;--muted:#6c6475;--line:#ddd7e4}
-html,body{background:#40394E!important}body{padding:0!important;color:#282332!important}body>.shell,body>.app,body>#app{background:#F3F1F5!important;padding:18px 28px 8px!important;gap:14px!important}body>.shell{grid-template-rows:76px minmax(0,1fr) 28px!important}header.header,header.app-header,#lesson31>header,body>header{position:static!important;width:auto!important;height:76px!important;min-height:76px!important;display:flex!important;flex-direction:row!important;align-items:center!important;padding:10px 18px!important;gap:22px!important;background:#40394E!important;border:0!important;border-radius:12px!important;color:white!important}header h1{font-size:28px!important;white-space:nowrap!important;margin:0!important}header .brand{display:flex!important;align-items:center!important;gap:12px!important}header .brandmark,header .brand-icon{display:none!important}header nav{margin:auto!important;display:flex!important;flex-direction:row!important;padding:4px!important;background:#534b61!important;gap:6px!important}header nav button{min-width:135px!important;font-size:19px!important;min-height:45px!important}header .header-tools,header .header-actions,header .tools{display:flex!important;flex-direction:row!important;gap:8px!important}body button{border-radius:9px!important}body button.primary,body .play-button{background:#5132A5!important;border-color:#5132A5!important;color:white!important}body input[type=range]{accent-color:#89558c!important}body .stage,body .arena,body .evidence,body .card{border-color:#ddd7e4!important;box-shadow:none!important}body footer,body .footer,body .app-footer{color:#6c6475!important;background:#F3F1F5!important}body .notice,body .feedback{background:#ece7f2!important;color:#40394e!important}body .studio-domain,body .studio-question,body .studio-label{display:none!important}
-.workshop{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr) 235px!important;gap:12px!important;padding:0!important;margin-top:14px!important}.arena-top{padding:12px 20px!important}.arena-top h2{font-size:25px!important}.arena .scene{min-height:0!important}.arena .evidence{flex-basis:110px!important;padding:5px 20px!important}.arena .evidence svg{height:73px!important}.controls{display:grid!important;grid-template-columns:1fr 380px!important;grid-template-rows:26px 1fr!important;gap:5px 20px!important;overflow:auto!important;padding:12px 20px!important;border-radius:14px!important}.control-heading{grid-column:1/-1}.control-set{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important;align-content:center}.control-set[hidden]{display:none!important}.control-row label{font-size:17px!important}.control-row output{font-size:19px!important}.range-ends{font-size:13px!important}.controls .play-area{grid-column:2;grid-row:2}.controls .play-area button{min-height:44px!important;font-size:20px!important}.controls .compare-box{grid-column:1/-1;padding:8px 10px!important;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.comparison{flex:1}.comparison[hidden]{display:none!important}.comparison-header,.compare-values,.compare-actions{display:flex!important;gap:12px!important;align-items:center!important}.controls>.mini-bar{display:none}.pipe-tip{font-size:15px!important}.controls #pipeControls{grid-template-columns:1fr 1fr 1fr!important}</style><script id="physical-stage-sound-layout"></script>
