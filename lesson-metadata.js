@@ -660,8 +660,9 @@ window.AIHTML_METADATA = {
   },
   "./四上3.7声音的传播/": {
     "id": "5a95be508f02f23f3e0ad106dcb1bf44",
-    "updatedAt": "2026-11-14T10:42:46Z",
-    "commit": "a3e66f5fcff7a9b47a6f78bc7d409e2a5f0e2db4"
+    "updatedAt": "2026-11-30T01:02:37Z",
+    "commit": "3621cd2bfbba4d873cc30acae618943cf793f833",
+    "updateSummary": "v2.0：听鼓观察八个方位并自由画图；并排对照轻抓桌面、音叉入水、钟罩抽气的实物观察与模型；分步制作土电话，比较松紧和捏线。"
   },
   "./四上3.8保护听力/": {
     "id": "e0ce3eef40cdae005cff9e2a72dd9e92",
