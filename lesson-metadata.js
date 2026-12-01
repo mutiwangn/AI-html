@@ -843,8 +843,9 @@ window.AIHTML_METADATA = {
 },
   "./五上2.4巧用斜面/": {
     "id": "89a544aac89cdbe2da9bc6a00ff506a0",
-    "updatedAt": "2026-11-14T11:29:11Z",
-    "commit": "cb8c3499c20a5b3603ec1f2823ba028a482cfd08"
+    "updatedAt": "2026-12-01T02:00:41Z",
+    "commit": "e544c1e2d9650d001344de674a2009a4342a41ce",
+    "updateSummary": "恢复王剑青原版《斜面组合探究》，可拖拽木板和木块搭建方案，并用俯视图和 3D 小窗观察。"
   },
   "./五上2.5妙用滑轮/": {
     "id": "50c3d11658d1116781ffa88f748fc5ce",
