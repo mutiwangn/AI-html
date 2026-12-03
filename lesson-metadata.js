@@ -849,8 +849,9 @@ window.AIHTML_METADATA = {
   },
   "./五上2.5妙用滑轮/": {
     "id": "50c3d11658d1116781ffa88f748fc5ce",
-    "updatedAt": "2026-11-14T11:29:11Z",
-    "commit": "cb8c3499c20a5b3603ec1f2823ba028a482cfd08"
+    "updatedAt": "2026-12-03T09:35:14Z",
+    "commit": "8a2bb22d3c037129fb6102fc825c420c847fc8da",
+    "updateSummary": "v2.1：改为三页结构，生活情境背景图叠加动画；定/动滑轮聚焦演示与力、位移观察；组合滑轮任务测试和方案比较。"
   },
   "./五上2.6给小车安装方向盘基础稿/": {
     "id": "a74b15fc3625327fabd2e1c1d8f440f3",
