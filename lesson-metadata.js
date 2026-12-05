@@ -492,8 +492,11 @@ window.AIHTML_METADATA = {
   },
   "./三下3.2水的星球/": {
     "id": "7a583f1c19a9e757aa5c437c0078154a",
-    "updatedAt": "2026-11-14T03:40:57Z",
-    "commit": "d4fb0a56912d55b86fef9e56bd45e14dcf0c98ff"
+    "updatedAt": "2026-12-05T15:00:00Z",
+    "commit": "d3c85de7c79e2a6ef84f0203834101cab60031d6",
+    "updateSummary": "真实卫星地图与三维地球：先手动数格、米字线辅助判断，再自动核对；双手抛接数十指、随机坐标海陆判断；水球逐级抽取淡水与河湖淡水，量化人均储量。素材内嵌，支持离线。",
+    "teachingType": "互动探究",
+    "teachingTypeCommit": "d3c85de7c79e2a6ef84f0203834101cab60031d6"
   },
   "./三下3.3地球的卫星/": {
     "id": "82a5b22dddb5eebebfa2d1e95d75d20c",
