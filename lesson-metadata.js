@@ -54,8 +54,11 @@ window.AIHTML_METADATA = {
   },
   "./一上2.5通过感官来发现/": {
     "id": "9cfee36d9fe68c572c6aed0c1d1d83b6",
-    "updatedAt": "2026-11-14T05:17:23Z",
-    "commit": "3e3e086e73071cee0565ab3365f850b457f18351"
+    "updatedAt": "2026-12-06T00:06:11Z",
+    "commit": "6fd129bc8654b3a376a812027ac32a6f3de016ce",
+    "updateSummary": "点人体图认识五种感觉器官，按任务选感官。在桂花树、花坛和风铃架反复观察，比较视听线索，再用五个生活情境练习保护感官。支持放大本校照片，全程可点选和口头回答。",
+    "teachingType": "互动探究",
+    "teachingTypeCommit": "6fd129bc8654b3a376a812027ac32a6f3de016ce"
   },
   "./一上2.6观察与比较/": {
     "id": "83c82aef8fbaf80aeb5a99c88a3a4383",
