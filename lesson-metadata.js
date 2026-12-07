@@ -380,8 +380,11 @@ window.AIHTML_METADATA = {
   },
   "./三上3.3直线运动和曲线运动/": {
     "id": "d19b7b167fd1bc069786aef9d1d03de2",
-    "updatedAt": "2026-11-14T10:11:41Z",
-    "commit": "8b23acd9cfc6541ee91c559f183d8ee031c4a7a1"
+    "updatedAt": "2026-12-07T15:13:55Z",
+    "commit": "230f8df96b33d0f0d12e4fc64025098daed11522",
+    "updateSummary": "同屏比较电梯、扶梯、汽车和秋千的路线；追踪蓝球经过直轨和弯轨的路线，再移动接球筒、调节速度，验证小球从桌边滚落的猜想。",
+    "teachingType": "互动探究",
+    "teachingTypeCommit": "230f8df96b33d0f0d12e4fc64025098daed11522"
   },
   "./三上3.4相同距离比快慢/": {
     "id": "003d84f188e9a327d3335b0073ec03b0",
