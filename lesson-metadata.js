@@ -665,8 +665,11 @@ window.AIHTML_METADATA = {
   },
   "./四上3.6改进我们的乐器/": {
     "id": "9c0a3bad86a7dbcaaa8e458244dec60e",
-    "updatedAt": "2026-11-13T05:46:32Z",
-    "commit": "42da557ab18e7a75c200ab9cc99896163412f8a5"
+    "updatedAt": "2026-12-08T08:55:18Z",
+    "commit": "cc72d8c0d205644b92aff323454cb31828998254",
+    "teachingType": "课堂评价",
+    "teachingTypeCommit": "cc72d8c0d205644b92aff323454cb31828998254",
+    "updateSummary": "v2.1 大字展评版：逐项投屏，三色分档并配合赋分动画；小组互评后比较各项与综合表现，生成乐器设计师专业团队合影背景。"
   },
   "./四上3.7声音的传播/": {
     "id": "5a95be508f02f23f3e0ad106dcb1bf44",
