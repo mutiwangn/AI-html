@@ -181,15 +181,44 @@
         }).join('');
       }
 
-      // Only authored update summaries qualify; imported timestamps do not label drafts.
+      // Imported timestamps alone do not mark a lesson as updated.
+      function updateDate(meta) {
+        if (typeof meta.updateSummary !== 'string' || !meta.updateSummary.trim() || !meta.commit ||
+            typeof meta.updatedAt !== 'string') return '';
+        // Date-only metadata is already a calendar date. Timestamps use Beijing time.
+        if (/^\d{4}-\d{2}-\d{2}$/.test(meta.updatedAt)) return meta.updatedAt;
+        if (!/(?:Z|[+-]\d{2}:?\d{2})$/i.test(meta.updatedAt)) return '';
+        var timestamp = Date.parse(meta.updatedAt);
+        return isFinite(timestamp) ? new Date(timestamp + 8 * 3600000).toISOString().slice(0, 10) : '';
+      }
+
+      function updateDateHTML(date) {
+        return '<time datetime="' + escapeHTML(date) + '">' + escapeHTML(date.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/, '$1年$2月$3日')) + '</time>';
+      }
+
       function lessonUpdateBadge(resources) {
-        var updated = resources.filter(function (resource) {
-          var meta = (window.AIHTML_METADATA || {})[resource[4]] || {};
-          return typeof meta.updateSummary === 'string' && meta.updateSummary.replace(/\s/g, '') && meta.commit;
+        var latest = '';
+        each(resources, function (resource) {
+          var date = updateDate((window.AIHTML_METADATA || {})[resource[4]] || {});
+          if (date > latest) latest = date;
         });
-        if (!updated.length) return '';
-        var names = updated.map(function (resource) { return resource[1]; }).join('、');
-        return '<span class="lesson-update-badge" aria-label="本课有更新课件" title="已更新：' + escapeHTML(names) + '">更新</span>';
+        return latest ? '<span class="lesson-update-badge">更新 ' + updateDateHTML(latest) + '</span>' : '';
+      }
+
+      function resourceUpdateHTML(meta, feedback, url) {
+        var date = updateDate(meta);
+        if (!date) return (feedback ? feedback.date(url) : '') +
+          '<p class="resource-description"><span class="resource-summary-label">最新更新</span>' + escapeHTML(meta.updateSummary || '暂无更新简介') + '</p>';
+        var versionInSummary = meta.updateSummary.match(/\bv\d+(?:\.\d+)+(?:[-+][\da-z.-]+)?/i);
+        var version = typeof meta.version === 'string' && meta.version.trim() || (versionInSummary && versionInSummary[0]);
+        var versionLabel = version ? '版本 ' + escapeHTML(version) : '提交版本 ' + escapeHTML(String(meta.commit).slice(0, 7));
+        var summary = meta.updateSummary.trim();
+        if (versionInSummary && summary.indexOf(versionInSummary[0]) === 0) {
+          summary = summary.slice(versionInSummary[0].length).replace(/^[\s:：]+/, '') || summary;
+        }
+        return '<p class="resource-release">更新于 ' + updateDateHTML(date) +
+          ' <span class="resource-release-version">' + versionLabel + '</span></p>' +
+          '<p class="resource-description"><span class="resource-summary-label">更新介绍</span>' + escapeHTML(summary) + '</p>';
       }
 
       function resourceHTML(book, resource) {
@@ -198,8 +227,8 @@
         var updateMeta = (window.AIHTML_METADATA || {})[resource[4]] || {};
         return '<article class="resource-card"><div class="resource-content">' +
           '<div class="resource-overview"><div class="resource-identity"><h5>' + escapeHTML(resource[1]) + '</h5><span class="resource-kind">' + escapeHTML(resourceTeachingType(updateMeta)) + '</span>' +
-          '<div class="resource-tech">'+resourceGrade(resource)+'</div></div><div class="resource-update">' + (feedback ? feedback.date(resource[4]) : '') +
-          '<p class="resource-description"><span class="resource-summary-label">最新更新</span>' + escapeHTML(updateMeta.updateSummary || '暂无更新简介') + '</p></div></div>' +
+          '<div class="resource-tech">'+resourceGrade(resource)+'</div></div><div class="resource-update">' +
+          resourceUpdateHTML(updateMeta, feedback, resource[4]) + '</div></div>' +
           networkBadge(resource, true) +
           '<div class="resource-bottom">'+(feedback ? feedback.render(resource[4]) : '')+
           '<a class="lesson-open" href="' + escapeHTML(resource[4]) + '" aria-label="进入' + escapeHTML(resource[1]) + '课件">进入课件' + arrow + '</a></div></div></article>';
@@ -216,10 +245,11 @@
             unit.lessons.map(function (lesson) {
               var resources = resourcesFor(book, lesson.code);
               var lessonId = 'resources-' + book.id + '-' + lesson.code.replace('.', '-');
+              var updateBadge = lessonUpdateBadge(resources);
               return '<details class="lesson-node' + (resources.length ? ' has-resources' : '') + '" data-lesson="' + escapeHTML(lesson.code) + '">' +
-                '<summary class="lesson-summary" aria-expanded="false" aria-controls="' + lessonId + '">' +
+                '<summary class="lesson-summary' + (updateBadge ? ' has-update-date' : '') + '" aria-expanded="false" aria-controls="' + lessonId + '">' +
                   '<span class="lesson-code">' + escapeHTML(lesson.code) + '</span><h4>' + escapeHTML(lesson.title) + '</h4>' +
-                  lessonUpdateBadge(resources) + lessonNetworkBadges(resources) +
+                  updateBadge + lessonNetworkBadges(resources) +
                   (resources.length ? '<span class="resource-count" aria-label="' + resources.length + '份交互课件">' + resources.length + ' 份</span>' : '') + chevron +
                 '</summary>' +
                 '<div class="lesson-resources" id="' + lessonId + '">' +
