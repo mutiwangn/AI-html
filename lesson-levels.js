@@ -245,7 +245,7 @@
     '四上3.3声音的高低': { level: 1, note: 'SVG、钢尺慢放、振动对照与 Web Audio' },
     '四上3.3声音的高低_学生端': { level: 2, note: '电子拾音器 v2.0：Canvas 实测历史与可选正弦预测、持续拾音与独立录制、Web Audio 四种合成音色；麦克风需授权与安全页面，课堂共享需局域网服务', microphone: true },
     '四上3.4乐器的声音变化': { level: 1, note: 'SVG、琴弦与空气柱慢放、A/B 对照、编钟与骨笛演奏；Web Audio，无3D' },
-    '四上3.5设计我们的乐器': { level: 1, note: 'SVG、结构设计、连续调音、Web Audio、方案对照与制作单；无3D' },
+    '四上3.5设计我们的乐器': { level: 2, note: 'SVG自由构图与几何检查，Canvas软件三维投影、模型试听与作品导出；无WebGL' },
     '四上3.6改进我们的乐器': { level: 1, note: 'SVG、连续调音、结构改进与前后对照；Web Audio，实物录音另需麦克风授权' },
     '四上3.7声音的传播': { level: 1, note: 'SVG 课堂互动；Canvas 仅用于 PNG 导出，Web Audio 音效可选' },
     '四上3.8保护听力': { level: 1, note: 'SVG 耳剖面、鼓膜慢放、保护方案比较、场景分贝与实测记录；无3D' },
