@@ -202,7 +202,7 @@
           var date = updateDate((window.AIHTML_METADATA || {})[resource[4]] || {});
           if (date > latest) latest = date;
         });
-        return latest ? '<span class="lesson-update-badge">更新 ' + updateDateHTML(latest) + '</span>' : '';
+        return latest ? '<span class="lesson-update-badge">' + updateDateHTML(latest) + '更新</span>' : '';
       }
 
       function resourceUpdateHTML(meta, feedback, url) {
