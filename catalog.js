@@ -181,6 +181,25 @@
         }).join('');
       }
 
+      // Mark verified resource roles only; do not infer teaching uses for other lessons.
+      var lessonResourceRoles = {
+        './四上3.2声音的强弱/': '教师演示',
+        './四上3.3声音的高低/': '教师演示',
+        './四上3.3声音的高低_学生端/': '学生互动'
+      };
+      function lessonTeachingBadges(resources) {
+        var seen = {};
+        function render(label) {
+          if (!label || label === '初稿' || seen[label]) return '';
+          seen[label] = true;
+          return '<span class="lesson-use-badge">' + escapeHTML(label) + '</span>';
+        }
+        return resources.map(function (resource) {
+          var meta = (window.AIHTML_METADATA || {})[resource[4]] || {};
+          return render(lessonResourceRoles[resource[4]]) + render(resourceTeachingType(meta));
+        }).join('');
+      }
+
       // Imported timestamps alone do not mark a lesson as updated.
       function updateDate(meta) {
         if (typeof meta.updateSummary !== 'string' || !meta.updateSummary.trim() || !meta.commit ||
@@ -245,12 +264,15 @@
             unit.lessons.map(function (lesson) {
               var resources = resourcesFor(book, lesson.code);
               var lessonId = 'resources-' + book.id + '-' + lesson.code.replace('.', '-');
+              var typeBadges = lessonNetworkBadges(resources) + lessonTeachingBadges(resources);
               var updateBadge = lessonUpdateBadge(resources);
               return '<details class="lesson-node' + (resources.length ? ' has-resources' : '') + '" data-lesson="' + escapeHTML(lesson.code) + '">' +
-                '<summary class="lesson-summary' + (updateBadge ? ' has-update-date' : '') + '" aria-expanded="false" aria-controls="' + lessonId + '">' +
-                  '<span class="lesson-code">' + escapeHTML(lesson.code) + '</span><h4>' + escapeHTML(lesson.title) + '</h4>' +
-                  updateBadge + lessonNetworkBadges(resources) +
-                  (resources.length ? '<span class="resource-count" aria-label="' + resources.length + '份交互课件">' + resources.length + ' 份</span>' : '') + chevron +
+                '<summary class="lesson-summary" aria-expanded="false" aria-controls="' + lessonId + '">' +
+                  '<span class="lesson-code">' + escapeHTML(lesson.code) + '</span>' +
+                  '<div class="lesson-title-group"><h4>' + escapeHTML(lesson.title) + '</h4>' +
+                  (typeBadges ? '<span class="lesson-type-badges">' + typeBadges + '</span>' : '') + '</div>' +
+                  '<span class="lesson-trailing">' + updateBadge +
+                  (resources.length ? '<span class="resource-count" aria-label="' + resources.length + '份交互课件">' + resources.length + ' 份</span>' : '') + '</span>' + chevron +
                 '</summary>' +
                 '<div class="lesson-resources" id="' + lessonId + '">' +
                   (resources.length ? resources.map(function (resource) { return resourceHTML(book, resource); }).join('') : '<p class="empty-lesson">这一课的交互课件待补充。</p>') +
