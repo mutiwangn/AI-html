@@ -681,8 +681,12 @@ window.AIHTML_METADATA = {
   },
   "./四上3.8保护听力/": {
     "id": "e0ce3eef40cdae005cff9e2a72dd9e92",
-    "updatedAt": "2026-11-13T09:39:01Z",
-    "commit": "9ec4a81d1325e48e09dc033c4d4402d32431aba6"
+    "updatedAt": "2026-12-10T08:57:04Z",
+    "commit": "e6faa2a6b84450ba06c583b674166ba6e6d60bd8",
+    "version": "2.0",
+    "updateSummary": "新增外耳、中耳、内耳及逐结构透明聚焦；追踪声波到神经信号，比较五类结构故障、强声与持续噪声，保留保护方案和实测记录。",
+    "teachingType": "互动探究",
+    "teachingTypeCommit": "e6faa2a6b84450ba06c583b674166ba6e6d60bd8"
   },
   "./四下3.2点亮小灯泡/": {
     "id": "da31ea25e68ed82147b8a37121756472",
