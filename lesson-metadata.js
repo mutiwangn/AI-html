@@ -594,11 +594,11 @@ window.AIHTML_METADATA = {
   "./四上2.2认识呼吸器官/": {
     "id": "a442b5153f3f2b3472729948f1cd22c5",
     "updatedAt": "2026-12-11",
-    "commit": "78be0028e8d5e5e6e7e543615a5065d66c34732c",
-    "version": "离线轻量版",
-    "updateSummary": "现行双页课件：OpenStax 解剖图六站点选定位、吸呼气对照与瓶式模型联动；清理内嵌图片的空白元数据，单HTML 2.05 MB，图像扫描数据与功能不变，可下载离线使用。",
+    "commit": "f54b5dceadca144836601964fd4070b5d67a59cc",
+    "version": "Z-Anatomy 离线轻量版",
+    "updateSummary": "Z-Anatomy 三维离线轻量版：保留31个解剖网格、呼吸动画与气流、动态轮廓、局部放大及瓶式呼吸模型；背景网格减面，坐标量化并在本地重建形变，单HTML约2.73 MB。",
     "teachingType": "互动探究",
-    "teachingTypeCommit": "78be0028e8d5e5e6e7e543615a5065d66c34732c"
+    "teachingTypeCommit": "f54b5dceadca144836601964fd4070b5d67a59cc"
   },
   "./四上2.3呼吸的变化/": {
     "id": "9c597e23cfe99c182ad1f3cb0a58d6db",
