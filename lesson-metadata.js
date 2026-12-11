@@ -598,8 +598,12 @@ window.AIHTML_METADATA = {
   },
   "./四上2.3呼吸的变化/": {
     "id": "9c597e23cfe99c182ad1f3cb0a58d6db",
-    "updatedAt": "2026-11-13T09:39:01Z",
-    "commit": "9ec4a81d1325e48e09dc033c4d4402d32431aba6"
+    "updatedAt": "2026-12-11",
+    "commit": "1ae04c986c73b4efe35e3ebb9982a958096de85b",
+    "version": "v1.0 轻量版",
+    "updateSummary": "运动计时与节拍音效、60秒呼吸与脉搏记录、2–4组呼吸模型对比、肺泡双向气体交换和三维动脉观察；模型及音频无损压缩至2.79 MB，支持离线与二维兼容视图。",
+    "teachingType": "互动探究",
+    "teachingTypeCommit": "1ae04c986c73b4efe35e3ebb9982a958096de85b"
   },
   "./四上2.4测量肺活量/": {
     "id": "2a5ba89a3d53612723ea942fa7ca2dbc",
