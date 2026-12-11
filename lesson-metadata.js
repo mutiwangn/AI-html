@@ -593,8 +593,12 @@ window.AIHTML_METADATA = {
   },
   "./四上2.2认识呼吸器官/": {
     "id": "a442b5153f3f2b3472729948f1cd22c5",
-    "updatedAt": "2026-11-13T09:39:01Z",
-    "commit": "9ec4a81d1325e48e09dc033c4d4402d32431aba6"
+    "updatedAt": "2026-12-11",
+    "commit": "78be0028e8d5e5e6e7e543615a5065d66c34732c",
+    "version": "离线轻量版",
+    "updateSummary": "现行双页课件：OpenStax 解剖图六站点选定位、吸呼气对照与瓶式模型联动；清理内嵌图片的空白元数据，单HTML 2.05 MB，图像扫描数据与功能不变，可下载离线使用。",
+    "teachingType": "互动探究",
+    "teachingTypeCommit": "78be0028e8d5e5e6e7e543615a5065d66c34732c"
   },
   "./四上2.3呼吸的变化/": {
     "id": "9c597e23cfe99c182ad1f3cb0a58d6db",
