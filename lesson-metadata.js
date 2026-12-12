@@ -398,8 +398,11 @@ window.AIHTML_METADATA = {
   },
   "./三上3.6运动和能量/": {
     "id": "b62b5b8d2322a71839bb0517c4cf980e",
-    "updatedAt": "2026-11-14T10:40:09Z",
-    "commit": "5e4bad39dab6438fb546b5367ef2a791d599cb15"
+    "updatedAt": "2026-12-12T13:52:38Z",
+    "commit": "4d4ab7cbfad72c5f42ca207e703641ae577610e3",
+    "updateSummary": "改为单屏开放物理操作台：从水平面拖放球或小车，调节坡度、板长、物体与接触表面，使用同位标记比较模拟位移，记录可导出。教材教参已核，实体希沃未验。",
+    "teachingType": "互动探究",
+    "teachingTypeCommit": "4d4ab7cbfad72c5f42ca207e703641ae577610e3"
   },
   "./三上3.7设计和制作过山车/": {
     "id": "a5c4a896654c46a0458a8003ba2bdd2a",
