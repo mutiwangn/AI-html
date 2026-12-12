@@ -1,66 +1,967 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>运动和能量</title><meta name="aihtml-compat-level" content="1"><style>*{box-sizing:border-box}body{margin:0;background:#f3f6f1;color:#2d4a3d;font:21px/1.65 system-ui,'Microsoft YaHei',sans-serif}header{padding:16px 4vw;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:white}h1{font-size:32px;margin:0}h2{font-size:27px;margin:0 0 16px}button,select{font:inherit}button{padding:10px 18px;min-height:50px;background:white;border:1px solid #bfd2be;border-radius:12px;color:inherit;cursor:pointer}button[aria-pressed=true],.primary{background:#397554;color:white}button:focus-visible,select:focus-visible{outline:4px solid #d59c38;outline-offset:3px}main{max-width:1350px;padding:24px;margin:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.card{padding:26px;background:white;border:1px solid #d9e4d3;border-radius:22px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0}.notice{padding:16px;background:#f0f6e9;border-left:4px solid #83a561}.muted{font-size:16px;color:#6d816c}.hidden{display:none!important}.choices{display:grid;gap:14px}.choices button{text-align:left}.feedback{min-height:110px;color:#795e2e}.symbol{font-size:100px;text-align:center;background:#f5f9ef;border-radius:16px;min-height:180px}.tag{display:inline-block;padding:4px 12px;background:#e8f0dc;border-radius:20px;font-size:16px}select{padding:9px;border:1px solid #b6cbb1;border-radius:9px;color:inherit;background:white;width:100%}label{display:block;margin:16px 0 5px}.entry{border:1px solid #d8e3d0;padding:18px;border-radius:14px;margin:16px 0}footer{padding:16px 26px;font-size:15px;color:#6c806d}dialog{max-width:720px;width:90%;padding:28px;border:0;border-radius:20px;color:inherit}dialog::backdrop{background:#2d4a3daa}@media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:12px}.card{padding:18px}}input{font:inherit;padding:9px;width:100%;min-height:48px}svg{width:100%;height:auto}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #dde5db;text-align:left}.map button{min-width:54px}#scene{background:#eef5ed;border-radius:18px}.pill{padding:7px 13px;background:#e7f1e3;border-radius:30px}.answer{min-height:90px}input[type=checkbox]{width:22px;min-height:22px}.inline{display:flex;gap:10px;align-items:center}#model{background:#eef5ed}input[type=range]{padding:0}.circle{display:inline-block;width:13px;height:13px;background:#dc7d43;border-radius:50%}.stat{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat>div{padding:12px;background:#edf5e8;border-radius:12px}.stat strong{font-size:30px}.compact{font-size:17px}input[type=number]{max-width:150px}table{font-size:19px}td input{max-width:105px!important}caption{text-align:left;font-weight:bold}#track{background:#eff6ea}th{white-space:nowrap}#track{background:#eff6ea}.stat strong{font-size:27px}#scene{background:#f0f6eb}.checks label{display:flex;align-items:start;gap:12px}.checks input{width:24px;min-height:24px;flex:none}.bar{height:24px;background:#dae7d2;border-radius:14px;overflow:hidden}.bar i{display:block;height:100%;background:#7da66d}.entry{margin:16px 0}</style>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="aihtml-compat-level" content="1">
+<meta name="description" content="运动和能量：拖动小球或小车，自由调整斜面与器材，观察碰撞并记录木块位移。可离线使用的单体 HTML 物理实验操作台。">
+<title>运动和能量 · 实验操作台</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7fb;--paper:#fff;--ink:#20334c;--muted:#63758d;--line:#dce4ef;--blue:#2563d9;--blue-soft:#eaf1ff;--teal:#087f8c;--amber:#b66a1d;--radius:16px;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:16px}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{background:var(--bg);color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation}button,input,select{font:inherit}button{border:1px solid var(--line);color:var(--ink);background:#fff;border-radius:10px;min-height:46px;padding:10px 16px;cursor:pointer;font-weight:600;white-space:nowrap}button:hover{background:#f1f5fc;border-color:#b6c8e2}button:active{transform:translateY(1px)}button:disabled{opacity:.43;cursor:default;transform:none}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.primary:hover{background:#1d54bd}button.ghost{background:transparent;border-color:transparent}button[aria-pressed=true]{background:var(--blue-soft);border-color:#9bb8ee;color:#154da9}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #f2b54b;outline-offset:3px}button svg{width:21px;height:21px;vertical-align:middle;flex-shrink:0}button.icon-btn{width:46px;padding:9px;display:grid;place-items:center}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}
+.app{height:100%;height:100dvh;display:grid;grid-template-rows:74px minmax(0,1fr);padding:0 20px 20px;gap:4px}.topbar{display:flex;align-items:center;gap:24px}.title{display:flex;align-items:baseline;gap:20px;min-width:0}.title h1{font-size:26px;letter-spacing:1px;font-weight:750;margin:0;white-space:nowrap}.title span{font-size:16px;color:var(--muted);border-left:1px solid #c9d3e0;padding-left:20px;white-space:nowrap}.top-actions{margin-left:auto;display:flex;gap:10px;align-items:center}.counter{display:inline-grid;place-items:center;min-width:23px;height:23px;font-size:13px;border-radius:7px;background:var(--blue-soft);color:var(--blue);margin-left:6px}.workbench{display:grid;grid-template-columns:minmax(0,1fr) 284px;gap:16px;min-height:0}.stage{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);overflow:hidden;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto}.stage-canvas{position:relative;min-height:0;overflow:hidden}.scene{display:block;width:100%;height:100%;touch-action:none;outline:none}.stage-caption{position:absolute;top:23px;left:24px;right:200px;pointer-events:none}.stage-caption p{font-size:21px;font-weight:600;line-height:1.55;margin:0;max-width:600px}.stage-caption .detail{font-size:15px;font-weight:400;color:var(--muted);margin-top:5px}.readout{position:absolute;top:22px;right:25px;pointer-events:none;text-align:right}.readout .label{display:block;font-size:15px;color:var(--muted);margin-bottom:3px}.readout strong{font-size:42px;line-height:1.15;font-weight:720;font-variant-numeric:tabular-nums;letter-spacing:-1px}.readout .unit{font-size:18px;margin-left:7px;color:var(--muted)}.readout[data-empty=true] strong{color:#a9b7c9}.stage-tools{display:flex;gap:10px;align-items:center;min-height:76px;padding:12px 20px;border-top:1px solid var(--line);background:#fbfcfe;flex-wrap:nowrap}.stage-tools .spacer{flex:1}.stage-tools .speed{min-width:78px;padding-left:12px;padding-right:12px}.stage-tools .status-dot{width:8px;height:8px;border-radius:50%;background:#93a6be}.stage-tools .status-dot.running{background:#108791}.auto-note{font-size:14px;color:var(--muted);white-space:nowrap}.inspector{display:flex;flex-direction:column;min-height:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);overflow:hidden}.object-tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:8px;gap:4px;border-bottom:1px solid var(--line)}.object-tabs button{border:0;font-size:17px;padding:10px 3px;font-weight:650;min-height:45px;border-radius:9px;color:var(--muted)}.object-tabs button[aria-selected=true]{background:var(--blue-soft);color:#1d56b1}.properties{padding:21px 20px 14px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}.properties h2{font-size:19px;margin:0 0 22px;font-weight:650}.field{margin-bottom:25px}.field:last-child{margin-bottom:0}.field-label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:17px;margin-bottom:12px;color:#40536d}.field-value{color:var(--ink);font-size:23px;display:inline-flex;align-items:baseline;gap:3px;font-weight:650;font-variant-numeric:tabular-nums}.field-value small{font-size:15px;color:var(--muted);font-weight:400}.field-value input{width:65px;padding:0;border:0;text-align:right;background:transparent;color:inherit;font:inherit;-moz-appearance:textfield;appearance:textfield;border-radius:3px}.field-value input::-webkit-inner-spin-button,.field-value input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}input[type=range]{width:100%;height:30px;margin:0;padding:0;accent-color:var(--blue);cursor:pointer;background:transparent;touch-action:pan-y}input[type=range]:disabled{opacity:.4;cursor:default}input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:5px;background:#dce6f5}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;border:3px solid #fff;background:var(--blue);box-shadow:0 1px 5px #355f8b40}input[type=range]{-webkit-appearance:none;appearance:none}input[type=range]::-moz-range-track{height:6px;border-radius:5px;background:#dce6f5}input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid #fff;border-radius:50%;background:var(--blue)}.range-ends{display:flex;justify-content:space-between;font-size:13px;color:#8997ab;margin-top:2px}.segmented{display:flex;gap:6px;margin-bottom:23px}.segmented button{flex:1;min-width:0;font-size:17px;padding:9px 5px}.select-label{display:block;color:#40536d;font-size:16px;margin-bottom:9px}select{width:100%;min-height:45px;border:1px solid #d8e1ed;background:#f8faff;border-radius:9px;padding:7px 11px;color:var(--ink);font-size:17px;cursor:pointer}.field-help{font-size:13px;line-height:1.6;color:#7a899d;margin:9px 0 0}.property-note{font-size:14px;line-height:1.7;color:var(--muted);margin:15px 0 0}.compare{border-top:1px solid var(--line);padding:15px 20px;background:#fbfcfe;min-height:96px}.compare-title{font-size:13px;color:#7a899d;margin-bottom:6px}.compare p{font-size:15px;line-height:1.65;margin:0;color:#425b7a}.compare .changed{color:#a45b15}.recent{display:flex;gap:7px;margin-top:12px}.recent button{flex:1;min-width:0;padding:8px 4px;border-radius:8px;font-size:12px;font-weight:400;line-height:1.5}.recent b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.recent small{font-size:12px;color:var(--muted)}.toast{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);background:#20334c;color:#fff;border-radius:10px;padding:12px 19px;font-size:16px;max-width:90%;text-align:center;box-shadow:0 5px 18px #15345320;pointer-events:none;z-index:5}.scene .draggable{cursor:grab}.scene .draggable:active{cursor:grabbing}.scene .selectable{cursor:pointer}.scene .noninteractive{pointer-events:none}.scene text{font-family:inherit;user-select:none}.scene .hit-target{fill:transparent;stroke:transparent;pointer-events:all}.scene .handle{fill:#fff;stroke:#8aa9d7;stroke-width:2}.scene .handle-mark{stroke:#6c8dbd;stroke-width:2;stroke-linecap:round}.scene [data-part]:focus-visible{outline:none;filter:drop-shadow(0 0 4px #df9c18)}
+.modal{position:fixed;inset:0;display:grid;place-items:center;padding:28px;background:#20334c60;backdrop-filter:blur(4px);z-index:50}.modal-panel{background:#fff;border:1px solid #e4e9f2;border-radius:20px;width:min(1100px,96vw);max-height:91vh;display:flex;flex-direction:column;box-shadow:0 20px 80px #172e5140;overflow:hidden}.modal-head{display:flex;align-items:center;gap:16px;padding:23px 28px;border-bottom:1px solid var(--line)}.modal-head h2{font-size:24px;margin:0;flex:1}.modal-body{padding:20px 28px;overflow:auto;min-height:0;user-select:text}.modal-foot{padding:16px 28px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}.modal-foot .footnote{font-size:14px;color:var(--muted);flex:1;line-height:1.6}.records-table{border-collapse:collapse;width:100%;font-size:17px;white-space:nowrap}.records-table th{text-align:left;font-size:14px;font-weight:500;color:var(--muted);padding:12px 13px;border-bottom:1px solid var(--line)}.records-table td{padding:15px 13px;border-bottom:1px solid #edf1f6;vertical-align:middle}.records-table tbody tr.reference{background:#f0f5ff}.records-table td:nth-child(2){white-space:normal;max-width:310px;min-width:140px}.records-table strong{font-size:23px;font-variant-numeric:tabular-nums;font-weight:650}.records-table small{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}.records-table button{font-size:14px;min-height:39px;padding:7px 10px}.empty{text-align:center;color:var(--muted);font-size:18px;padding:55px 20px}.table-wrap{overflow:auto}.record-detail{font-size:15px;line-height:1.8;color:var(--muted);margin:16px 0 2px}.help-panel{max-width:760px}.help-panel .modal-body{font-size:17px;line-height:1.85}.help-panel h3{font-size:18px;margin:18px 0 6px;color:#284e80}.help-panel p{margin:0 0 13px}.help-panel p:last-child{margin-bottom:0}.source-note{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:15px}.mobile-label{display:none}
+@media(min-width:1700px){:root{font-size:18px}.app{grid-template-rows:86px 1fr;padding:0 26px 26px;gap:8px}.workbench{grid-template-columns:minmax(0,1fr) 330px;gap:20px}.topbar h1{font-size:32px}.title span{font-size:19px}.top-actions button{font-size:18px;min-height:50px}.stage-caption p{font-size:25px}.stage-caption .detail{font-size:17px}.readout strong{font-size:52px}.readout .label{font-size:18px}.properties{padding:27px 26px}.field{margin-bottom:32px}.field-label{font-size:20px}.field-value{font-size:28px}.field-value input{width:78px}.field-value small{font-size:17px}.object-tabs button{font-size:20px;min-height:50px}.stage-tools{min-height:86px;padding:16px 24px}.stage-tools button{font-size:19px}.compare{padding:20px 26px}.compare p{font-size:17px}.recent b{font-size:22px}.recent button{font-size:14px}.field-help{font-size:15px}.select-label,select{font-size:19px}}
+@media(max-width:1150px){.app{padding:0 12px 12px;grid-template-rows:66px 1fr}.workbench{grid-template-columns:minmax(0,1fr) 245px;gap:10px}.title{gap:12px}.title h1{font-size:23px}.title span{font-size:14px;padding-left:12px}.top-actions{gap:6px}.top-actions button{padding:8px 11px}.properties{padding:18px 16px}.field-value input{width:53px}.field{margin-bottom:21px}.stage-caption{left:18px;top:19px;right:160px}.stage-caption p{font-size:18px}.stage-caption .detail{font-size:13px}.readout{right:18px;top:18px}.readout strong{font-size:35px}.readout .label{font-size:14px}.stage-tools{padding:10px 12px;gap:7px;min-height:68px}.stage-tools button{padding:9px 11px;font-size:15px}.auto-note{display:none}.compare{padding:13px 16px}.compare p{font-size:14px}.object-tabs button{font-size:16px}}
+@media(max-height:700px) and (min-width:801px){.app{grid-template-rows:58px 1fr;padding-bottom:10px}.topbar h1{font-size:22px}.properties{padding-top:13px;padding-bottom:10px}.field{margin-bottom:15px}.field-label{margin-bottom:5px}.range-ends{display:none}.segmented{margin-bottom:15px}.compare{padding-top:10px;padding-bottom:10px;min-height:70px}.recent{display:none}.property-note{font-size:12px;margin-top:8px}.stage-caption p{font-size:17px}.stage-caption .detail{font-size:13px}.stage-tools{min-height:61px;padding-top:7px;padding-bottom:7px}}
+@media(max-width:800px){.app{grid-template-rows:60px 1fr;padding:0 10px 10px;gap:0}.title h1{font-size:21px}.title span{display:none}.top-actions button{font-size:14px;padding:8px 10px;min-height:40px}.top-actions button.icon-btn{width:40px;min-height:40px}.workbench{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 208px;gap:9px}.inspector{display:grid;grid-template-columns:100px minmax(0,1fr);border-radius:12px}.object-tabs{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:3px;border-bottom:0;border-right:1px solid var(--line);padding:7px}.object-tabs button{font-size:16px;min-height:0;padding:6px}.properties{padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;align-content:start}.properties h2{display:none}.properties .field{margin:0}.properties .field-label{font-size:15px;margin-bottom:6px}.properties .field-value{font-size:21px}.properties .field-value input{width:56px}.properties .range-ends{display:none}.properties .field-help{display:none}.properties .segmented{margin:0;grid-column:1/-1;max-width:240px}.properties .segmented button{min-height:36px;padding:5px;font-size:15px}.properties .property-note{display:none}.properties .select-label{font-size:14px;margin-bottom:5px}.properties select{min-height:37px;font-size:15px;padding:6px}.compare{display:none}.stage-caption{left:16px;top:14px;right:154px}.stage-caption p{font-size:16px}.stage-caption .detail{font-size:12px;margin-top:4px}.readout{top:14px;right:16px}.readout strong{font-size:32px}.readout .label{font-size:12px}.readout .unit{font-size:14px}.stage-tools{min-height:56px;padding:7px 10px;gap:6px}.stage-tools button{min-height:39px;font-size:14px;padding:7px 10px}.stage-tools .speed{min-width:64px}.stage-tools .spacer{display:none}.stage-tools #pauseButton{margin-left:auto}.modal{padding:12px}.modal-panel{max-height:95vh;border-radius:15px;width:100%}.modal-head{padding:16px 18px}.modal-head h2{font-size:21px}.modal-body{padding:13px 16px}.modal-foot{padding:12px 16px;flex-wrap:wrap}.modal-foot .footnote{flex-basis:100%;font-size:12px}.modal-foot button{min-height:41px;font-size:14px}.records-table td,.records-table th{padding:10px;font-size:14px}.records-table td:nth-child(2){white-space:normal;max-width:310px;min-width:140px}.records-table strong{font-size:20px}}
+@media(max-width:480px){.topbar{gap:5px}.title h1{font-size:18px;letter-spacing:0}.top-actions{gap:3px}.top-actions button{padding:7px;font-size:13px}.top-actions button.icon-btn{width:35px}.counter{min-width:18px;height:19px;font-size:11px;margin-left:3px}.workbench{grid-template-rows:minmax(0,1fr) 220px}.inspector{grid-template-columns:77px 1fr}.properties{padding:13px 12px;gap:12px}.properties .field-label{font-size:13px;gap:2px}.properties .field-value{font-size:19px}.properties .field-value input{width:46px}.properties .field-value small{font-size:12px}.properties .select-label{font-size:13px}.object-tabs button{font-size:14px}.stage-caption{right:113px;left:12px}.stage-caption p{font-size:14px}.stage-caption .detail{font-size:11px;line-height:1.5}.readout{right:12px}.readout strong{font-size:27px}.readout .unit{font-size:12px;margin-left:3px}.stage-tools{gap:5px;padding-left:8px;padding-right:8px}.stage-tools button{font-size:12px;padding:7px 8px}.stage-tools .speed{min-width:52px}.stage{border-radius:12px}.help-panel .modal-body{font-size:15px}.help-panel h3{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{html,body{height:auto;overflow:visible}.app{display:none}.modal{position:static;background:#fff;padding:0;display:block}.modal[hidden]{display:none}.modal-panel{width:100%;max-height:none;box-shadow:none;border:0}.modal-body{overflow:visible}.modal-foot,.modal-head button,.records-table button{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="title"><h1>运动和能量</h1><span>实验操作台</span></div>
+    <nav class="top-actions" aria-label="课件工具">
+      <button id="recordsButton">实验记录 <span class="counter" id="recordCount">0</span></button>
+      <button id="settingsButton" class="icon-btn" aria-label="设置与模型说明" title="设置与模型说明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9.2 3-.8 2.1-2.3.3-1.9 3.2 1.4 1.9-.3 2.4-1.1 1.8 1.8 3.2 2.4.2.9 2.1h3.8l.9-2.1 2.4-.2 1.8-3.2-1.2-1.8-.2-2.4 1.4-1.9-1.9-3.2-2.3-.3-.8-2.1z" transform="translate(1 1)"/><circle cx="12" cy="12" r="3.1"/></svg></button>
+      <button id="fullscreenButton" class="icon-btn" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+    </nav>
+  </header>
+  <main class="workbench">
+    <section class="stage" aria-label="斜面碰撞实验">
+      <div class="stage-canvas" id="stageCanvas">
+        <div class="stage-caption"><p id="statusText">把小球拖上斜面，松手释放</p><p class="detail" id="statusDetail">重复实验时，请从同一个标记处释放。</p></div>
+        <div class="readout" id="readout" data-empty="true"><span class="label">木块滑行</span><strong id="distanceValue">—</strong><span class="unit" id="distanceUnit">cm</span></div>
+        <svg class="scene" id="scene" viewBox="0 0 1000 650" role="group" aria-label="可以拖动的小球、可调坡度的斜面、水平木块和测量尺">
+          <defs>
+            <linearGradient id="ballSteel" x1=".12" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#8bb5ee"/><stop offset=".4" stop-color="#3978c5"/><stop offset="1" stop-color="#164579"/></linearGradient>
+            <linearGradient id="ballWood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7bf7c"/><stop offset="1" stop-color="#ac702d"/></linearGradient>
+            <linearGradient id="ballRubber" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5cc1b2"/><stop offset="1" stop-color="#127e78"/></linearGradient>
+            <linearGradient id="woodFace" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e7b66d"/><stop offset="1" stop-color="#cd8c3d"/></linearGradient>
+            <pattern id="feltPattern" width="9" height="6" patternUnits="userSpaceOnUse"><path d="M0 5 4 2m2 3 3-3" stroke="#d5e4dd" stroke-width="1"/></pattern>
+            <filter id="softShadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#17324f" flood-opacity=".13"/></filter>
+          </defs>
+          <g id="groundLayer"></g><g id="rampLayer"></g><g id="referenceLayer"></g><g id="measureLayer"></g><g id="blockLayer"></g><g id="moverLayer"></g><g id="frontLayer"></g>
+        </svg>
+        <div class="toast" id="toast" role="status" hidden></div>
+      </div>
+      <div class="stage-tools">
+        <button id="resetButton">器材归位</button>
+        <button id="repeatButton" class="primary">同位释放</button>
+        <span class="spacer"></span><span class="auto-note">停稳后自动记录</span>
+        <button id="pauseButton" aria-label="暂停实验" disabled>暂停</button>
+        <button id="slowButton" class="speed" aria-pressed="false">慢动作</button>
+      </div>
+    </section>
+    <aside class="inspector" aria-label="实验条件">
+      <div class="object-tabs" role="tablist" aria-label="选择器材">
+        <button id="tabRamp" role="tab" data-inspect="ramp" aria-selected="true" aria-controls="properties">斜面</button>
+        <button id="tabMover" role="tab" data-inspect="mover" aria-selected="false" aria-controls="properties">小球</button>
+        <button id="tabBlock" role="tab" data-inspect="block" aria-selected="false" aria-controls="properties">木块</button>
+      </div>
+      <div class="properties" id="properties" role="tabpanel" aria-labelledby="tabRamp"></div>
+      <div class="compare"><div class="compare-title" id="compareTitle">重复实验</div><p id="compareText">保留释放标记，让每次比较有依据。</p><div class="recent" id="recent" hidden></div></div>
+    </aside>
+  </main>
+</div>
+<div class="modal" id="recordsModal" role="dialog" aria-modal="true" aria-labelledby="recordsTitle" hidden>
+  <div class="modal-panel">
+    <div class="modal-head"><h2 id="recordsTitle">实验记录</h2><button data-close="recordsModal" class="icon-btn" aria-label="关闭记录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="modal-body"><div class="table-wrap" id="recordsContent"></div><p id="recordDetail" class="record-detail"></p></div>
+    <div class="modal-foot"><span class="footnote">数据来自本页模型，保存在当前浏览器。完整条件随 CSV 一同导出。</span><button id="clearRecordsButton">清空记录</button><button id="exportButton" class="primary">导出 CSV</button></div>
+  </div>
+</div>
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+  <div class="modal-panel help-panel">
+    <div class="modal-head"><h2 id="settingsTitle">设置与模型说明</h2><button data-close="settingsModal" class="icon-btn" aria-label="关闭设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="modal-body">
+      <h3>像操作实物一样探索</h3><p>把水平面上的小球或小车拖到斜面，松手后从静止开始运动。拖动坡顶的圆形把手可调坡度；点击斜面、运动物体或木块，可调整相应条件。“同位释放”会从保留的标记处再做一次。</p>
+      <h3>把比较条件说清楚</h3><p>释放标记按沿轨道距坡脚的实际距离保存。改变坡度时，同一标记的高度会变化；改变板长时，标记保持原来的距离。原标记落在新板外时，需要重新选择释放位置。每次实验都会把木块前沿放回同一个起始线。</p>
+      <h3>大小、质量与材质</h3><p>这里使用可配重的模型球和小车。质量可单独调整；“表面材质”指接触表层，不代表整个物体一定是均匀实心的同种材料。木块尺寸与质量也可分别控制，便于一次只改变一个条件。</p>
+      <h3>怎样理解模拟结果</h3><p>模型按重力、滚动阻力、碰撞及木块与桌面的摩擦逐步计算。球和车受轨道约束，不模拟腾空、打滑或翻倒；坡脚有短圆滑连接。材质参数用于教学比较，不能当作真实器材的标定值。木块滑行距离是作用效果的证据，不是能量的直接读数。</p>
+      <p>模型重复相同条件会给出相同结果。真实实验可能存在测量差异，需要实际操作与记录。网页自动区分“未碰到”“碰到但未推动”和有位移的实验。</p>
+      <p class="source-note">依据所提供的《科学》三年级上册第三单元第 6 课《运动和能量》及教学用书“探索 2”的实验条件设计。单体 HTML，无需联网加载资源。</p>
+    </div>
+    <div class="modal-foot"><span class="footnote">恢复器材默认值会保留实验记录。</span><button id="defaultsButton">恢复默认器材</button><button data-close="settingsModal" class="primary">回到实验</button></div>
+  </div>
+</div>
+<div class="visually-hidden" id="liveRegion" aria-live="polite"></div>
+<script>
+/*
+ * BenchPhysics — an offline, one-degree-of-freedom classroom apparatus.
+ * Units: metres, kilograms, seconds, radians; world y points upward.
+ *
+ * The ball rolls without slipping; the cart has freely rolling disk wheels.
+ * Neither body leaves the guiding track, tips, nor deforms. Rolling resistance
+ * is separate from sliding friction. Mass is independently adjustable ballast;
+ * the named material describes the contact surface, not a claimed bulk density.
+ *
+ * Important collision approximation: rolling remains constrained during an
+ * impact. Thus its generalized inertia is A=m+sum(I/r²), not just m. Impact
+ * impulses conserve A*v + M*V and reduce the corresponding kinetic energy.
+ * Ground/guide impulses mean that ordinary mover+block linear momentum alone
+ * is not the conserved quantity in this constrained model.
+ *
+ * Physics references for the assumptions (parameter presets are illustrative):
+ * https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion
+ * https://openstax.org/books/university-physics-volume-1/pages/6-2-friction
+ * https://box2d.org/documentation/md_simulation.html#rolling-resistance
+ */
+const BenchPhysics = (() => {
+  'use strict';
 
-<style id="physical-stage-v4">
-:root{--uv-bg:#F3F1F5;--uv-accent:#765B96;--uv-soft:#E8E1EF;--ink:#40394E}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#40394E;color:#40394E}body{font:20px/1.45 system-ui,'Microsoft YaHei',sans-serif}#lesson-screen,#projector-frame{position:absolute;width:1600px;height:900px;overflow:hidden;background:#F3F1F5;padding:24px 32px 16px;display:grid;grid-template-rows:80px minmax(0,1fr) 24px;gap:12px;transform-origin:top left}#lesson-screen{left:50%;top:50%;transform-origin:center}header{background:none;border-bottom:1px solid #D8D2DF;padding:0 0 16px;flex-wrap:nowrap;gap:30px}h1{font-size:32px;letter-spacing:1px}header>.row{margin:0;gap:8px}button,select{font-size:20px;min-height:46px;border:1px solid #D8D2DF;border-radius:7px;padding:8px 15px;color:#51475F;background:#FAF9FB}button[aria-pressed=true],.primary{background:#765B96;color:#fff;border-color:#765B96}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #A45480;outline-offset:3px}main{margin:0;padding:0;max-width:none;min-height:0;overflow:hidden;position:relative}main>section{height:100%;min-height:0}.grid{grid-template-columns:1fr;gap:12px}main>section.stage-page,main>section>.stage-page{display:block;position:relative;height:100%}.stage-card{height:100%;padding:0;display:grid;grid-template-rows:55px minmax(0,1fr) 100px;overflow:hidden;border:0;border-radius:10px;background:#F3F1F5;position:relative}.stage-title{display:flex;align-items:center;gap:18px;padding:0 22px;background:#40394E;color:#F3F1F5}.stage-title h2{font-size:27px;margin:0}.stage-title .tag{background:none;color:#C9BED7;padding:0;font-size:14px;order:2}.visual-stage{background:#FAF9FB;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #D8D2DF}.visual-stage>svg{width:100%;height:100%;display:block;border-radius:0!important;background:#FAF9FB!important}.stage-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;align-content:center;border-top:1px solid #D8D2DF;padding:8px 4px;min-height:0}.stage-tools>.row{display:contents}.stage-tools label{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:18px}.stage-tools select{width:auto;max-width:220px}.stage-tools input[type=range]{width:220px;min-height:35px;accent-color:#765B96}.stage-tools input[type=checkbox]{accent-color:#765B96}.stage-tools p{margin:0;font-size:17px;color:#756C81}.stage-tools .compare-legend{display:flex;gap:15px;font-size:17px}.stage-tools .feedback{min-height:0}.stage-tools .inline{margin:0}.card{background:#FAF9FB;border-color:#D8D2DF;border-radius:10px}details.stage-detail{display:inline-block;font-size:18px}summary{cursor:pointer;list-style:none;border:1px solid #C7B9D4;border-radius:7px;padding:9px 14px;background:#E8E1EF;color:#594170;min-height:46px}details.stage-detail[open]{position:absolute;inset:12px;z-index:30;padding:64px 26px 26px;background:#F3F1F5;box-shadow:0 0 0 2000px #40394E99;border:1px solid #BBA7CC;border-radius:12px;overflow:auto}details.stage-detail[open]>summary{position:absolute;top:12px;right:16px}details.stage-detail .card{padding:20px}.choices{display:flex;flex-wrap:wrap;gap:12px}.choices button{flex:1}.notice{background:#E8E1EF;border-color:#A45480;padding:12px;color:#594170}.muted{color:#756C81}.feedback{color:#88496D;min-height:40px}.row{gap:10px}footer{padding:0;font-size:13px;color:#756C81;white-space:nowrap}main>section:not(.stage-page){overflow:auto}#entries{grid-template-columns:repeat(3,1fr)}.entry{margin:6px 0;padding:12px}#tool-record{position:static;z-index:3}#tool-record[open]{inset:12px;z-index:35;overflow:auto;padding:64px 26px 24px;background:#F3F1F5;box-shadow:0 0 0 2000px #40394E99;border:1px solid #BBA7CC;border-radius:12px}#tool-record[open]>summary{position:absolute;top:12px;right:16px}.tool-pagination{display:flex;gap:12px;align-items:center;margin-top:15px}.tool-page[hidden],[hidden]{display:none!important}#design{position:absolute;inset:105px 32px 50px;z-index:45;padding:65px 24px 24px;background:#F3F1F5;border:1px solid #BBA7CC;box-shadow:0 0 0 2000px #40394E99;overflow:auto}#close-design{position:absolute;right:20px;top:12px}.checks{display:flex;flex-wrap:wrap;gap:14px}.checks label{margin:8px 0}.evidence-data-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}#tables{grid-template-columns:1fr 1fr}#record input{min-height:32px}#realDistanceChart{height:300px}.lane-label{font-size:23px;fill:#51475F}.start-label{font-size:18px;fill:#756C81}.result-label{font-size:20px;fill:#96600b}#record p{margin:8px 0;font-size:18px}#record .notice{font-size:17px}#record .card{padding:16px}.real-bars{background:#FAF9FB;padding:12px}.compare-legend{color:#756C81}.stage-notes{font-size:18px}.stage-notes p{font-size:18px}.stage-tools #modelStatus{font-size:18px;color:#756C81}
-</style></head><body><div id="projector-frame">
-<header><h1>运动和能量</h1><div class="row"><button data-page="model" aria-pressed="true">看见作用</button><button data-page="record" aria-pressed="false">真实证据</button></div></header><main>
-<section id="model" class="grid energy-grid"><div class="card energy-scene"><span class="tag">定性教学示意 · 不是实测数据</span><h2>同一小车，速度不同时会怎样？</h2><svg id="scene" viewBox="0 0 780 405" role="img" aria-label="相同小车在较慢与较快两种条件下碰撞相同木块，留下木块从共同起点到停止位置的位移示意"><text x="400" y="28" class="start-label">木块共同起点</text><g transform="translate(0 130)"><text x="16" y="-56" class="lane-label">较慢</text><path d="M30 22H740" stroke="#bba88b" stroke-width="4"/><path d="M400 -65V34" stroke="#8c7656" stroke-dasharray="5 5"/><rect x="400" y="-33" width="48" height="53" rx="4" fill="none" stroke="#a08b6b" stroke-dasharray="5 4"/><path id="trail-slow" d="M400 44H400" stroke="#96600b" stroke-width="5"/><g id="block-slow"><rect x="0" y="-33" width="48" height="53" rx="4" fill="#c49b63" stroke="#77562f" stroke-width="2"/></g><g id="car-slow"><path d="M0 0V-26H16L25 -39H52L65 -26H78V0Z" fill="#287d81" stroke="#16585d" stroke-width="2"/><circle cx="18" cy="7" r="13" fill="#37464e"/><circle cx="62" cy="7" r="13" fill="#37464e"/><text x="39" y="-14" text-anchor="middle" fill="white" font-size="14">同质量</text></g><text id="result-slow" x="400" y="76" class="result-label"></text></g><g transform="translate(0 295)"><text x="16" y="-56" class="lane-label">较快</text><path d="M30 22H740" stroke="#bba88b" stroke-width="4"/><path d="M400 -65V34" stroke="#8c7656" stroke-dasharray="5 5"/><rect x="400" y="-33" width="48" height="53" rx="4" fill="none" stroke="#a08b6b" stroke-dasharray="5 4"/><path id="trail-fast" d="M400 44H400" stroke="#96600b" stroke-width="5"/><g id="block-fast"><rect x="0" y="-33" width="48" height="53" rx="4" fill="#c49b63" stroke="#77562f" stroke-width="2"/></g><g id="car-fast"><path d="M0 0V-26H16L25 -39H52L65 -26H78V0Z" fill="#287d81" stroke="#16585d" stroke-width="2"/><circle cx="18" cy="7" r="13" fill="#37464e"/><circle cx="62" cy="7" r="13" fill="#37464e"/><text x="39" y="-14" text-anchor="middle" fill="white" font-size="14">同质量</text></g><text id="result-fast" x="400" y="76" class="result-label"></text></g></svg><div class="row model-actions"><button id="playCompare" class="primary">同时播放</button><button id="resetCompare">重置对照</button><span id="modelStatus" aria-live="polite">先预测：哪一次可能把木块推得更远？</span></div><p class="notice">虚线框是木块原位，实线记录起点到停止位置。比较的是位移，不是图形面积。</p><p class="muted model-boundary">距离、速度与时间均为编排示意，碰撞后小车动作已简化，不是实测或真实碰撞计算；不能据此读取能量大小、倍数或保证每次实验结果。</p></div><div class="card energy-side"><h2>只比较速度变化</h2><button id="open-design">设计辅助 · 核查比较条件</button><div class="conditions"><span>同一质量的小车</span><span>相同木块与表面</span><span>木块每次回到同一起点</span><strong>改变：碰撞前的速度</strong></div><p class="muted">两条轨道表示分开进行的两次实验，并排只是便于比较。真实实验可在同一固定斜面从不同标记自然释放小车，不额外推车。</p><h2>哪一种是作用的证据？</h2><div class="choices"><button data-evidence="move">木块是否移动、移动多远</button><button data-evidence="color">小车的颜色</button><button data-evidence="always">一次更远，就一定总是更远</button></div><p id="modelFeedback" class="feedback" aria-live="polite">先预测，再播放；然后去“设计比较”检查条件。</p><div class="notice">同质量、其他条件相同时，较快运动的物体通常有更多运动能量。木块位移是作用证据，不是能量数值。</div></div></section>
-<section id="record" class="hidden"><div class="card"><h2>木块移动距离：两种高度各三次</h2><p>请先在真实装置标好“较低”和“较高”释放点。这里不预填高度或结果，不用示意图当实测。</p><div class="evidence-data-grid"><div id="tables" class="grid"></div><div class="real-bars"><h2>同一尺度，看六次真实位移</h2><svg id="realDistanceChart" viewBox="0 0 640 350" role="img" aria-label="六次真实测量的同尺度位移条，未测保持空白"></svg><p id="realChartNote" class="muted">未测不画条；0厘米保留零点。没有示意数据。</p></div></div><button id="analyse" class="primary">比较证据</button><button id="export">下载真实记录</button><p id="recordFeedback" class="notice" aria-live="polite">没有测量就留空；确实没有移动可以记录0厘米。</p><div class="notice">相同条件下，释放点更高通常让小车到达坡底时具有更多运动能量。但木块移动还受能量转移、摩擦和测量误差影响，单次结果不保证严格大小关系。</div><h2>联系生活</h2><p>滚动的足球能推动小物体，流水能带动水车，风能带动风车。都可以从“哪个物体动了、对什么产生作用”寻找能量作用的证据，不靠屏幕动画估计实际能量。</p><p class="muted">仅内存保存，不上传、不含姓名，刷新清空。记录范围0—100厘米、最多一位小数；输入范围不代表仪器精度。</p></div></section>
-</main><section id="design" class="hidden grid" role="dialog" aria-modal="true" aria-label="设计比较辅助"><button id="close-design">返回主机制页</button><div class="card"><h2>先预测，再做公平比较</h2><label for="prediction">我的预测</label><select id="prediction"><option>还未预测</option><option>较高位置释放可能推得更远</option><option>两种位置可能差不多</option><option>较低位置可能推得更远</option><option>暂不确定，先收集证据</option></select><div class="checks"><label><input id="sameBall" type="checkbox">两种条件使用同一小车</label><label><input id="sameSurface" type="checkbox">同一斜面、同一水平表面和木块</label><label><input id="sameStart" type="checkbox">每次木块回到同一个起始标记</label><label><input id="noPush" type="checkbox">从标记处自然释放，不额外推车</label><label><input id="safe" type="checkbox">装置稳定、前方留出安全空间</label></div><button id="checkPlan" class="primary">检查计划</button><p id="planFeedback" class="feedback" aria-live="polite"></p></div><div class="card"><h2>这次只改变一个条件</h2><p>使用同一固定斜面，在较低与较高的两个标记处释放。不要同时换车、换木块或用不同推力。</p><ol><li>先预测木块可能怎样移动。</li><li>每次从木块原来的起始位置量到停止位置。</li><li>每种高度做三次，保留不同结果。</li><li>结合真实数据检查预测，而不是修改数据来符合预测。</li></ol><div class="notice">由教师准备适合的器材；防止小车掉落、弹起伤人。不要朝人发射，不使用沉重物体或高处装置。</div></div></section>
-<footer>三上3.6 · 同条件碰撞对照辅助稿 · 教材与教参待核，非整课验收 · 模型不伪造实验数据</footer><script>
-'use strict';
-const $=s=>document.querySelector(s);
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.page));document.querySelectorAll('[data-page]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
-// Scripted qualitative comparison, not a collision/energy solver.
-// Identical cart/block artwork; fixed surface. Only preset approach speed differs.
-const ENERGY_MODEL={contactX:322,startX:60,blockStart:400,lanes:{slow:{arrival:2200,travel:75},fast:{arrival:1200,travel:155}},duration:3700};
-let energyRunning=false,energyStarted=0,energyFrame=0;
-function comparisonState(elapsed,key){
- const lane=ENERGY_MODEL.lanes[key],t=Math.max(0,elapsed);
- const approach=Math.min(1,t/lane.arrival);
- const progress=Math.min(1,Math.max(0,(t-lane.arrival)/1400));
- const travel=lane.travel*(1-Math.pow(1-progress,3));
- return {carX:ENERGY_MODEL.startX+(ENERGY_MODEL.contactX-ENERGY_MODEL.startX)*approach,blockX:ENERGY_MODEL.blockStart+travel,travel,done:progress===1};
-}
-function drawComparison(elapsed){
- ['slow','fast'].forEach(key=>{const a=comparisonState(elapsed,key);
- $('#car-'+key).setAttribute('transform','translate('+a.carX+' 0)');
- $('#block-'+key).setAttribute('transform','translate('+a.blockX+' 0)');
- $('#trail-'+key).setAttribute('d','M400 44H'+a.blockX);
- $('#result-'+key).textContent=a.done?(key==='slow'?'位移较短（示意）':'位移较长（示意）'):'';
- });
-}
-function stopComparison(){energyRunning=false;cancelAnimationFrame(energyFrame);$('#playCompare').disabled=false;}
-function resetComparison(){stopComparison();drawComparison(0);$('#modelStatus').textContent='先预测：哪一次可能把木块推得更远？';}
-function tickComparison(now){if(!energyRunning)return;const elapsed=now-energyStarted;drawComparison(elapsed);if(elapsed>=ENERGY_MODEL.duration){stopComparison();$('#modelStatus').textContent='轨迹已保留：还要用真实实验检验预测。';}else energyFrame=requestAnimationFrame(tickComparison);}
-$('#playCompare').onclick=()=>{stopComparison();drawComparison(0);energyRunning=true;energyStarted=performance.now();$('#playCompare').disabled=true;$('#modelStatus').textContent='观察木块从同一起点移动后停在哪里。';energyFrame=requestAnimationFrame(tickComparison);};
-$('#resetCompare').onclick=resetComparison;
-// Switching pages stops the demonstration; no hidden animation continues.
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page!=='model'){stopComparison();$('#modelStatus').textContent='演示已停止；回到本页可重新播放。';}}));
-document.querySelectorAll('[data-evidence]').forEach(b=>b.onclick=()=>{$('#modelFeedback').textContent={move:'这是可以观察和记录的作用证据。先确认比较条件，再重复测量木块的移动距离。',color:'颜色不能说明小车对木块的作用大小。应观察运动后木块的位置变化。',always:'一次不足以作“总是如此”的结论。重复测量、检查条件与误差，再讨论预测是否得到支持。'}[b.dataset.evidence];});
-const checks=['sameBall','sameSurface','sameStart','noPush','safe'];
-$('#checkPlan').onclick=()=>{let n=checks.filter(id=>$('#'+id).checked).length;$('#planFeedback').textContent=n===5?'计划中的五项条件已勾选。请在实物上逐项落实，再比较；勾选本身不是实验已经完成的证明。':'还有'+(5-n)+'项未确认，先落实同条件、自然释放和安全安排。';};
-$('#tables').innerHTML=['较低','较高'].map((name,k)=>'<table><caption>'+name+'释放：木块移动厘米数</caption><thead><tr><th>次数</th><th>距离</th></tr></thead><tbody>'+[0,1,2].map(i=>'<tr><td>第'+(i+1)+'次</td><td><label class="muted" for="r'+k+i+'">'+name+'第'+(i+1)+'次</label><input id="r'+k+i+'" type="number" min="0" max="100" step=".1" placeholder="未测"></td></tr>').join('')+'</tbody></table>').join('');
-function read(){let values=[[],[]];for(let k=0;k<2;k++)for(let i=0;i<3;i++){let v=$('#r'+k+i).value.trim(),x=Number(v);if(v&&(!/^\d+(\.\d)?$/.test(v)||x<0||x>100))return {error:'距离请输入0—100厘米，最多一位小数；未测保持空白。'};values[k].push(v?x:null);}return {values};}
-function report(d){if(d.error)return d.error;let lines=d.values.map((v,k)=>{let a=v.filter(x=>x!==null);return ['较低','较高'][k]+'：'+(a.length?'已有'+a.length+'次，范围'+Math.min(...a)+'—'+Math.max(...a)+'厘米':'未测');});if(d.values.every(v=>v.every(x=>x!==null))){let low=d.values[0],high=d.values[1];if(Math.min(...high)>Math.max(...low))lines.push('本组较高释放的三次距离均大于较低组，请与原来的预测对照；不能忽略条件或推广成绝对规律。');else if(Math.max(...high)<Math.min(...low))lines.push('本组较高释放的距离反而都较小，先保留结果，再检查释放、碰撞、表面和测量条件。');else lines.push('两组范围有重叠，不能仅凭这组记录给出稳定大小关系；保留差异，检查条件后继续测量。');}else lines.push('三次未齐，不补造数据或作完整比较。');if(checks.some(id=>!$('#'+id).checked))lines.push('公平条件尚未全部确认，需回到计划核对。');return lines.join('；');}
-$('#analyse').onclick=()=>{$('#recordFeedback').textContent=report(read());};
-$('#export').onclick=()=>{let d=read();$('#recordFeedback').textContent=report(d);if(d.error)return;let rows=[['次数','较低释放移动厘米','较高释放移动厘米','预测','条件确认数','来源']];for(let i=0;i<3;i++)rows.push([i+1,d.values[0][i]===null?'未测':d.values[0][i],d.values[1][i]===null?'未测':d.values[1][i],$('#prediction').value,checks.filter(id=>$('#'+id).checked).length+'/5','真实输入，非示意模型']);let csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='运动能量真实证据.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};drawComparison(0);
+  const G = 9.81;
+  const DT = 1 / 480;
+  const CURVE_RADIUS = 0.24;
+  const BLOCK_START = 0.25;
+  const PARK_X = 0.08;
+  const CONTACT_EPS = 1e-9;
+  const REARM_GAP = 1e-6;
+  const REST_SPEED = 0.035;
+  const SLEEP_TIME = 0.35;
+  const MEASUREMENT_EPS = 0.0005; // 0.05 cm: below a 0.1 cm readout's resolution.
+  const defaults = Object.freeze({
+    angle: 20, length: 1, mode: 'ball', moverMass: 0.08, moverSize: 0.08,
+    moverMaterial: 'steel', blockMass: 0.16, blockSize: 0.10,
+    blockMaterial: 'wood', surface: 'wood', releaseMark: 0.90
+  });
+  const limits = Object.freeze({
+    angle: [0, 45], length: [0.6, 1.6], moverMass: [0.02, 1],
+    moverSize: [0.04, 0.12], blockMass: [0.03, 1],
+    blockSize: [0.06, 0.18], releaseMark: [0.12, 1.6]
+  });
+  // These are coherent teaching presets, not measured material specifications.
+  const materials = Object.freeze({
+    steel: { rolling: 0.007, blockFriction: 0.78 },
+    wood:  { rolling: 0.018, blockFriction: 1.00 },
+    rubber:{ rolling: 0.055, blockFriction: 1.45 }
+  });
+  const surfaces = Object.freeze({
+    smooth: { sliding: 0.060, rollingFactor: 0.60 },
+    wood:   { sliding: 0.240, rollingFactor: 1.00 },
+    felt:   { sliding: 0.520, rollingFactor: 2.80 }
+  });
+  const restitution = {
+    steel: { steel: 0.72, wood: 0.42, rubber: 0.78 },
+    wood:  { steel: 0.42, wood: 0.25, rubber: 0.62 },
+    rubber:{ steel: 0.78, wood: 0.62, rubber: 0.65 }
+  };
+  const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+  const number = (x, fallback) => Number.isFinite(Number(x)) ? Number(x) : fallback;
+  const copy = x => Object.assign({}, x);
 
-</script></div><script>function fitEnergyProjector(){const s=Math.min(innerWidth/1600,innerHeight/900),f=document.getElementById("projector-frame");f.style.transform="scale("+s+")";f.style.left=((innerWidth-1600*s)/2)+"px";f.style.top=((innerHeight-900*s)/2)+"px";}addEventListener("resize",fitEnergyProjector);fitEnergyProjector();</script><script id="real-evidence-controls">document.getElementById('open-design').onclick=()=>{stopComparison();document.getElementById('design').classList.remove('hidden');document.getElementById('close-design').focus();};
-function closeDesign(){document.getElementById('design').classList.add('hidden');document.getElementById('open-design').focus();}
-document.getElementById('close-design').onclick=closeDesign;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('design').classList.contains('hidden'))closeDesign();});
-function renderRealDistances(){const d=read(),svg=document.getElementById('realDistanceChart');let out='<path d="M145 18V316H600" fill="none" stroke="#75634c" stroke-width="2"/>';
- if(d.error){svg.innerHTML='';document.getElementById('realChartNote').textContent=d.error;return;}
- const measured=d.values.flat().filter(x=>x!==null),max=Math.max(10,...measured),axisMax=Math.ceil(max/10)*10;
- for(let n=0;n<=4;n++){const x=145+n*440/4;out+='<path d="M'+x+' 18V316" stroke="#dfd5c5"/><text x="'+x+'" y="343" text-anchor="middle" fill="#654f31" font-size="18">'+(axisMax*n/4)+' cm</text>';}
- d.values.forEach((group,k)=>group.forEach((v,i)=>{const y=44+(k*3+i)*46;out+='<text x="133" y="'+(y+7)+'" text-anchor="end" fill="#433b30" font-size="19">'+['较低','较高'][k]+' 第'+(i+1)+'次</text>';if(v===null){out+='<text x="157" y="'+(y+7)+'" fill="#786f62" font-size="18">未测</text>';return;}const w=v/axisMax*440;out+='<rect x="145" y="'+(y-12)+'" width="'+w+'" height="24" rx="3" fill="'+['#467f89','#ad7134'][k]+'"/><circle cx="'+(145+w)+'" cy="'+y+'" r="4" fill="#433b30"/><text x="'+Math.min(607,155+w)+'" y="'+(y+7)+'" fill="#433b30" font-size="18">'+v+'</text>';}));svg.innerHTML=out;document.getElementById('realChartNote').textContent='两组共用0—'+axisMax+'厘米尺度，按已输入最大值调整；未测不画条，0厘米保留零点。';}
-document.querySelectorAll('#tables input').forEach(e=>e.addEventListener('input',renderRealDistances));renderRealDistances();</script><script id="physical-stage-layout">(()=>{
-const root=document.getElementById('lesson-screen')||document.getElementById('projector-frame');
-function detail(label,children){const d=document.createElement('details');d.className='stage-detail';const sum=document.createElement('summary');sum.textContent=label;d.append(sum,...children);d.addEventListener('toggle',()=>{sum.textContent=d.open?'收起 · 返回观察':label});d.addEventListener('keydown',e=>{if(e.key==='Escape'){d.open=false;sum.focus()}});return d}
-const configs=[["model", "scene"]];
-for(const [id,svgid] of configs){const section=document.getElementById(id),svg=document.getElementById(svgid);const card=svg.closest('.card'),group=card.parentElement;section.classList.add('stage-page');group.classList.add('stage-page');const secondary=[...group.children].find(e=>e.classList.contains('card')&&e!==card);const title=document.createElement('div');title.className='stage-title';const art=document.createElement('div');art.className='visual-stage';const tools=document.createElement('div');tools.className='stage-tools';const notes=[];for(const e of [...card.children]){if(e===svg)art.append(e);else if(e.tagName==='H2'||e.classList.contains('tag'))title.append(e);else if(e.matches('.muted,.notice'))notes.push(e);else tools.append(e)}card.classList.add('stage-card');card.append(title,art,tools);
-if(secondary){const directSelectors=id==='describe'?['label','select','#check','#locationFeedback']:id==='explore'?['label[for=mode]','#mode','label[for=point]','#point']:id==='think'?['label[for=compareMode]','#compareMode']:[];for(const selector of directSelectors){for(const e of [...secondary.querySelectorAll(selector)])tools.append(e)}const d=detail('预测与讨论',[secondary]);tools.append(d)}
-if(notes.length)tools.append(detail('模型说明',notes));const rec=section.querySelector('#tool-record')||(id==='think'?section.querySelector('details#record'):null);if(rec){rec.classList.add('stage-detail');tools.append(rec);}
-}
-})();</script></body></html>
+  function normalize(input) {
+    const c = Object.assign({}, defaults, input || {});
+    c.mode = c.mode === 'cart' || c.mode === 'car' ? 'cart' : 'ball';
+    Object.keys(limits).forEach(k => { c[k] = clamp(number(c[k], defaults[k]), limits[k][0], limits[k][1]); });
+    if (c.mode === 'cart') c.moverSize = clamp(number(input && input.moverSize, defaults.moverSize), 0.08, 0.20);
+    c.releaseMark = Math.min(c.releaseMark, c.length);
+    ['moverMaterial', 'blockMaterial'].forEach(k => { if (!materials[c[k]]) c[k] = defaults[k]; });
+    if (!surfaces[c.surface]) c.surface = defaults.surface;
+    // Keep the public config small and stable even if callers supplied UI data.
+    const out = {};
+    Object.keys(defaults).forEach(k => { out[k] = c[k]; });
+    return out;
+  }
+
+  function properties(config) {
+    const c = normalize(config);
+    const cart = c.mode === 'cart';
+    // Match the separate cart renderer: axle is .43*.29 sizes below its origin.
+    const radius = cart ? c.moverSize * 0.15 : c.moverSize / 2;
+    const offset = cart ? c.moverSize * (0.43 * 0.29 + 0.15) : radius;
+    // Cart ballast is mainly in the chassis; wheel inertia follows wheel size.
+    const wheelMass = cart ? Math.min(c.moverMass * 0.35, 0.012 * Math.pow(c.moverSize / 0.08, 3)) : 0;
+    const rotationalMass = cart ? 0.5 * wheelMass : 0.4 * c.moverMass;
+    const effectiveMass = c.moverMass + rotationalMass;
+    const theta = c.angle * Math.PI / 180;
+    const mu = surfaces[c.surface].sliding * materials[c.blockMaterial].blockFriction;
+    return {
+      radius, offset, wheelRadius: cart ? radius : 0, wheelMass,
+      wheelBase: cart ? c.moverSize * 0.58 : 0,
+      bodyHeight: cart ? c.moverSize * 0.43 : c.moverSize,
+      halfExtent: c.moverSize / 2, rotationalMass, effectiveMass,
+      theta, curveRadius: CURVE_RADIUS, curveLength: CURVE_RADIUS * theta,
+      straightLength: c.length - CURVE_RADIUS * theta,
+      centerCurveRadius: CURVE_RADIUS - offset,
+      centerCurveLength: (CURVE_RADIUS - offset) * theta,
+      blockMu: mu, blockStaticMu: mu * 1.25,
+      restitution: restitution[c.moverMaterial][c.blockMaterial],
+      // Small bearing torque for the two axle groups; no hidden drive motor.
+      bearingForce: cart ? 0.00004 / radius : 0
+    };
+  }
+
+  /* mark is actual surface arclength upward from the horizontal tangent point.
+   * mark<0 is the horizontal surface to its right. length includes the bend.
+   * Extending the top of the board does not move any existing release mark. */
+  function trackPoint(mark, config) {
+    const c = normalize(config), theta = c.angle * Math.PI / 180;
+    const a = number(mark, c.releaseMark), bend = CURVE_RADIUS * theta;
+    let x, y, phi, curvature;
+    if (a <= 0 || theta === 0) {
+      x = -a; y = 0; phi = 0; curvature = 0;
+    } else if (a < bend) {
+      phi = a / CURVE_RADIUS;
+      x = -CURVE_RADIUS * Math.sin(phi); y = CURVE_RADIUS * (1 - Math.cos(phi));
+      curvature = 1 / CURVE_RADIUS;
+    } else {
+      phi = theta;
+      x = -CURVE_RADIUS * Math.sin(theta) - (a - bend) * Math.cos(theta);
+      y = CURVE_RADIUS * (1 - Math.cos(theta)) + (a - bend) * Math.sin(theta);
+      curvature = 0;
+    }
+    return { x, y, height: y, mark: a, angle: phi, angleRad: phi,
+      tangentX: Math.cos(phi), tangentY: -Math.sin(phi),
+      normalX: Math.sin(phi), normalY: Math.cos(phi), curvature };
+  }
+  function markToQ(mark, p) {
+    if (mark <= 0) return -mark;
+    return -(mark < p.curveLength ? mark * (1 - p.offset / CURVE_RADIUS) : mark - p.offset * p.theta);
+  }
+  function qToMark(q, p) {
+    const a = -q;
+    if (a <= 0) return a;
+    return a < p.centerCurveLength ? a / (1 - p.offset / CURVE_RADIUS) : a + p.offset * p.theta;
+  }
+  function centerPoint(q, p) {
+    const a = -q;
+    let x, y, phi, curvature;
+    if (a <= 0 || p.theta === 0) {
+      x = q; y = p.offset; phi = 0; curvature = 0;
+    } else if (a < p.centerCurveLength) {
+      phi = a / p.centerCurveRadius;
+      x = -p.centerCurveRadius * Math.sin(phi);
+      y = CURVE_RADIUS - p.centerCurveRadius * Math.cos(phi);
+      curvature = 1 / p.centerCurveRadius;
+    } else {
+      phi = p.theta;
+      const extra = a - p.centerCurveLength;
+      x = -p.centerCurveRadius * Math.sin(phi) - extra * Math.cos(phi);
+      y = CURVE_RADIUS - p.centerCurveRadius * Math.cos(phi) + extra * Math.sin(phi);
+      curvature = 0;
+    }
+    return { x, y, q, s: q, mark: qToMark(q, p), height: Math.max(0, y - p.offset),
+      angle: phi, angleRad: phi, tangentX: Math.cos(phi), tangentY: -Math.sin(phi),
+      normalX: Math.sin(phi), normalY: Math.cos(phi), curvature };
+  }
+  function moverPoint(mark, config) {
+    const c = normalize(config), p = properties(c), a = number(mark, c.releaseMark);
+    return Object.assign(centerPoint(markToQ(a, p), p), {
+      surface: trackPoint(a, c), radius: p.radius, offset: p.offset,
+      size: c.moverSize, mode: c.mode, wheelBase: p.wheelBase, wheelRadius: p.wheelRadius
+    });
+  }
+
+  function create(config) {
+    let c, p, state, accumulator, quietTime, energyInitial, correction, releaseQ;
+
+    function potential(q) { return c.moverMass * G * centerPoint(q, p).height; }
+    function rollingResistance(q, v, isStatic) {
+      const point = centerPoint(q, p);
+      // The ramp is the same rigid track in every trial; surface selects the mat
+      // on the horizontal measurement area only.
+      const factor = q >= 0 ? surfaces[c.surface].rollingFactor : 1;
+      const normal = c.moverMass * (G * Math.cos(point.angle) + point.curvature * v * v);
+      const result = materials[c.moverMaterial].rolling * factor * normal + p.bearingForce;
+      return result * (isStatic ? 1.15 : 1);
+    }
+    function canHold(q) {
+      const drive = c.moverMass * G * Math.sin(centerPoint(q, p).angle);
+      return drive <= rollingResistance(q, 0, true) + 1e-12;
+    }
+    function energyOf(s) {
+      const moverKinetic = 0.5 * p.effectiveMass * s.v * s.v;
+      const blockKinetic = 0.5 * c.blockMass * s.bv * s.bv;
+      const u = potential(s.q);
+      return { potential: u, moverKinetic, blockKinetic, kinetic: moverKinetic + blockKinetic,
+        total: u + moverKinetic + blockKinetic };
+    }
+    function gap(s) { return s.bx - centerPoint(s.q, p).x - p.halfExtent; }
+
+    /* An implicit midpoint/discrete-potential force update. No final distance
+     * is prescribed. Coulomb-like rolling resistance removes energy each step.
+     * A roundoff/turning-point guard only removes numerical energy; it never
+     * manufactures speed. Keeping this correction diagnostic makes it auditable. */
+    function advanceMover(q0, v0, dt) {
+      if (Math.abs(v0) < 1e-12 && canHold(q0)) return { q: q0, v: 0, correction: 0 };
+      let q1 = q0 + v0 * dt, v1 = v0;
+      const u0 = potential(q0), e0 = u0 + 0.5 * p.effectiveMass * v0 * v0;
+      for (let iteration = 0; iteration < 6; iteration++) {
+        const dq = q1 - q0, midQ = (q0 + q1) / 2, midV = (v0 + v1) / 2;
+        const force = Math.abs(dq) > 1e-12 ? -(potential(q1) - u0) / dq :
+          c.moverMass * G * Math.sin(centerPoint(midQ, p).angle);
+        const r = rollingResistance(midQ, midV, false);
+        const trial = v0 + force * dt / p.effectiveMass;
+        v1 = Math.sign(trial) * Math.max(0, Math.abs(trial) - r * dt / p.effectiveMass);
+        q1 = q0 + (v0 + v1) * dt / 2;
+      }
+      const topQ = markToQ(c.length, p);
+      if (q1 < topQ) { q1 = topQ; if (v1 < 0) v1 = 0; }
+      let u1 = potential(q1), numericalLoss = 0;
+      if (u1 > e0) {
+        // A time step must not carry an uphill body above its energy ceiling.
+        let lo = 0, hi = 1;
+        for (let i = 0; i < 38; i++) {
+          const mid = (lo + hi) / 2;
+          if (potential(q0 + (q1 - q0) * mid) > e0) hi = mid; else lo = mid;
+        }
+        q1 = q0 + (q1 - q0) * lo; v1 = 0; u1 = potential(q1);
+      }
+      const k1 = 0.5 * p.effectiveMass * v1 * v1, allowed = Math.max(0, e0 - u1);
+      if (k1 > allowed) {
+        numericalLoss = k1 - allowed;
+        v1 = Math.sign(v1) * Math.sqrt(2 * allowed / p.effectiveMass);
+      }
+      if (Math.abs(v1) < 1e-12) v1 = 0;
+      return { q: q1, v: v1, correction: numericalLoss };
+    }
+    function advanceBlock(x, v, dt) {
+      if (Math.abs(v) < 1e-12) return { x, v: 0 };
+      const a = p.blockMu * G, sign = Math.sign(v), used = Math.min(dt, Math.abs(v) / a);
+      return { x: x + v * used - 0.5 * sign * a * used * used,
+        v: used < dt ? 0 : sign * Math.max(0, Math.abs(v) - a * dt) };
+    }
+    function freeAdvance(s, dt) {
+      const m = advanceMover(s.q, s.v, dt), b = advanceBlock(s.bx, s.bv, dt);
+      return { q: m.q, v: m.v, bx: b.x, bv: b.v, correction: m.correction };
+    }
+    function adopt(next) {
+      state.q = next.q; state.v = next.v; state.bx = next.bx; state.bv = next.bv;
+      correction += next.correction || 0;
+      if (gap(state) > REARM_GAP) state.contactLatch = false;
+    }
+    function impact() {
+      const closing = state.v - state.bv;
+      if (closing <= 0) return;
+      const fresh = !state.contactLatch;
+      const e = fresh && closing >= REST_SPEED ? p.restitution : 0;
+      const impulse = (1 + e) * closing / (1 / p.effectiveMass + 1 / c.blockMass);
+      state.v -= impulse / p.effectiveMass;
+      state.bv += impulse / c.blockMass;
+      if (fresh) {
+        state.hitCount++;
+        state.lastHit = { time: state.elapsed, speed: closing, impulse, restitution: e };
+      }
+      state.contactLatch = true;
+    }
+    function pushTogether(dt) {
+      if (state.q < 0 || gap(state) > CONTACT_EPS || state.v < state.bv - 1e-8) return false;
+      if (state.v > state.bv + 1e-8) { impact(); if (state.v < state.bv - 1e-8) return false; }
+      const v = (p.effectiveMass * state.v + c.blockMass * state.bv) / (p.effectiveMass + c.blockMass);
+      if (v < -1e-10) return false;
+      const r = rollingResistance(state.q, v, false);
+      const blockF = p.blockMu * c.blockMass * G;
+      // Contact cannot pull: if the block coasts away, release the constraint.
+      if (v > 1e-12 && r / p.effectiveMass > blockF / c.blockMass + 1e-12) return false;
+      const a = (r + blockF) / (p.effectiveMass + c.blockMass);
+      const used = v > 0 ? Math.min(dt, v / a) : 0;
+      const distance = v * used - 0.5 * a * used * used;
+      const nextV = Math.max(0, v - a * dt);
+      state.bx += distance;
+      state.q = state.bx - p.halfExtent;
+      state.v = state.bv = nextV;
+      return true;
+    }
+
+    function tick(dt) {
+      let remaining = dt, events = 0;
+      while (remaining > 1e-12 && events++ < 10) {
+        if (pushTogether(remaining)) { remaining = 0; break; }
+        const start = { q: state.q, v: state.v, bx: state.bx, bv: state.bv };
+        const next = freeAdvance(start, remaining);
+        if (gap(next) >= -CONTACT_EPS) { adopt(next); remaining = 0; break; }
+        // Swept contact / time of impact: do not let a fast object pass through.
+        let lo = 0, hi = remaining;
+        for (let i = 0; i < 30; i++) {
+          const mid = (lo + hi) / 2;
+          if (gap(freeAdvance(start, mid)) > 0) lo = mid; else hi = mid;
+        }
+        adopt(freeAdvance(start, hi));
+        // Both are on the horizontal part at every supported collision.
+        state.q = state.bx - p.halfExtent;
+        impact();
+        remaining -= hi;
+      }
+      if (remaining > 1e-12) {
+        // Very-low-speed chatter becomes a dissipative, nonpenetrating contact.
+        state.q = Math.min(state.q, state.bx - p.halfExtent);
+        const v = Math.max(0, (p.effectiveMass * state.v + c.blockMass * state.bv) /
+          (p.effectiveMass + c.blockMass));
+        state.v = state.bv = v; state.contactLatch = true;
+        if (!pushTogether(remaining)) adopt(freeAdvance(state, remaining));
+      }
+      if (gap(state) < 0 && state.q >= 0) state.q = state.bx - p.halfExtent;
+      state.elapsed += dt;
+      state.maxBlockDisplacement = Math.max(state.maxBlockDisplacement, state.bx - BLOCK_START);
+      const current = centerPoint(state.q, p);
+      state.minExtent = Math.min(state.minExtent, current.x - p.halfExtent);
+      state.maxExtent = Math.max(state.maxExtent, current.x + p.halfExtent, state.bx + c.blockSize);
+      if (Math.abs(state.v) < 1e-8 && Math.abs(state.bv) < 1e-8 && canHold(state.q)) quietTime += dt;
+      else quietTime = 0;
+      if (quietTime >= SLEEP_TIME) {
+        state.v = state.bv = 0; state.status = 'resting';
+      }
+    }
+
+    function reset(nextConfig) {
+      c = normalize(nextConfig || c || config); p = properties(c);
+      releaseQ = markToQ(c.releaseMark, p);
+      state = { q: PARK_X, v: 0, bx: BLOCK_START, bv: 0, status: 'ready', elapsed: 0,
+        hitCount: 0, lastHit: null, contactLatch: false, maxBlockDisplacement: 0,
+        minExtent: trackPoint(c.length, c).x - c.moverSize,
+        maxExtent: BLOCK_START + c.blockSize };
+      accumulator = 0; quietTime = 0; correction = 0; energyInitial = 0;
+      return snapshot();
+    }
+    function release(mark) {
+      const next = copy(c);
+      next.releaseMark = mark === undefined ? c.releaseMark : mark;
+      reset(next);
+      state.q = releaseQ;
+      state.status = 'running';
+      energyInitial = energyOf(state).total;
+      return snapshot();
+    }
+    function step(dt) {
+      if (state.status !== 'running') return snapshot();
+      const supplied = Number(dt);
+      if (!Number.isFinite(supplied) || supplied <= 0) return snapshot();
+      // No per-frame clipping: frame grouping must not alter the experiment.
+      accumulator += supplied;
+      let steps = 0;
+      while (accumulator + 1e-12 >= DT && state.status === 'running' && steps++ < 14400) {
+        tick(DT); accumulator -= DT;
+      }
+      if (accumulator < 0 && accumulator > -1e-10) accumulator = 0;
+      return snapshot();
+    }
+    function snapshot() {
+      const point = centerPoint(state.q, p), e = energyOf(state);
+      const d = Math.max(0, state.bx - BLOCK_START);
+      const outcome = state.status !== 'resting' ? 'pending' : state.hitCount === 0 ?
+        'no-hit' : d < MEASUREMENT_EPS ? 'contact-no-move' : 'moved';
+      const rotationOrigin = state.status === 'ready' ? PARK_X : releaseQ;
+      return {
+        config: copy(c), status: state.status, outcome, elapsed: state.elapsed,
+        hitCount: state.hitCount, lastHit: state.lastHit ? copy(state.lastHit) : null,
+        contacted: state.hitCount > 0, contactActive: gap(state) < REARM_GAP,
+        mover: Object.assign({}, point, {
+          v: state.v, speed: Math.abs(state.v), rotation: (state.q - rotationOrigin) / p.radius,
+          mass: c.moverMass, effectiveMass: p.effectiveMass, size: c.moverSize, radius: p.radius,
+          offset: p.offset, mode: c.mode, material: c.moverMaterial,
+          wheelRadius: p.wheelRadius, wheelBase: p.wheelBase, bodyHeight: p.bodyHeight
+        }),
+        block: { x: state.bx, y: 0, v: state.bv, displacement: d,
+          maxDisplacement: state.maxBlockDisplacement, mass: c.blockMass,
+          width: c.blockSize, height: c.blockSize, material: c.blockMaterial },
+        energy: Object.assign(e, { initial: energyInitial, dissipated: Math.max(0, energyInitial - e.total),
+          numericalCorrection: correction }),
+        release: moverPoint(c.releaseMark, c),
+        minExtent: state.minExtent, maxExtent: state.maxExtent,
+        measurementResolution: 0.001, accumulator,
+        physics: { effectiveMass: p.effectiveMass, restitution: p.restitution,
+          blockFriction: p.blockMu, step: DT }
+      };
+    }
+
+    reset(config);
+    return {
+      reset, release, step, snapshot,
+      trackPoint: mark => trackPoint(mark, c),
+      moverPoint: mark => moverPoint(mark, c),
+      get config() { return copy(c); }
+    };
+  }
+
+  return Object.freeze({ defaults, limits, materials, surfaces, normalize, properties,
+    trackPoint, moverPoint, create, constants: Object.freeze({ gravity: G, step: DT,
+      curveRadius: CURVE_RADIUS, blockStart: BLOCK_START, parkingX: PARK_X,
+      measurementResolution: 0.001 }) });
+})();
+
+if (typeof module === 'object' && module.exports) module.exports = BenchPhysics;
+
+</script>
+<script>
+/* UI and SVG asset adapters. The complete application is assembled into index.html. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const svg = $('scene');
+  const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
+  const fmt = (n,d=1) => Number(n).toFixed(d);
+  const cm = n => Math.round(n*1000)/10;
+  const materialNames = {steel:'金属表面',wood:'木质表面',rubber:'橡胶表面'};
+  const surfaceNames = {wood:'木桌面',smooth:'光滑硬面',felt:'软毡面'};
+  const labels = {angle:'坡度',length:'板长',mode:'运动物体',moverMass:'物体质量',moverSize:'物体大小',moverMaterial:'物体表面',blockMass:'木块质量',blockSize:'木块大小',blockMaterial:'木块表面',surface:'桌面',releaseMark:'释放位置'};
+  const storageKey = 'energy-open-bench-records-v1';
+  let config = BenchPhysics.normalize({...BenchPhysics.defaults,angle:20,length:1,mode:'ball',moverMass:.08,moverSize:.08,moverMaterial:'steel',blockMass:.16,blockSize:.10,blockMaterial:'wood',surface:'wood',releaseMark:1});
+  const initialConfig = {...config};
+  let savedMark = config.releaseMark;
+  let simulation = BenchPhysics.create(config);
+  let snapshot = simulation.snapshot();
+  let inspected = 'ramp', paused = false, slow = false, drag = null;
+  let records = [], referenceId = null, nextId = 1, runConfig = null, runRecorded = false;
+  let W = 1000, H = 650, scale = 400, groundY = 500, originX = 450, cameraShift = 0;
+  let lastFrame = 0, dirty = true, toastTimer = 0, clearPending = false, previousFocus = null, sceneryKey = '';
+  const initialBlockX = .25;
+  const isBusy = () => snapshot.status === 'running';
+  const validMark = () => savedMark >= .12-1e-8 && savedMark <= config.length+1e-8;
+  const name = () => config.mode === 'cart' ? '小车' : '小球';
+  const getTrack = s => BenchPhysics.trackPoint(s,config);
+  const getMover = s => BenchPhysics.moverPoint(s,config);
+  const pos = (x,y) => ({x:originX+x*scale,y:groundY-y*scale});
+  const world = (x,y) => ({x:(x-originX)/scale,y:(groundY-y)/scale});
+  const n = value => Number(value).toFixed(2);
+  const svgLine = (x1,y1,x2,y2,rest='') => `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" ${rest}/>`;
+
+  // Replace these three SVG renderers to upgrade appearance without changing physics.
+  const assets = {
+    ball({x,y,size,material,rotation=0,ghost=false}) {
+      const r=size/2, fill={steel:'url(#ballSteel)',wood:'url(#ballWood)',rubber:'url(#ballRubber)'}[material]||'url(#ballSteel)';
+      return `<g transform="translate(${n(x)} ${n(y)})" opacity="${ghost?.38:1}"><circle r="${n(r)}" fill="${fill}" stroke="${material==='wood'?'#97652c':material==='rubber'?'#176f6c':'#215b9d'}" stroke-width="1.4"/><g transform="rotate(${n(rotation*180/Math.PI)})"><path d="M${n(-r*.63)} ${n(-r*.62)} Q${n(r*.4)} 0 ${n(-r*.63)} ${n(r*.62)}" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="${n(Math.max(1.5,r*.09))}"/><circle cx="${n(r*.63)}" cy="0" r="${n(Math.max(1,r*.10))}" fill="#d9ebff" opacity=".8"/></g><ellipse cx="${n(-r*.30)}" cy="${n(-r*.41)}" rx="${n(r*.28)}" ry="${n(r*.18)}" fill="#fff" opacity=".37"/></g>`;
+    },
+    cart({x,y,size,material,rotation=0,angle=0,ghost=false}) {
+      const w=size,h=w*.43,wr=w*.15,body={steel:'#4282c2',wood:'#c59554',rubber:'#279f94'}[material]||'#4282c2';
+      return `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(angle)})" opacity="${ghost?.38:1}"><rect x="${n(-w/2)}" y="${n(-h*.75)}" width="${n(w)}" height="${n(h)}" rx="${n(w*.07)}" fill="${body}" stroke="#28526e" stroke-width="1.3"/><path d="M${n(-w*.30)} ${n(-h*.73)}V${n(-h*1.02)}H${n(w*.30)}V${n(-h*.73)}" fill="#9cb4cc" stroke="#53728e" stroke-width="1.2"/><rect x="${n(-w*.17)}" y="${n(-h*.43)}" width="${n(w*.34)}" height="${n(h*.42)}" rx="3" fill="#fff" opacity=".27"/>${[-.29,.29].map(k=>`<g transform="translate(${n(w*k)} ${n(h*.29)}) rotate(${n(rotation*180/Math.PI)})"><circle r="${n(wr)}" fill="#26394c"/><circle r="${n(wr*.46)}" fill="#b9cadd"/><path d="M0 ${n(-wr*.72)}V${n(wr*.72)}M${n(-wr*.72)} 0H${n(wr*.72)}" stroke="#768fa6" stroke-width="1.4"/></g>`).join('')}</g>`;
+    },
+    block({x,y,width,height,ghost=false}) {
+      return `<g transform="translate(${n(x)} ${n(y)})" opacity="${ghost?.23:1}"><rect x="0" y="${n(-height)}" width="${n(width)}" height="${n(height)}" rx="3" fill="url(#woodFace)" stroke="#a66f2d" stroke-width="1.4"/><path d="M4 ${n(-height*.80)}H${n(width-4)}M4 ${n(-height*.34)}Q${n(width*.40)} ${n(-height*.5)} ${n(width-4)} ${n(-height*.30)}M${n(width*.24)} ${n(-height*.61)}Q${n(width*.50)} ${n(-height*.68)} ${n(width*.82)} ${n(-height*.61)}" fill="none" stroke="#ad7533" stroke-width="1.1" opacity=".42"/><path d="M1 ${n(-height+2)}H${n(width-2)}" stroke="#f8dba6" stroke-width="2"/></g>`;
+    }
+  };
+  window.BenchAssets = assets;
+
+  function setStatus(text,detail) {
+    $('statusText').textContent=text;
+    if(detail!==undefined) $('statusDetail').textContent=detail;
+  }
+  function announce(text) { $('liveRegion').textContent=text; }
+  function toast(text) {
+    clearTimeout(toastTimer);$('toast').textContent=text;$('toast').hidden=false;
+    toastTimer=setTimeout(()=>{$('toast').hidden=true;},3000);announce(text);
+  }
+  function readRecords() {
+    try {
+      const data=JSON.parse(localStorage.getItem(storageKey)||'null');
+      if(!data||!Array.isArray(data.records)) return;
+      records=data.records.slice(-200).filter(r=>r&&Number.isFinite(r.id)&&Number.isFinite(r.distance)&&r.distance>=0&&r.distance<10000&&r.config&&['moved','no-hit','contact-no-move'].includes(r.outcome)).map(r=>({...r,config:BenchPhysics.normalize(r.config)}));
+      referenceId=records.some(r=>r.id===data.referenceId)?data.referenceId:records[0]?.id??null;
+      nextId=Math.max(0,...records.map(r=>r.id))+1;
+    } catch(e) { records=[]; }
+  }
+  function persist() {try{localStorage.setItem(storageKey,JSON.stringify({records,referenceId}));}catch(e){/* file:// or restricted storage: current session still works */}}
+  function diff(a,b) {
+    return Object.keys(labels).filter(k=>typeof a[k]==='number'?Math.abs(a[k]-b[k])>(k==='releaseMark'?.001:1e-7):a[k]!==b[k]);
+  }
+  function activeConfig(){return {...config,releaseMark:savedMark};}
+  function changes(a,b){const ds=diff(a,b);return ds.length?ds.map(k=>labels[k]).join('、'):'条件相同';}
+  function updateCompare(){
+    const ref=records.find(r=>r.id===referenceId);
+    $('compareTitle').textContent=ref?`与第 ${ref.id} 次相比`:'重复实验';
+    const change=ref?changes(activeConfig(),ref.config):'保留释放标记，让每次比较有依据。';
+    $('compareText').textContent=change;
+    $('compareText').className=ref&&change!=='条件相同'?'changed':'';
+    $('recordCount').textContent=records.length;
+    $('recent').hidden=!records.length;
+    $('recent').innerHTML=records.slice(-3).map(r=>`<button data-record="${r.id}" aria-label="查看第${r.id}次记录">第 ${r.id} 次<b>${r.outcome==='no-hit'?'未碰到':fmt(r.distance*100)}</b><small>${r.outcome==='no-hit'?'': 'cm'}</small></button>`).join('');
+  }
+  function field(key,title,min,max,step,unit,multiplier=1) {
+    const val=key==='releaseMark'?savedMark:config[key],value=Math.round(val*multiplier*1000)/1000;
+    return `<div class="field"><label class="field-label" for="${key}Range"><span>${title}</span><span class="field-value"><input id="${key}Number" type="number" min="${min}" max="${max}" step="${step}" value="${value}" data-setting="${key}" data-multiplier="${multiplier}" aria-label="${title}数值"><small>${unit}</small></span></label><input id="${key}Range" aria-label="${title}" type="range" min="${min}" max="${max}" step="${step}" value="${clamp(value,min,max)}" data-setting="${key}" data-multiplier="${multiplier}"><div class="range-ends"><span>${min}${unit}</span><span>${max}${unit}</span></div></div>`;
+  }
+  function selection(key,title,options) {
+    return `<div class="field"><label class="select-label" for="${key}Select">${title}</label><select id="${key}Select" data-setting="${key}">${Object.entries(options).map(([v,t])=>`<option value="${v}" ${config[key]===v?'selected':''}>${t}</option>`).join('')}</select></div>`;
+  }
+  function renderInspector(){
+    document.querySelectorAll('[data-inspect]').forEach(el=>{el.setAttribute('aria-selected',String(el.dataset.inspect===inspected));el.tabIndex=el.dataset.inspect===inspected?0:-1;});
+    $('tabMover').textContent=name();
+    $('properties').setAttribute('aria-labelledby',{ramp:'tabRamp',mover:'tabMover',block:'tabBlock'}[inspected]);
+    if(inspected==='ramp'){
+      $('properties').innerHTML=field('angle','坡度',0,45,1,'°')+field('length','斜面长度',60,160,5,'cm',100)+field('releaseMark','释放点距坡脚',12,cm(config.length),1,'cm',100)+`<button id="topMarkButton" class="ghost" style="padding:5px 0;min-height:36px;color:var(--blue);font-size:15px">把标记移到坡顶</button>`;
+    } else if(inspected==='mover') {
+      $('properties').innerHTML=`<div class="segmented" aria-label="运动物体"><button data-mode="ball" aria-pressed="${config.mode==='ball'}">小球</button><button data-mode="cart" aria-pressed="${config.mode==='cart'}">小车</button></div>`+field('moverSize',config.mode==='ball'?'直径':'车长',config.mode==='ball'?4:8,config.mode==='ball'?12:20,1,'cm',100)+field('moverMass','质量',20,1000,10,'g',1000)+selection('moverMaterial','表面材质',materialNames)+`<p class="property-note">可配重模型，大小和质量可分别调整。</p>`;
+    } else {
+      $('properties').innerHTML=field('blockSize','木块大小',6,18,1,'cm',100)+field('blockMass','木块质量',30,1000,10,'g',1000)+selection('surface','水平面材质',surfaceNames)+`<p class="property-note">大小指木块沿运动方向的长度。每次从同一前沿起始线测量。</p>`;
+    }
+    syncControls();
+  }
+  function syncControls(){
+    const busy=isBusy();
+    $('repeatButton').disabled=busy||!validMark()||!!drag;
+    $('pauseButton').disabled=!busy;
+    $('pauseButton').textContent=paused?'继续':'暂停';
+    $('pauseButton').setAttribute('aria-label',paused?'继续实验':'暂停实验');
+    $('properties').querySelectorAll('input,select,button').forEach(el=>el.disabled=busy||!!drag);
+    $('slowButton').setAttribute('aria-pressed',String(slow));
+  }
+  function inspect(part){if(!['ramp','mover','block'].includes(part))return;inspected=part;renderInspector();dirty=true;}
+  function reset({message=true}={}){
+    if(drag){try{svg.releasePointerCapture(drag.pointerId);}catch(e){}drag=null;}
+    paused=false;runConfig=null;runRecorded=false;cameraShift=0;
+    simulation=BenchPhysics.create({...config,releaseMark:clamp(savedMark,.12,config.length)});snapshot=simulation.snapshot();
+    $('distanceValue').textContent='—';$('distanceUnit').textContent='cm';$('readout').dataset.empty='true';
+    if(message) setStatus(`把${name()}拖上斜面，松手释放`,validMark()?'重复实验时，请从同一个标记处释放。':'原释放标记已在板外，请重新选择位置。');
+    syncControls();dirty=true;updateCompare();
+  }
+  function changeSetting(key,value){
+    if(isBusy()||drag) return;
+    if(key==='releaseMark'){
+      savedMark=clamp(Number(value),.12,config.length);config.releaseMark=savedMark;
+    }else{
+      config=BenchPhysics.normalize({...config,[key]:value,releaseMark:clamp(savedMark,.12,key==='length'?value:config.length)});
+    }
+    reset();renderInspector();
+    if(!validMark())setStatus('原释放标记已在板外','把物体拖到新位置，或把标记移到坡顶。');
+    else if(key==='length')setStatus(`把${name()}拖上斜面，松手释放`,`板长已改变 · 释放标记仍距坡脚 ${fmt(savedMark*100,0)} cm。`);
+    updateCompare();
+  }
+  function release(mark){
+    if(isBusy()) return;
+    if(!Number.isFinite(mark)||mark<.12||mark>config.length+.000001){toast('原标记已在板外，请重新选择释放位置。');return;}
+    savedMark=Math.round(clamp(mark,.12,config.length)*1000)/1000;config.releaseMark=savedMark;
+    runConfig={...config};simulation=BenchPhysics.create(runConfig);simulation.release(savedMark);snapshot=simulation.snapshot();
+    runRecorded=false;paused=false;cameraShift=0;drag=null;
+    $('distanceValue').textContent='0.0';$('distanceUnit').textContent='cm';$('readout').dataset.empty='false';
+    setStatus(`已松手，观察${name()}`,`距坡脚 ${fmt(savedMark*100,0)} cm 的标记处 · 静止释放`);
+    renderInspector();updateCompare();syncControls();dirty=true;
+  }
+  function finishRun(){
+    if(runRecorded||!runConfig) return;
+    runRecorded=true;paused=false;
+    const point=BenchPhysics.moverPoint(runConfig.releaseMark,runConfig);
+    const outcome=snapshot.outcome;
+    const distance=Math.max(0,snapshot.block.displacement);
+    const row={id:nextId++,config:{...runConfig},distance,outcome,hitCount:snapshot.hitCount,elapsed:snapshot.elapsed,height:point.height??point.y,trackHeight:BenchPhysics.trackPoint(runConfig.releaseMark,runConfig).y,timestamp:new Date().toISOString()};
+    records.push(row);
+    if(records.length>200){const removed=records.shift();if(referenceId===removed.id)referenceId=records[0]?.id??null;}
+    if(referenceId===null)referenceId=row.id;
+    persist();updateCompare();
+    if(!$('recordsModal').hidden)renderRecords();
+    if(outcome==='no-hit'){
+      $('distanceValue').textContent='—';$('readout').dataset.empty='true';
+      setStatus('这次没有碰到木块',`第 ${row.id} 次已记录 · 可以调整条件再试。`);
+    }else if(outcome==='contact-no-move'){
+      setStatus('碰到木块，木块没有明显移动',`第 ${row.id} 次已记录 · 滑行 ${fmt(distance*100)} cm`);
+    }else{
+      setStatus('木块停稳了',`第 ${row.id} 次已记录 · 从同一条边测量滑行距离`);
+    }
+    syncControls();announce(`第${row.id}次已记录，${outcome==='no-hit'?'没有碰到木块':`木块滑行${fmt(distance*100)}厘米`}`);dirty=true;
+  }
+  function setupCamera(){
+    const top=getTrack(config.length),left=top.x-.18;
+    const maxY=Math.max(.15,top.y+.16),right=Math.max(W<600?.85:1.15,initialBlockX+config.blockSize+.35);
+    const topClear=H<420?90:115,baseGround=H-(H<420?66:96);
+    const baseScale=Math.max(35,Math.min((W-80)/(right-left),(baseGround-topClear)/maxY));
+    scale=baseScale;
+    // Centre the physical apparatus in the usable stage, while keeping its true angle.
+    groundY=(topClear+maxY*scale+baseGround)/2;
+    originX=40-left*scale;cameraShift=0;
+    if(snapshot.status!=='ready'&&!drag){
+      const neededRight=snapshot.block.x+config.blockSize+.22;
+      const viewRight=(W-40-originX)/scale;
+      if(neededRight>viewRight){
+        const extra=Math.min(1.1,neededRight-viewRight);
+        scale=Math.min(baseScale,(W-80)/(right-left+extra));
+        originX=40-left*scale;
+        const stillOver=originX+neededRight*scale-(W-40);
+        if(stillOver>0){originX-=stillOver;cameraShift=stillOver/scale;}
+      }
+    }
+  }
+  function paintGround(){
+    const left=world(0,0).x,right=world(W,0).x;
+    const groundColor={wood:'#e9e2d5',smooth:'#dbe6ef',felt:'#dce9e1'}[config.surface];
+    let html=`<path d="M0 ${n(groundY+7)}H${W}V${H}H0Z" fill="#f8fafd"/><rect x="0" y="${n(groundY)}" width="${W}" height="8" fill="${groundColor}"/>`;
+    if(config.surface==='felt')html+=`<rect x="0" y="${n(groundY-1)}" width="${W}" height="8" fill="url(#feltPattern)"/>`;
+    html+=svgLine(0,groundY,W,groundY,'stroke="#7e94ab" stroke-width="1.5"');
+    const step=scale>280?.1:scale>100?.2:.5,major=step*5;
+    const tickY=groundY+26;
+    const start=Math.ceil((left-initialBlockX)/step);
+    for(let i=Math.max(0,start);i*step+initialBlockX<=right;i++){
+      const m=i*step,xx=pos(m+initialBlockX,0).x,ma=i%5===0;
+      html+=svgLine(xx,tickY,xx,tickY+(ma?13:7),'stroke="#a1b0c3" stroke-width="1.2"');
+      if(ma&&xx>15&&xx<W-52)html+=`<text x="${n(xx)}" y="${n(tickY+34)}" fill="#6d819a" font-size="${W<500?12:15}" text-anchor="middle">${Math.round(m*100)}</text>`;
+    }
+    html+=`<text x="${W-13}" y="${n(tickY+35)}" fill="#6d819a" font-size="${W<500?12:14}" text-anchor="end">cm</text>`;
+    const zero=pos(initialBlockX,0);
+    if(zero.x>5&&zero.x<W-5)html+=svgLine(zero.x,groundY-9,zero.x,groundY+42,'stroke="#c37b28" stroke-width="2" stroke-dasharray="4 4"');
+    $('groundLayer').innerHTML=html;
+  }
+  function paintRamp(){
+    const points=[];
+    for(let i=0;i<=100;i++){const p=getTrack(config.length*(1-i/100));points.push(pos(p.x,p.y));}
+    const path=points.map((p,i)=>`${i?'L':'M'}${n(p.x)} ${n(p.y)}`).join(' ');
+    const top=points[0],foot=pos(0,0);
+    let html='';
+    if(top.x>-80){
+      html+=`<path d="M${n(top.x+18)} ${n(top.y+10)}V${n(groundY)}H${n(top.x+48)}V${n(top.y+25)}Z" fill="#dce6f2" stroke="#b5c8e0" stroke-width="1.1"/>`;
+      html+=svgLine(top.x+2,groundY,top.x+64,groundY,'stroke="#9fb6d3" stroke-width="5" stroke-linecap="round"');
+    }
+    html+=`<path d="${path}" fill="none" stroke="#c1cfe0" stroke-width="13" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#f8fbff" stroke-width="6" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#9db2cd" stroke-width="1"/>`;
+    html+=`<path d="${path}" data-part="ramp" class="selectable" fill="none" stroke="transparent" stroke-width="27" tabindex="0" role="button" aria-label="选择斜面条件"/>`;
+    if(top.x>0&&top.x<W){
+      html+=`<g data-part="angle" class="draggable" tabindex="0" role="button" aria-label="调节坡度，也可使用右侧坡度滑块"><circle cx="${n(top.x)}" cy="${n(top.y+21)}" r="26" class="hit-target"/><circle cx="${n(top.x)}" cy="${n(top.y+21)}" r="12" class="handle"/><path d="M${n(top.x-4)} ${n(top.y+19)}L${n(top.x)} ${n(top.y+15)}L${n(top.x+4)} ${n(top.y+19)}M${n(top.x-4)} ${n(top.y+24)}L${n(top.x)} ${n(top.y+28)}L${n(top.x+4)} ${n(top.y+24)}" class="handle-mark" fill="none"/></g>`;
+    }
+    if(foot.x>70&&foot.x<W-30){
+      const radius=Math.min(55,config.length*scale*.19),theta=config.angle*Math.PI/180;
+      if(theta>.04) html+=`<path d="M${n(foot.x-radius)} ${n(groundY-1)}A${radius} ${radius} 0 0 1 ${n(foot.x-radius*Math.cos(theta))} ${n(groundY-radius*Math.sin(theta))}" fill="none" stroke="#91aad0" stroke-width="1.4"/>`;
+      html+=`<text x="${n(foot.x-53)}" y="${n(groundY-13)}" fill="#53749f" font-size="${W<600?15:19}" text-anchor="middle">${config.angle}°</text>`;
+    }
+    $('rampLayer').innerHTML=html;
+  }
+  function marker(mark,{current=false,label=true}={}){
+    const p=getTrack(mark),a=pos(p.x,p.y),theta=p.angle??config.angle*Math.PI/180;
+    const nx=p.normalX??Math.sin(theta),ny=-(p.normalY??Math.cos(theta)),len=current?21:19;
+    const color=current?'#0b9385':'#c98828';
+    let html=svgLine(a.x-nx*8,a.y-ny*8,a.x+nx*len,a.y+ny*len,`stroke="${color}" stroke-width="4" stroke-linecap="round"`);
+    html+=`<circle cx="${n(a.x+nx*(len+7))}" cy="${n(a.y+ny*(len+7))}" r="4" fill="${color}"/>`;
+    if(label&&a.x>0&&a.x<W){const tx=Math.max(W<600?61:74,a.x-9),ty=a.y-24;html+=`<text x="${n(tx)}" y="${n(ty)}" text-anchor="end" fill="${color}" font-size="${W<600?13:16}" font-weight="600">${current?'松手':'释放标记'}</text>`;}
+    return html;
+  }
+  function paintReferences(){
+    let html='';
+    if(validMark())html+=marker(savedMark,{label:!drag});
+    if(snapshot.status!=='ready'&&snapshot.block.displacement>.002){
+      const p=pos(initialBlockX,0);html+=assets.block({x:p.x,y:p.y,width:config.blockSize*scale,height:config.blockSize*scale,ghost:true});
+    }
+    if(drag?.type==='mover'&&drag.target!==null){
+      const p=getMover(drag.target),q=pos(p.x,p.y);
+      html+=marker(drag.target,{current:true,label:false});
+      html+=drawMover(q.x,q.y,{ghost:true,angle:(p.angle??config.angle*Math.PI/180)*180/Math.PI});
+      html+=svgLine(q.x,q.y,drag.x,drag.y,'stroke="#7eafca" stroke-width="1.3" stroke-dasharray="4 5"');
+    }
+    $('referenceLayer').innerHTML=html;
+  }
+  function paintMeasure(){
+    let html='';
+    if(snapshot.status!=='ready'&&snapshot.hitCount>0){
+      const a=pos(initialBlockX,0),b=pos(snapshot.block.x,0),yy=groundY+16;
+      html+=svgLine(a.x,yy,b.x,yy,'stroke="#2d7e98" stroke-width="3"');
+      html+=svgLine(b.x,groundY-6,b.x,groundY+42,'stroke="#2d7e98" stroke-width="2" stroke-dasharray="4 4"');
+      if(a.x<0)html+=`<path d="M12 ${n(yy-4)}L5 ${n(yy)}L12 ${n(yy+4)}" fill="none" stroke="#2d7e98" stroke-width="2"/>`;
+    }
+    $('measureLayer').innerHTML=html;
+  }
+  function paintBlock(){
+    const p=pos(snapshot.block.x,0),w=config.blockSize*scale,h=snapshot.block.height*scale;
+    let html=assets.block({x:p.x,y:p.y,width:w,height:h});
+    html+=`<g data-part="block" class="selectable" tabindex="0" role="button" aria-label="选择木块条件"><rect class="hit-target" x="${n(p.x-10)}" y="${n(p.y-Math.max(50,h+12))}" width="${n(Math.max(55,w+20))}" height="${n(Math.max(58,h+20))}" rx="8"/></g>`;
+    if(inspected==='block'&&!isBusy())html+=`<rect x="${n(p.x-5)}" y="${n(p.y-h-5)}" width="${n(w+10)}" height="${n(h+10)}" rx="7" fill="none" stroke="#8aade1" stroke-width="1.5" stroke-dasharray="4 4" class="noninteractive"/>`;
+    $('blockLayer').innerHTML=html;
+  }
+  function drawMover(x,y,{rotation=0,ghost=false,angle=0}={}){
+    return assets[config.mode]({x,y,size:config.moverSize*scale,material:config.moverMaterial,rotation,angle,ghost});
+  }
+  function parking(){return {x:.07,y:BenchPhysics.properties(config).offset};}
+  function moverVisual(){
+    if(drag?.type==='mover')return {x:drag.x,y:drag.y,angle:0};
+    if(snapshot.status==='ready'){const q=parking(),p=pos(q.x,q.y);return {...p,angle:0};}
+    const p=pos(snapshot.mover.x,snapshot.mover.y);
+    return {...p,angle:(snapshot.mover.angle??0)*180/Math.PI};
+  }
+  function paintMover(){
+    const p=moverVisual(),r=config.moverSize*scale/2;
+    let html=drawMover(p.x,p.y,{rotation:snapshot.status==='ready'?0:snapshot.mover.rotation||0,angle:p.angle});
+    html+=`<g data-part="mover" class="draggable" tabindex="0" role="button" aria-label="${name()}，拖到斜面后松手释放；按回车选择器材参数"><circle class="hit-target" cx="${n(p.x)}" cy="${n(p.y)}" r="${n(Math.max(27,r+10))}"/></g>`;
+    if(snapshot.status==='ready'&&!drag){
+      html+=`<path d="M${n(p.x-7)} ${n(p.y-r-17)}l7-6 7 6" fill="none" stroke="#6a91c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="noninteractive"/>`;
+      html+=`<text x="${n(p.x)}" y="${n(p.y-r-32)}" text-anchor="middle" fill="#53749f" font-size="${W<600?13:16}" class="noninteractive">拖上斜面</text>`;
+    }
+    $('moverLayer').innerHTML=html;
+  }
+  function render(){
+    setupCamera();
+    const key=[W,H,scale,originX,groundY,config.angle,config.length,config.surface].join('|');
+    if(key!==sceneryKey){paintGround();paintRamp();sceneryKey=key;}
+    paintReferences();paintMeasure();paintBlock();paintMover();
+    $('frontLayer').innerHTML=cameraShift>.01?`<text x="20" y="${n(H-14)}" fill="#7b8ca2" font-size="13">视野随木块移动 · 刻度相对起始线</text>`:'';
+    if(isBusy()||snapshot.status==='resting'&&snapshot.hitCount>0){
+      const distance=Math.max(0,snapshot.block.displacement)*100;
+      $('distanceValue').textContent=distance>9999?fmt(distance/100,2):fmt(distance);
+      $('distanceUnit').textContent=distance>9999?'m':'cm';
+      $('readout').dataset.empty='false';
+    }
+    dirty=false;
+  }
+  function pointerCoords(e){const rect=svg.getBoundingClientRect();return {x:(e.clientX-rect.left)*W/rect.width,y:(e.clientY-rect.top)*H/rect.height};}
+  function nearestMark(x,y){
+    let best=null,min=Infinity;
+    for(let i=0;i<=150;i++){
+      const mark=.12+(config.length-.12)*i/150,p=getMover(mark),q=pos(p.x,p.y),d=Math.hypot(q.x-x,q.y-y);
+      if(d<min){min=d;best=mark;}
+    }
+    if(min>Math.max(55,Math.min(90,W*.10))) return null;
+    if(validMark()){
+      const p=getMover(savedMark),q=pos(p.x,p.y);
+      if(Math.hypot(q.x-x,q.y-y)<Math.max(22,scale*.035))return savedMark;
+    }
+    if(best>config.length-.025)return config.length;
+    return Math.round(best*100)/100;
+  }
+  svg.addEventListener('pointerdown',e=>{
+    if(e.button!==0||drag)return;
+    const target=e.target.closest('[data-part]');if(!target)return;
+    const part=target.dataset.part;
+    if(part==='block'||part==='ramp'){inspect(part);return;}
+    if(part==='angle'){inspect('ramp');if(isBusy())return;}
+    if(part==='mover'){inspect('mover');if(isBusy()){toast('先点“器材归位”，再调整或拖动物体。');return;}}
+    const p=pointerCoords(e);
+    if(part==='mover'){
+      if(snapshot.status!=='ready')reset({message:false});
+      drag={type:'mover',pointerId:e.pointerId,x:p.x,y:p.y,startX:p.x,startY:p.y,moved:false,target:null};
+      setStatus(`把${name()}移到斜面上`,`靠近原标记时会吸附，松手后从静止开始。`);
+    }else{
+      drag={type:'angle',pointerId:e.pointerId,initialY:p.y,initialAngle:config.angle};
+      setStatus('拖动把手，调整坡度','松手后，再把物体放上斜面。');
+    }
+    svg.setPointerCapture(e.pointerId);syncControls();dirty=true;e.preventDefault();
+  });
+  svg.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.pointerId)return;
+    const p=pointerCoords(e);
+    if(drag.type==='mover'){
+      drag.x=p.x;drag.y=p.y;drag.moved=drag.moved||Math.hypot(p.x-drag.startX,p.y-drag.startY)>5;drag.target=nearestMark(p.x,p.y);
+      if(drag.target!==null){
+        const same=validMark()&&Math.abs(drag.target-savedMark)<.001;
+        setStatus(same?'同一个标记处 · 松手释放':'在这里松手释放',`释放点距坡脚 ${fmt(drag.target*100,0)} cm${same?'':' · 释放位置已改变'}`);
+      }else setStatus(`把${name()}移到斜面上`,'靠近板面时，会出现落点预览。');
+    }else{
+      const angle=Math.round(clamp(drag.initialAngle+(drag.initialY-p.y)*.12,0,45));
+      config=BenchPhysics.normalize({...config,angle,releaseMark:clamp(savedMark,.12,config.length)});
+      simulation=BenchPhysics.create(config);snapshot=simulation.snapshot();renderInspector();updateCompare();
+    }
+    dirty=true;e.preventDefault();
+  });
+  function endDrag(e,cancel=false){
+    if(!drag||e.pointerId!==drag.pointerId)return;
+    const ended=drag;drag=null;
+    try{svg.releasePointerCapture(e.pointerId);}catch(err){}
+    if(ended.type==='mover'&&!cancel&&ended.target!==null)release(ended.target);
+    else{
+      if(ended.type==='mover'&&ended.moved&&!cancel)toast('请移到斜面上，再松手释放。');
+      reset();renderInspector();
+    }
+    syncControls();dirty=true;
+  }
+  svg.addEventListener('pointerup',e=>endDrag(e));
+  svg.addEventListener('pointercancel',e=>endDrag(e,true));
+  svg.addEventListener('lostpointercapture',e=>{if(drag&&drag.pointerId===e.pointerId)endDrag(e,true);});
+  svg.addEventListener('keydown',e=>{
+    const part=e.target.closest('[data-part]')?.dataset.part;
+    if((e.key==='Enter'||e.key===' ')&&part){e.preventDefault();inspect(part==='angle'?'ramp':part);}
+  });
+  document.querySelectorAll('[data-inspect]').forEach(el=>{
+    el.addEventListener('click',()=>inspect(el.dataset.inspect));
+    el.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const tabs=['ramp','mover','block'];const i=(tabs.indexOf(inspected)+(e.key==='ArrowRight'?1:2))%3;inspect(tabs[i]);document.querySelector(`[data-inspect="${tabs[i]}"]`).focus();});
+  });
+  $('properties').addEventListener('input',e=>{
+    if(e.target.type!=='range')return;
+    const el=e.target,key=el.dataset.setting,value=Number(el.value)/Number(el.dataset.multiplier||1);
+    // Keep the active range in the DOM throughout a touch/keyboard gesture.
+    if(isBusy())return;
+    if(key==='releaseMark'){savedMark=value;config.releaseMark=value;}
+    else config=BenchPhysics.normalize({...config,[key]:value,releaseMark:clamp(savedMark,.12,key==='length'?value:config.length)});
+    reset();
+    const num=$(`${key}Number`);if(num)num.value=el.value;
+    if(key==='length'){
+      const range=$('releaseMarkRange'),numMark=$('releaseMarkNumber');
+      if(range){range.max=cm(config.length);range.value=clamp(savedMark*100,12,config.length*100);numMark.max=cm(config.length);numMark.value=cm(savedMark);range.nextElementSibling.lastElementChild.textContent=`${cm(config.length)}cm`;}
+      if(!validMark())setStatus('原释放标记已在板外','请重新放置物体，或把标记移到坡顶。');
+      else setStatus(`把${name()}拖上斜面，松手释放`,`板长已改变 · 标记仍距坡脚 ${fmt(savedMark*100,0)} cm。`);
+    }
+    updateCompare();dirty=true;
+  });
+  $('properties').addEventListener('change',e=>{
+    const el=e.target,key=el.dataset.setting;if(!key||el.type==='range')return;
+    if(el.tagName==='SELECT')changeSetting(key,el.value);
+    else if(Number.isFinite(el.valueAsNumber))changeSetting(key,clamp(el.valueAsNumber,Number(el.min),Number(el.max))/Number(el.dataset.multiplier||1));
+    else renderInspector();
+  });
+  $('properties').addEventListener('click',e=>{
+    const el=e.target.closest('button');if(!el||isBusy())return;
+    if(el.dataset.mode){
+      const mode=el.dataset.mode;
+      if(mode===config.mode)return;
+      config=BenchPhysics.normalize({...config,mode,moverSize:mode==='cart'?.12:.08,releaseMark:clamp(savedMark,.12,config.length)});reset();renderInspector();
+    }
+    if(el.id==='topMarkButton'){savedMark=config.length;config.releaseMark=savedMark;reset();renderInspector();toast('释放标记已移到坡顶。');}
+  });
+  $('resetButton').addEventListener('click',()=>{if(isBusy()&&!runRecorded)toast('本次未完成，未计入记录。');reset();});
+  $('repeatButton').addEventListener('click',()=>release(savedMark));
+  $('pauseButton').addEventListener('click',()=>{if(!isBusy())return;paused=!paused;syncControls();if(paused)setStatus('已暂停','可以观察位置；点“继续”接着运动。');else setStatus(snapshot.hitCount?'观察木块怎样运动':`${name()}正在沿斜面运动`,'实验进行中 · 停稳后自动记录');});
+  $('slowButton').addEventListener('click',()=>{slow=!slow;syncControls();toast(slow?'慢动作：播放速度为正常的四分之一。':'已恢复正常播放速度。');});
+
+  function showModal(id){
+    previousFocus=document.activeElement;
+    if(id==='recordsModal')renderRecords();
+    $(id).hidden=false;$(id).querySelector('button')?.focus();
+  }
+  function hideModal(id){$(id).hidden=true;previousFocus?.focus?.();}
+  function renderRecords(){
+    if(!records.length){$('recordsContent').innerHTML='<div class="empty">还没有实验记录。把物体拖上斜面，完成一次实验吧。</div>';$('recordDetail').textContent='';}
+    else{
+      const ref=records.find(r=>r.id===referenceId)||records[0];
+      $('recordsContent').innerHTML=`<table class="records-table"><thead><tr><th>次数</th><th>改变了什么</th><th>释放位置</th><th>木块滑行</th><th>比较</th></tr></thead><tbody>${records.slice().reverse().map(r=>`<tr class="${r.id===referenceId?'reference':''}"><td>第 ${r.id} 次<small>${r.config.mode==='ball'?'小球':'小车'} · ${r.config.angle}°</small></td><td>${r.id===referenceId?'对照条件':changes(r.config,ref.config)}<small>板长 ${fmt(r.config.length*100,0)} cm · 质量 ${fmt(r.config.moverMass*1000,0)} g</small></td><td>距坡脚 ${fmt(r.config.releaseMark*100,0)} cm<small>下降高度 ${fmt(r.height*100)} cm</small></td><td><strong>${r.outcome==='no-hit'?'未碰到':fmt(r.distance*100)}</strong>${r.outcome==='no-hit'?'':' cm'}<small>${r.outcome==='contact-no-move'?'碰到，未明显移动':r.outcome==='no-hit'?'保留这次尝试':'模拟位移'}</small></td><td><button data-reference="${r.id}" aria-pressed="${r.id===referenceId}">${r.id===referenceId?'当前对照':'设为对照'}</button></td></tr>`).join('')}</tbody></table>`;
+      $('recordDetail').textContent=`当前以第 ${referenceId} 次作为对照。条件相同的模拟结果可重复；不同器材或接触面下的距离，不能直接用来比较能量大小。`;
+    }
+    $('exportButton').disabled=!records.length;$('clearRecordsButton').disabled=!records.length;
+  }
+  $('recordsButton').addEventListener('click',()=>showModal('recordsModal'));
+  $('settingsButton').addEventListener('click',()=>showModal('settingsModal'));
+  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hideModal(b.dataset.close)));
+  document.querySelectorAll('.modal').forEach(modal=>modal.addEventListener('click',e=>{if(e.target===modal)hideModal(modal.id);}));
+  document.addEventListener('keydown',e=>{
+    const modal=document.querySelector('.modal:not([hidden])');if(!modal)return;
+    if(e.key==='Escape'){e.preventDefault();hideModal(modal.id);}
+    if(e.key==='Tab'){
+      const nodes=Array.from(modal.querySelectorAll('button,input,select,a[href]')).filter(x=>!x.disabled),first=nodes[0],last=nodes[nodes.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
+    }
+  });
+  $('recordsContent').addEventListener('click',e=>{const b=e.target.closest('[data-reference]');if(!b)return;referenceId=Number(b.dataset.reference);persist();renderRecords();updateCompare();});
+  $('recent').addEventListener('click',e=>{if(e.target.closest('[data-record]'))showModal('recordsModal');});
+  $('clearRecordsButton').addEventListener('click',()=>{
+    if(!clearPending){clearPending=true;$('clearRecordsButton').textContent='再次点击清空';setTimeout(()=>{clearPending=false;$('clearRecordsButton').textContent='清空记录';},4500);return;}
+    records=[];referenceId=null;nextId=1;clearPending=false;$('clearRecordsButton').textContent='清空记录';persist();renderRecords();updateCompare();
+  });
+  function csv(){
+    const rows=[['次数','物体','坡度(°)','斜面长度(cm)','释放点距坡脚(cm)','质心下降高度(cm)','标记离地高度(cm)','物体大小(cm)','物体质量(g)','物体表面','木块大小(cm)','木块质量(g)','木块表面','水平面','木块前沿初始位置(cm)','木块滑行(cm)','结果','接触次数','模拟时长(s)','记录时间UTC','数据来源']];
+    for(const r of records){const c=r.config;rows.push([r.id,c.mode==='ball'?'小球':'小车',c.angle,cm(c.length),cm(c.releaseMark),fmt(r.height*100,3),fmt(r.trackHeight*100,3),cm(c.moverSize),Math.round(c.moverMass*1000),materialNames[c.moverMaterial],cm(c.blockSize),Math.round(c.blockMass*1000),materialNames[c.blockMaterial],surfaceNames[c.surface],25,r.outcome==='no-hit'?'':fmt(r.distance*100,3),{'moved':'有位移','no-hit':'未碰到','contact-no-move':'碰到但未明显移动'}[r.outcome],r.hitCount,fmt(r.elapsed,3),r.timestamp,'教学模型模拟，非实测']);}
+    return '\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  }
+  $('exportButton').addEventListener('click',()=>{
+    const blob=new Blob([csv()],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download='运动和能量-实验记录.csv';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  });
+  $('defaultsButton').addEventListener('click',()=>{config={...initialConfig};savedMark=config.releaseMark;reset();renderInspector();hideModal('settingsModal');toast('已恢复默认器材，实验记录仍保留。');});
+  $('fullscreenButton').addEventListener('click',async()=>{
+    try{
+      if(document.fullscreenElement||document.webkitFullscreenElement){const f=document.exitFullscreen||document.webkitExitFullscreen;if(f)await f.call(document);}
+      else{const f=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;if(f)await f.call(document.documentElement);else toast('当前浏览器不支持全屏，请使用浏览器的全屏菜单。');}
+    }catch(e){toast('可使用浏览器菜单或 F11 进入全屏。');}
+  });
+  function resize(){
+    const r=$('stageCanvas').getBoundingClientRect();W=Math.max(240,r.width);H=Math.max(160,r.height);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);dirty=true;
+  }
+  if(window.ResizeObserver)new ResizeObserver(resize).observe($('stageCanvas'));else window.addEventListener('resize',resize);
+  document.addEventListener('visibilitychange',()=>{lastFrame=0;});
+  function frame(time){
+    const elapsed=lastFrame?Math.min(.25,(time-lastFrame)/1000):0;lastFrame=time;
+    if(isBusy()&&!paused&&!document.hidden){
+      const before=snapshot.hitCount;simulation.step(elapsed*(slow?.25:1));snapshot=simulation.snapshot();dirty=true;
+      if(snapshot.hitCount>before)setStatus('碰到木块了，继续观察','刻度从木块原来的前沿位置开始。');
+      if(snapshot.status==='resting')finishRun();
+    }
+    if(dirty)render();requestAnimationFrame(frame);
+  }
+  readRecords();renderInspector();updateCompare();resize();reset();requestAnimationFrame(frame);
+})();
+
+</script>
+</body>
+</html>
