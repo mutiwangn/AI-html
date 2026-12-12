@@ -407,11 +407,11 @@ window.AIHTML_METADATA = {
   "./三上3.7设计和制作过山车/": {
     "id": "a5c4a896654c46a0458a8003ba2bdd2a",
     "updatedAt": "2026-12-12",
-    "commit": "6482758b60a649637d5bbc93c95d07ed83505062",
-    "version": "v2.0",
-    "updateSummary": "依次布置支架、调整高度与直曲轨道，闭合线路后3D试车，可导出平面图与等轴效果图",
+    "commit": "197181c7df20582eb01457658b524992e163c4d5",
+    "version": "v3.0",
+    "updateSummary": "平面路线可交叉、持续加点 → 等轴3D逐点调高 → 真实过山车、纸质U槽、乐高三样式模拟；支持平面及等轴图导出",
     "teachingType": "互动设计",
-    "teachingTypeCommit": "6482758b60a649637d5bbc93c95d07ed83505062"
+    "teachingTypeCommit": "197181c7df20582eb01457658b524992e163c4d5"
   },
   "./三上3.8测试过山车/": {
     "id": "80a1a335f91c64b009a93fc816f14e0e",
