@@ -415,8 +415,12 @@ window.AIHTML_METADATA = {
   },
   "./三上3.8测试过山车/": {
     "id": "80a1a335f91c64b009a93fc816f14e0e",
-    "updatedAt": "2026-11-13T05:46:32Z",
-    "commit": "42da557ab18e7a75c200ab9cc99896163412f8a5"
+    "updatedAt": "2026-12-13",
+    "commit": "ad3b8582de7ea988223b79000039302c7d347ffa",
+    "version": "v2.0",
+    "updateSummary": "四项教材标准×三级星评，默认全班共评、可选分组互评；小组号与作品名展示拍照，12分制总分及单项最高汇总，支持并列；改进方案和前后各三次实物记录，本机保存、JSON备份与CSV导出。",
+    "teachingType": "互动评价",
+    "teachingTypeCommit": "ad3b8582de7ea988223b79000039302c7d347ffa"
   },
   "./三下1.1根据太阳辨别方向/": {
     "id": "e8ac5cfa66b70be175c8b7c9186d6b44",
