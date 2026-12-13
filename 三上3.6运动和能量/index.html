@@ -19,6 +19,26 @@
 @media(max-width:480px){.topbar{gap:5px}.title h1{font-size:18px;letter-spacing:0}.top-actions{gap:3px}.top-actions button{padding:7px;font-size:13px}.top-actions button.icon-btn{width:35px}.counter{min-width:18px;height:19px;font-size:11px;margin-left:3px}.workbench{grid-template-rows:minmax(0,1fr) 220px}.inspector{grid-template-columns:77px 1fr}.properties{padding:13px 12px;gap:12px}.properties .field-label{font-size:13px;gap:2px}.properties .field-value{font-size:19px}.properties .field-value input{width:46px}.properties .field-value small{font-size:12px}.properties .select-label{font-size:13px}.object-tabs button{font-size:14px}.stage-caption{right:113px;left:12px}.stage-caption p{font-size:14px}.stage-caption .detail{font-size:11px;line-height:1.5}.readout{right:12px}.readout strong{font-size:27px}.readout .unit{font-size:12px;margin-left:3px}.stage-tools{gap:5px;padding-left:8px;padding-right:8px}.stage-tools button{font-size:12px;padding:7px 8px}.stage-tools .speed{min-width:52px}.stage{border-radius:12px}.help-panel .modal-body{font-size:15px}.help-panel h3{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media print{html,body{height:auto;overflow:visible}.app{display:none}.modal{position:static;background:#fff;padding:0;display:block}.modal[hidden]{display:none}.modal-panel{width:100%;max-height:none;box-shadow:none;border:0}.modal-body{overflow:visible}.modal-foot,.modal-head button,.records-table button{display:none}}
+/* The ramp is the basic task; apparatus changes are disclosed on demand. */
+.inspector-nav{flex:0 0 auto;padding:8px;border-bottom:1px solid var(--line)}
+.inspector-main{display:grid;grid-template-columns:1fr 1.35fr;gap:4px}
+.inspector-main button,.inspector-nav .object-tabs button{border:0;min-height:45px;padding:10px 5px;font-size:17px;font-weight:650;border-radius:9px;color:var(--muted)}
+.inspector-main button[aria-pressed=true],.inspector-nav .object-tabs button[aria-pressed=true]{background:var(--blue-soft);color:#1d56b1}
+.extension-toggle{display:flex;align-items:center;justify-content:center;gap:4px}
+.extension-toggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .15s}
+.extension-toggle[aria-expanded=true]{background:#f1f5fc;color:var(--ink)}
+.extension-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.inspector-nav .object-tabs{grid-template-columns:repeat(2,1fr);padding:5px 0 0;border:0;gap:4px}
+@media(min-width:1700px){.inspector-main button,.inspector-nav .object-tabs button{font-size:20px;min-height:50px}}
+@media(max-width:1150px){.inspector-main button,.inspector-nav .object-tabs button{font-size:16px}}
+@media(max-width:800px),(max-width:1100px) and (orientation:portrait){
+  .inspector-nav{min-height:0;border-bottom:0;border-right:1px solid var(--line);padding:7px;overflow-y:auto}
+  .inspector-main{grid-template-columns:1fr;gap:4px}
+  .inspector-main button,.inspector-nav .object-tabs button{min-height:42px;padding:7px 3px;font-size:15px}
+  .inspector-nav .object-tabs{grid-template-columns:1fr;grid-template-rows:none;padding-top:5px;gap:4px}
+  .extension-toggle{gap:1px}.extension-toggle svg{width:12px;height:12px}
+}
+@media(max-width:480px){.inspector-nav{padding:5px}.inspector-main button,.inspector-nav .object-tabs button{font-size:13px}.extension-toggle svg{width:10px;height:10px}}
 </style>
 </head>
 <body>
@@ -58,12 +78,17 @@
       </div>
     </section>
     <aside class="inspector" aria-label="实验条件">
-      <div class="object-tabs" role="tablist" aria-label="选择器材">
-        <button id="tabRamp" role="tab" data-inspect="ramp" aria-selected="true" aria-controls="properties">斜面</button>
-        <button id="tabMover" role="tab" data-inspect="mover" aria-selected="false" aria-controls="properties">小球</button>
-        <button id="tabBlock" role="tab" data-inspect="block" aria-selected="false" aria-controls="properties">木块</button>
-      </div>
-      <div class="properties" id="properties" role="tabpanel" aria-labelledby="tabRamp"></div>
+      <nav class="inspector-nav" aria-label="基础与拓展实验">
+        <div class="inspector-main">
+          <button id="tabRamp" data-inspect="ramp" aria-pressed="true" aria-controls="properties">斜面</button>
+          <button id="extensionToggle" class="extension-toggle" aria-expanded="false" aria-controls="extensionTabs">拓展实验<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+        </div>
+        <div class="object-tabs" id="extensionTabs" role="group" aria-label="拓展实验条件" hidden>
+          <button id="tabMover" data-inspect="mover" aria-pressed="false" aria-controls="properties">小球</button>
+          <button id="tabBlock" data-inspect="block" aria-pressed="false" aria-controls="properties">木块</button>
+        </div>
+      </nav>
+      <div class="properties" id="properties" role="region" aria-labelledby="tabRamp"></div>
       <div class="compare"><div class="compare-title" id="compareTitle">重复实验</div><p id="compareText">保留释放标记，让每次比较有依据。</p><div class="recent" id="recent" hidden></div></div>
     </aside>
   </main>
@@ -79,7 +104,7 @@
   <div class="modal-panel help-panel">
     <div class="modal-head"><h2 id="settingsTitle">设置与模型说明</h2><button data-close="settingsModal" class="icon-btn" aria-label="关闭设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <div class="modal-body">
-      <h3>像操作实物一样探索</h3><p>把水平面上的小球或小车拖到斜面，松手后从静止开始运动。拖动坡顶的圆形把手可调坡度；点击斜面、运动物体或木块，可调整相应条件。“同位释放”会从保留的标记处再做一次。</p>
+      <h3>像操作实物一样探索</h3><p>控制台默认选择斜面。把水平面上的小球拖到斜面，松手后从静止开始运动；拖动坡顶把手可调坡度。“同位释放”会从保留的标记处再做一次。需要换小车、改变器材或水平面材质时，展开“拓展实验”；收起时保留已设置的条件和记录。</p>
       <h3>把比较条件说清楚</h3><p>释放标记按沿轨道距坡脚的实际距离保存。改变坡度时，同一标记的高度会变化；改变板长时，标记保持原来的距离。原标记落在新板外时，需要重新选择释放位置。每次实验都会把木块前沿放回同一个起始线。</p>
       <h3>大小、质量与材质</h3><p>这里使用可配重的模型球和小车。质量可单独调整；“表面材质”指接触表层，不代表整个物体一定是均匀实心的同种材料。木块尺寸与质量也可分别控制，便于一次只改变一个条件。</p>
       <h3>怎样理解模拟结果</h3><p>模型按重力、滚动阻力、碰撞及木块与桌面的摩擦逐步计算。球和车受轨道约束，不模拟腾空、打滑或翻倒；坡脚有短圆滑连接。材质参数用于教学比较，不能当作真实器材的标定值。木块滑行距离是作用效果的证据，不是能量的直接读数。</p>
@@ -505,7 +530,7 @@ if (typeof module === 'object' && module.exports) module.exports = BenchPhysics;
   let savedMark = config.releaseMark;
   let simulation = BenchPhysics.create(config);
   let snapshot = simulation.snapshot();
-  let inspected = 'ramp', paused = false, slow = false, drag = null;
+  let inspected = 'ramp', extensionsOpen = false, paused = false, slow = false, drag = null;
   let records = [], referenceId = null, nextId = 1, runConfig = null, runRecorded = false;
   let W = 1000, H = 650, scale = 400, groundY = 500, originX = 450, cameraShift = 0;
   let lastFrame = 0, dirty = true, toastTimer = 0, clearPending = false, previousFocus = null, sceneryKey = '';
@@ -578,7 +603,9 @@ if (typeof module === 'object' && module.exports) module.exports = BenchPhysics;
     return `<div class="field"><label class="select-label" for="${key}Select">${title}</label><select id="${key}Select" data-setting="${key}">${Object.entries(options).map(([v,t])=>`<option value="${v}" ${config[key]===v?'selected':''}>${t}</option>`).join('')}</select></div>`;
   }
   function renderInspector(){
-    document.querySelectorAll('[data-inspect]').forEach(el=>{el.setAttribute('aria-selected',String(el.dataset.inspect===inspected));el.tabIndex=el.dataset.inspect===inspected?0:-1;});
+    document.querySelectorAll('[data-inspect]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.inspect===inspected)));
+    $('extensionTabs').hidden=!extensionsOpen;
+    $('extensionToggle').setAttribute('aria-expanded',String(extensionsOpen));
     $('tabMover').textContent=name();
     $('properties').setAttribute('aria-labelledby',{ramp:'tabRamp',mover:'tabMover',block:'tabBlock'}[inspected]);
     if(inspected==='ramp'){
@@ -599,7 +626,7 @@ if (typeof module === 'object' && module.exports) module.exports = BenchPhysics;
     $('properties').querySelectorAll('input,select,button').forEach(el=>el.disabled=busy||!!drag);
     $('slowButton').setAttribute('aria-pressed',String(slow));
   }
-  function inspect(part){if(!['ramp','mover','block'].includes(part))return;inspected=part;renderInspector();dirty=true;}
+  function inspect(part){if(!['ramp','mover','block'].includes(part))return;inspected=part;extensionsOpen=part!=='ramp';renderInspector();dirty=true;}
   function reset({message=true}={}){
     if(drag){try{svg.releasePointerCapture(drag.pointerId);}catch(e){}drag=null;}
     paused=false;runConfig=null;runRecorded=false;cameraShift=0;
@@ -809,7 +836,8 @@ if (typeof module === 'object' && module.exports) module.exports = BenchPhysics;
     const part=target.dataset.part;
     if(part==='block'||part==='ramp'){inspect(part);return;}
     if(part==='angle'){inspect('ramp');if(isBusy())return;}
-    if(part==='mover'){inspect('mover');if(isBusy()){toast('先点“器材归位”，再调整或拖动物体。');return;}}
+    // Lifting the ball is a basic action, so keep the current control panel.
+    if(part==='mover'&&isBusy()){toast('先点“器材归位”，再调整或拖动物体。');return;}
     const p=pointerCoords(e);
     if(part==='mover'){
       if(snapshot.status!=='ready')reset({message:false});
@@ -855,10 +883,8 @@ if (typeof module === 'object' && module.exports) module.exports = BenchPhysics;
     const part=e.target.closest('[data-part]')?.dataset.part;
     if((e.key==='Enter'||e.key===' ')&&part){e.preventDefault();inspect(part==='angle'?'ramp':part);}
   });
-  document.querySelectorAll('[data-inspect]').forEach(el=>{
-    el.addEventListener('click',()=>inspect(el.dataset.inspect));
-    el.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const tabs=['ramp','mover','block'];const i=(tabs.indexOf(inspected)+(e.key==='ArrowRight'?1:2))%3;inspect(tabs[i]);document.querySelector(`[data-inspect="${tabs[i]}"]`).focus();});
-  });
+  document.querySelectorAll('[data-inspect]').forEach(el=>el.addEventListener('click',()=>inspect(el.dataset.inspect)));
+  $('extensionToggle').addEventListener('click',()=>inspect(extensionsOpen?'ramp':'mover'));
   $('properties').addEventListener('input',e=>{
     if(e.target.type!=='range')return;
     const el=e.target,key=el.dataset.setting,value=Number(el.value)/Number(el.dataset.multiplier||1);
@@ -938,7 +964,7 @@ if (typeof module === 'object' && module.exports) module.exports = BenchPhysics;
     const blob=new Blob([csv()],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
     link.href=url;link.download='运动和能量-实验记录.csv';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   });
-  $('defaultsButton').addEventListener('click',()=>{config={...initialConfig};savedMark=config.releaseMark;reset();renderInspector();hideModal('settingsModal');toast('已恢复默认器材，实验记录仍保留。');});
+  $('defaultsButton').addEventListener('click',()=>{config={...initialConfig};savedMark=config.releaseMark;inspected='ramp';extensionsOpen=false;reset();renderInspector();hideModal('settingsModal');toast('已恢复默认器材，实验记录仍保留。');});
   $('fullscreenButton').addEventListener('click',async()=>{
     try{
       if(document.fullscreenElement||document.webkitFullscreenElement){const f=document.exitFullscreen||document.webkitExitFullscreen;if(f)await f.call(document);}
