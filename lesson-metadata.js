@@ -394,11 +394,11 @@ window.AIHTML_METADATA = {
   "./三上3.5相同时间比快慢/": {
     "id": "4e9f2e3992924af301c17924292eb7a3",
     "updatedAt": "2026-12-14",
-    "commit": "0f4f437f118ea4de7e68def8f65d2f61f2bbb228",
-    "version": "v2.0",
-    "updateSummary": "国庆两日游：在中国地图上选择八种交通方式，探索1或2小时内沿线路能到哪里；两位同学同时出发、随时暂停，比较沿路线走过的路程。单文件离线。",
+    "commit": "a333aba3f6cf057ac0db68b72999656e89ce80bb",
+    "version": "v2.2",
+    "updateSummary": "周末一日游：自选起点，机场与高铁主干线对应可达城市半透明红色板块；共同起终点比较两种交通方式的位置与路程，支持30分钟至8小时，同步暂停与到站共同停表。单文件离线。",
     "teachingType": "互动探究",
-    "teachingTypeCommit": "0f4f437f118ea4de7e68def8f65d2f61f2bbb228"
+    "teachingTypeCommit": "a333aba3f6cf057ac0db68b72999656e89ce80bb"
   },
   "./三上3.6运动和能量/": {
     "id": "b62b5b8d2322a71839bb0517c4cf980e",
@@ -1401,4 +1401,5 @@ window.AIHTML_METADATA = {
     "commit": "067c4d8eac6b462bbceb9b20309f5f64c4eb1c5f"
   }
 };
+
 
