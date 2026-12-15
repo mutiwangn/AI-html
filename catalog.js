@@ -188,10 +188,10 @@
         './四上3.3声音的高低/': '教师演示',
         './四上3.3声音的高低_学生端/': '学生互动'
       };
-      function lessonTeachingBadges(resources) {
+      function lessonTeachingBadges(resources, heading) {
         var seen = {};
         function render(label) {
-          if (!label || label === '初稿' || seen[label]) return '';
+          if (!label || label === heading || label === '初稿' || seen[label]) return '';
           seen[label] = true;
           return '<span class="lesson-use-badge">' + escapeHTML(label) + '</span>';
         }
@@ -258,7 +258,7 @@
         var unitOpen = unit.number === initialUnit;
         var reviewCode = unit.number + '.R';
         var review = resourcesFor(book, reviewCode)[0];
-        var rows = review ? unit.lessons.concat([{code: reviewCode, title: review[1], review: true}]) : unit.lessons;
+        var rows = review ? unit.lessons.concat([{code: reviewCode, title: '单元复习', review: true}]) : unit.lessons;
         var unitId = 'directory-' + book.id + '-unit-' + unit.number;
         return '<details class="unit-node" data-unit="' + unit.number + '"' + (unitOpen ? ' open' : '') + '>' +
           '<summary class="unit-summary" aria-expanded="' + unitOpen + '" aria-controls="' + unitId + '">' + chevron + folder +
@@ -268,11 +268,11 @@
             rows.map(function (lesson) {
               var resources = resourcesFor(book, lesson.code);
               var lessonId = 'resources-' + book.id + '-' + lesson.code.replace('.', '-');
-              var typeBadges = lessonNetworkBadges(resources) + lessonTeachingBadges(resources);
+              var typeBadges = lessonNetworkBadges(resources) + lessonTeachingBadges(resources, lesson.review ? lesson.title : null);
               var updateBadge = lessonUpdateBadge(resources);
               return '<details class="lesson-node' + (resources.length ? ' has-resources' : '') + '" data-lesson="' + escapeHTML(lesson.code) + '">' +
                 '<summary class="lesson-summary" aria-expanded="false" aria-controls="' + lessonId + '">' +
-                  '<span class="lesson-code">' + (lesson.review ? '复习' : escapeHTML(lesson.code)) + '</span>' +
+                  '<span class="lesson-code">' + (lesson.review ? '★' : escapeHTML(lesson.code)) + '</span>' +
                   '<div class="lesson-title-group"><h4>' + escapeHTML(lesson.title) + '</h4>' +
                   (typeBadges ? '<span class="lesson-type-badges">' + typeBadges + '</span>' : '') + '</div>' +
                   '<span class="lesson-trailing">' + updateBadge +
