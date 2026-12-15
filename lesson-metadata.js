@@ -681,8 +681,12 @@ window.AIHTML_METADATA = {
   },
   "./四上3.3声音的高低/": {
     "id": "1ecf96628ac1bc598496225278f1ad5f",
-    "updatedAt": "2026-11-14T10:42:46Z",
-    "commit": "a3e66f5fcff7a9b47a6f78bc7d409e2a5f0e2db4"
+    "updatedAt": "2026-12-15",
+    "commit": "faef9df602c9d6336c2a6510402a9e68a5f7a2e6",
+    "version": "v2.0",
+    "updateSummary": "弹钢琴看音锤击弦，慢放比较两根弦的振动。给铝片、钢尺和金属管听音排序，用同一排试管吹奏和敲击。支持简谱跟弹和观察记录导出。",
+    "teachingType": "互动探究",
+    "teachingTypeCommit": "faef9df602c9d6336c2a6510402a9e68a5f7a2e6"
   },
   "./四上3.4乐器的声音变化/": {
     "id": "41b09ed14241858ff3382fe0dc7f9837",
