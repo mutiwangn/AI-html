@@ -183,6 +183,7 @@
 
       // Mark verified resource roles only; do not infer teaching uses for other lessons.
       var lessonResourceRoles = {
+        './四上2单元复习科学马拉松队医挑战/': '学生互动',
         './四上3.2声音的强弱/': '教师演示',
         './四上3.3声音的高低/': '教师演示',
         './四上3.3声音的高低_学生端/': '学生互动'
@@ -255,20 +256,23 @@
 
       function unitHTML(book, unit, initialUnit) {
         var unitOpen = unit.number === initialUnit;
+        var reviewCode = unit.number + '.R';
+        var review = resourcesFor(book, reviewCode)[0];
+        var rows = review ? unit.lessons.concat([{code: reviewCode, title: review[1], review: true}]) : unit.lessons;
         var unitId = 'directory-' + book.id + '-unit-' + unit.number;
         return '<details class="unit-node" data-unit="' + unit.number + '"' + (unitOpen ? ' open' : '') + '>' +
           '<summary class="unit-summary" aria-expanded="' + unitOpen + '" aria-controls="' + unitId + '">' + chevron + folder +
             '<h3><span class="unit-number">0' + unit.number + '</span>' + escapeHTML(unit.title) + '</h3><span class="unit-lesson-count">' + unit.lessons.length + ' 课</span>' +
           '</summary>' +
           '<div class="unit-lessons" id="' + unitId + '">' +
-            unit.lessons.map(function (lesson) {
+            rows.map(function (lesson) {
               var resources = resourcesFor(book, lesson.code);
               var lessonId = 'resources-' + book.id + '-' + lesson.code.replace('.', '-');
               var typeBadges = lessonNetworkBadges(resources) + lessonTeachingBadges(resources);
               var updateBadge = lessonUpdateBadge(resources);
               return '<details class="lesson-node' + (resources.length ? ' has-resources' : '') + '" data-lesson="' + escapeHTML(lesson.code) + '">' +
                 '<summary class="lesson-summary" aria-expanded="false" aria-controls="' + lessonId + '">' +
-                  '<span class="lesson-code">' + escapeHTML(lesson.code) + '</span>' +
+                  '<span class="lesson-code">' + (lesson.review ? '复习' : escapeHTML(lesson.code)) + '</span>' +
                   '<div class="lesson-title-group"><h4>' + escapeHTML(lesson.title) + '</h4>' +
                   (typeBadges ? '<span class="lesson-type-badges">' + typeBadges + '</span>' : '') + '</div>' +
                   '<span class="lesson-trailing">' + updateBadge +
