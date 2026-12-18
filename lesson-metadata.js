@@ -67,8 +67,22 @@ window.AIHTML_METADATA = {
   },
   "./一上2.7做个时间胶囊/": {
     "id": "4789e870c2c3f4cb26153f222688a026",
-    "updatedAt": "2026-11-14T04:49:47Z",
-    "commit": "6abc8336a1e7b2c8457a3ebd6e8ab53701820a99"
+    "updatedAt": "2026-12-18",
+    "commit": "1c0e8436f46d4edb3db1ec412ad687a2b2a5fcf9",
+    "version": "v2.0",
+    "updateSummary": "全班一起打开 3D 时间胶囊，记录现在的身体信息，推测六年级的变化，写下心愿。班名和姓名可修改，支持导出互动胶囊和纪念信图片。",
+    "teachingType": "观察记录",
+    "teachingTypeCommit": "1c0e8436f46d4edb3db1ec412ad687a2b2a5fcf9"
+  },
+  "./一上2单元工具语音输入/": {
+    "id": "24ba39295d98c77bdcf57b8d28775153",
+    "updatedAt": "2026-12-18",
+    "commit": "1c0e8436f46d4edb3db1ec412ad687a2b2a5fcf9",
+    "version": "v1.0",
+    "updateSummary": "下载 Windows 通用语音包，在本单元各课的文字框中用悬浮麦克风听写。没有文字框时，可用工具里的课堂记录板。",
+    "teachingType": "数字工具",
+    "teachingTypeCommit": "1c0e8436f46d4edb3db1ec412ad687a2b2a5fcf9",
+    "feedbackPending": true
   },
   "./一下1.1观察物体的特征/": {
     "id": "6da6b5778dd37136cc2540ecb6844d75",

@@ -143,8 +143,18 @@
           ? String(meta.teachingType) : '初稿';
       }
 
-      // Network audit: 263 distinct HTML entries; reference links are excluded.
+      // Network requirements for lessons and unit tools (reference links excluded).
       var networkRequirements = {
+  "./一上2.7做个时间胶囊/": {
+    "mode": "optional",
+    "label": "语音需联网",
+    "note": "记录、点选心愿和导出均可离线。使用 Windows 听写需联网和麦克风，语音包见本单元末尾「工具」。"
+  },
+  "./一上2单元工具语音输入/": {
+    "mode": "required-part",
+    "label": "语音需联网",
+    "note": "支持 Windows 10 / 11 系统听写，需要麦克风和网络，无需密钥。手动输入、复制与导出可离线使用。"
+  },
   "./四上2.7食物在身体里的旅行/": {
     "mode": "required-part",
     "label": "部分功能需联网",
@@ -184,6 +194,7 @@
 
       // Mark verified resource roles only; do not infer teaching uses for other lessons.
       var lessonResourceRoles = {
+        './一上2.7做个时间胶囊/': '学生互动',
         './四上2单元复习科学马拉松队医挑战/': '学生互动',
         './四上3.2声音的强弱/': '教师演示',
         './四上3.3声音的高低/': '教师演示',
