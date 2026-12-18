@@ -145,15 +145,22 @@
 
       // Network requirements for lessons and unit tools (reference links excluded).
       var networkRequirements = {
+  "./一上2.4气味告诉我们/": {
+    "mode": "optional",
+    "label": "可选语音输入",
+    "voiceTool": "./一上2单元工具语音输入/",
+    "note": "文字记录可以口述。听写需要联网和麦克风，可在本单元「工具」中选择适合的助手。"
+  },
   "./一上2.7做个时间胶囊/": {
     "mode": "optional",
-    "label": "语音需联网",
-    "note": "记录、点选心愿和导出均可离线。使用 Windows 听写需联网和麦克风，语音包见本单元末尾「工具」。"
+    "label": "可选语音输入",
+    "voiceTool": "./一上2单元工具语音输入/",
+    "note": "记录、点选心愿和导出均可离线。口述心愿需联网和麦克风，课前可以在本单元「工具」中选择助手。"
   },
   "./一上2单元工具语音输入/": {
     "mode": "required-part",
     "label": "语音需联网",
-    "note": "支持 Windows 10 / 11 系统听写，需要麦克风和网络，无需密钥。手动输入、复制与导出可离线使用。"
+    "note": "悬浮助手适用于 Windows 10 / 11（64 位）。语音识别由系统或微信输入法处理，无需密钥。记录板支持手动输入、复制与保存。"
   },
   "./四上2.7食物在身体里的旅行/": {
     "mode": "required-part",
@@ -180,7 +187,8 @@
         var info = networkRequirements[resource[4]];
         if (!info) return '';
         var badge = '<span class="network-badge network-' + info.mode + '" title="' + escapeHTML(info.note) + '">' + escapeHTML(info.label) + '</span>';
-        return detailed ? '<div class="network-notice">' + badge + '<span class="network-purpose">' + escapeHTML(info.note) + '</span></div>' : badge;
+        var extra = detailed && info.voiceTool ? ' <a class="voice-tool-link" style="color:#075494;text-decoration:underline;font-weight:bold" href="' + escapeHTML(info.voiceTool) + '">打开语音输入助手</a>' : '';
+        return detailed ? '<div class="network-notice">' + badge + '<span class="network-purpose">' + escapeHTML(info.note) + extra + '</span></div>' : badge;
       }
       function lessonNetworkBadges(resources) {
         var labels = {};

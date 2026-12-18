@@ -77,11 +77,11 @@ window.AIHTML_METADATA = {
   "./一上2单元工具语音输入/": {
     "id": "24ba39295d98c77bdcf57b8d28775153",
     "updatedAt": "2026-12-18",
-    "commit": "1c0e8436f46d4edb3db1ec412ad687a2b2a5fcf9",
-    "version": "v1.0",
-    "updateSummary": "下载 Windows 通用语音包，在本单元各课的文字框中用悬浮麦克风听写。没有文字框时，可用工具里的课堂记录板。",
+    "commit": "fdd1d441d2091d8bd6bd2f72dc0b2b60bde724a3",
+    "version": "v2.0",
+    "updateSummary": "左侧直接下载 Windows 听写助手，适合短句。右侧按教程安装微信输入法，适合长段发言与文字整理。课前任选一款，打开课件后用置顶麦克风输入。",
     "teachingType": "数字工具",
-    "teachingTypeCommit": "1c0e8436f46d4edb3db1ec412ad687a2b2a5fcf9",
+    "teachingTypeCommit": "fdd1d441d2091d8bd6bd2f72dc0b2b60bde724a3",
     "feedbackPending": true
   },
   "./一下1.1观察物体的特征/": {
