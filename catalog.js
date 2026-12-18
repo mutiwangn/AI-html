@@ -35,6 +35,7 @@
           title: book.title,
           cover: book.cover,
           lessons: book.lessons || [],
+          tools: book.tools || {},
           units: structures[book.id] ? structures[book.id].units : []
         };
         books.push(compiled);
@@ -241,7 +242,8 @@
           '<p class="resource-description"><span class="resource-summary-label">更新介绍</span>' + escapeHTML(summary) + '</p>';
       }
 
-      function resourceHTML(book, resource) {
+      function resourceHTML(book, resource, isTool) {
+        var entryText = isTool ? '打开工具' : '进入课件';
         var author = (resource[2] || '').replace(/^【|】$/g, '').trim();
         var feedback=window.AIHTMLFeedback;
         var updateMeta = (window.AIHTML_METADATA || {})[resource[4]] || {};
@@ -251,7 +253,7 @@
           resourceUpdateHTML(updateMeta, feedback, resource[4]) + '</div></div>' +
           networkBadge(resource, true) +
           '<div class="resource-bottom">'+(feedback ? feedback.render(resource[4]) : '')+
-          '<a class="lesson-open" href="' + escapeHTML(resource[4]) + '" aria-label="进入' + escapeHTML(resource[1]) + '课件">进入课件' + arrow + '</a></div></div></article>';
+          '<a class="lesson-open" href="' + escapeHTML(resource[4]) + '" aria-label="' + entryText + '：' + escapeHTML(resource[1]) + '">' + entryText + arrow + '</a></div></div></article>';
       }
 
       function unitHTML(book, unit, initialUnit) {
@@ -260,6 +262,10 @@
         var review = resourcesFor(book, reviewCode)[0];
         var rows = review ? unit.lessons.concat([{code: reviewCode, title: '单元复习', review: true}]) : unit.lessons;
         var unitId = 'directory-' + book.id + '-unit-' + unit.number;
+        var tools = book.tools[unit.number] || [];
+        var toolsHeading = unitId + '-tools';
+        var toolsHTML = tools.length ? '<section class="unit-tools" aria-labelledby="' + toolsHeading + '"><h4 id="' + toolsHeading + '">工具</h4>' +
+          tools.map(function (resource) { return resourceHTML(book, resource, true); }).join('') + '</section>' : '';
         return '<details class="unit-node" data-unit="' + unit.number + '"' + (unitOpen ? ' open' : '') + '>' +
           '<summary class="unit-summary" aria-expanded="' + unitOpen + '" aria-controls="' + unitId + '">' + chevron + folder +
             '<h3><span class="unit-number">0' + unit.number + '</span>' + escapeHTML(unit.title) + '</h3><span class="unit-lesson-count">' + unit.lessons.length + ' 课</span>' +
@@ -281,7 +287,7 @@
                 '<div class="lesson-resources" id="' + lessonId + '">' +
                   (resources.length ? resources.map(function (resource) { return resourceHTML(book, resource); }).join('') : '<p class="empty-lesson">这一课的交互课件待补充。</p>') +
                 '</div></details>';
-            }).join('') +
+            }).join('') + toolsHTML +
           '</div></details>';
       }
 
