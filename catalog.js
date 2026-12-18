@@ -263,31 +263,29 @@
         var rows = review ? unit.lessons.concat([{code: reviewCode, title: '单元复习', review: true}]) : unit.lessons;
         var unitId = 'directory-' + book.id + '-unit-' + unit.number;
         var tools = book.tools[unit.number] || [];
-        var toolsHeading = unitId + '-tools';
-        var toolsHTML = tools.length ? '<section class="unit-tools" aria-labelledby="' + toolsHeading + '"><h4 id="' + toolsHeading + '">工具</h4>' +
-          tools.map(function (resource) { return resourceHTML(book, resource, true); }).join('') + '</section>' : '';
+        if (tools.length) rows = rows.concat([{code: unit.number + '.tools', title: '工具', tool: true}]);
         return '<details class="unit-node" data-unit="' + unit.number + '"' + (unitOpen ? ' open' : '') + '>' +
           '<summary class="unit-summary" aria-expanded="' + unitOpen + '" aria-controls="' + unitId + '">' + chevron + folder +
             '<h3><span class="unit-number">0' + unit.number + '</span>' + escapeHTML(unit.title) + '</h3><span class="unit-lesson-count">' + unit.lessons.length + ' 课</span>' +
           '</summary>' +
           '<div class="unit-lessons" id="' + unitId + '">' +
             rows.map(function (lesson) {
-              var resources = resourcesFor(book, lesson.code);
+              var resources = lesson.tool ? tools : resourcesFor(book, lesson.code);
               var lessonId = 'resources-' + book.id + '-' + lesson.code.replace('.', '-');
               var typeBadges = lessonNetworkBadges(resources) + lessonTeachingBadges(resources, lesson.review ? lesson.title : null);
               var updateBadge = lessonUpdateBadge(resources);
               return '<details class="lesson-node' + (resources.length ? ' has-resources' : '') + '" data-lesson="' + escapeHTML(lesson.code) + '">' +
                 '<summary class="lesson-summary" aria-expanded="false" aria-controls="' + lessonId + '">' +
-                  '<span class="lesson-code">' + (lesson.review ? '★' : escapeHTML(lesson.code)) + '</span>' +
+                  '<span class="lesson-code">' + ((lesson.review || lesson.tool) ? '★' : escapeHTML(lesson.code)) + '</span>' +
                   '<div class="lesson-title-group"><h4>' + escapeHTML(lesson.title) + '</h4>' +
                   (typeBadges ? '<span class="lesson-type-badges">' + typeBadges + '</span>' : '') + '</div>' +
                   '<span class="lesson-trailing">' + updateBadge +
-                  (resources.length ? '<span class="resource-count" aria-label="' + resources.length + '份交互课件">' + resources.length + ' 份</span>' : '') + '</span>' + chevron +
+                  (resources.length ? '<span class="resource-count" aria-label="' + resources.length + (lesson.tool ? '项工具' : '份交互课件') + '">' + resources.length + (lesson.tool ? ' 项</span>' : ' 份</span>') : '') + '</span>' + chevron +
                 '</summary>' +
                 '<div class="lesson-resources" id="' + lessonId + '">' +
-                  (resources.length ? resources.map(function (resource) { return resourceHTML(book, resource); }).join('') : '<p class="empty-lesson">这一课的交互课件待补充。</p>') +
+                  (resources.length ? resources.map(function (resource) { return resourceHTML(book, resource, lesson.tool); }).join('') : '<p class="empty-lesson">这一课的交互课件待补充。</p>') +
                 '</div></details>';
-            }).join('') + toolsHTML +
+            }).join('') +
           '</div></details>';
       }
 
