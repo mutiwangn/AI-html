@@ -695,10 +695,10 @@ window.AIHTML_METADATA = {
   },
   "./四上3.3声音的高低/": {
     "id": "1ecf96628ac1bc598496225278f1ad5f",
-    "updatedAt": "2026-12-15",
-    "commit": "faef9df602c9d6336c2a6510402a9e68a5f7a2e6",
-    "version": "v2.0",
-    "updateSummary": "弹钢琴看音锤击弦，慢放比较两根弦的振动。给铝片、钢尺和金属管听音排序，用同一排试管吹奏和敲击。支持简谱跟弹和观察记录导出。",
+    "updatedAt": "2026-12-19",
+    "commit": "eef5c413d644b6ddaa07fc9fc693ac82acc2e3e6",
+    "version": "v2.2",
+    "updateSummary": "恢复等长薄壁长管的周向振动，修正外径越大音越低；支持管长、壁厚控制变量及双管慢放。默认隐藏字母，功能按钮分色，写实乐器结合游戏化反馈，简谱上方、演奏下方。",
     "teachingType": "互动探究",
     "teachingTypeCommit": "faef9df602c9d6336c2a6510402a9e68a5f7a2e6"
   },
