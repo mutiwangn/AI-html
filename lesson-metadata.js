@@ -394,9 +394,10 @@ window.AIHTML_METADATA = {
   },
   "./三上3.3直线运动和曲线运动/": {
     "id": "d19b7b167fd1bc069786aef9d1d03de2",
-    "updatedAt": "2026-12-07T15:13:55Z",
-    "commit": "230f8df96b33d0f0d12e4fc64025098daed11522",
-    "updateSummary": "同屏比较电梯、扶梯、汽车和秋千的路线；追踪蓝球经过直轨和弯轨的路线，再移动接球筒、调节速度，验证小球从桌边滚落的猜想。",
+    "updatedAt": "2026-12-21",
+    "commit": "64d2609fc81bf429806d4245a4c0b1b10ab7d8b3",
+    "version": "v2.0",
+    "updateSummary": "斯诺克探究台：击球、绕障，比较直轨、弯轨和反弹路线；拖筒接球，逐帧观察离桌后的球心轨迹，支持本地视频等时叠影。",
     "teachingType": "互动探究",
     "teachingTypeCommit": "230f8df96b33d0f0d12e4fc64025098daed11522"
   },
