@@ -740,9 +740,12 @@ window.AIHTML_METADATA = {
   },
   "./四上3.7声音的传播/": {
     "id": "5a95be508f02f23f3e0ad106dcb1bf44",
-    "updatedAt": "2026-11-30T01:02:37Z",
-    "commit": "3621cd2bfbba4d873cc30acae618943cf793f833",
-    "updateSummary": "v2.0：听鼓观察八个方位并自由画图；并排对照轻抓桌面、音叉入水、钟罩抽气的实物观察与模型；分步制作土电话，比较松紧和捏线。"
+    "updatedAt": "2026-12-22",
+    "commit": "9ae830e417b8ca724961c29034c2688588f5c617",
+    "version": "v5.0",
+    "teachingType": "实验操作",
+    "teachingTypeCommit": "9ae830e417b8ca724961c29034c2688588f5c617",
+    "updateSummary": "自主操作实验室 v5.0，亲手敲鼓、抓挠木桌、调节音叉入水深度。换耳位重放同一动作，跟随振动观察传声与听觉路径，探索真空钟罩和土电话。"
   },
   "./四上3.8保护听力/": {
     "id": "e0ce3eef40cdae005cff9e2a72dd9e92",
