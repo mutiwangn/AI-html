@@ -706,6 +706,8 @@ window.AIHTML_METADATA = {
     "teachingTypeCommit": "faef9df602c9d6336c2a6510402a9e68a5f7a2e6"
   },
   "./四上3.4乐器的声音变化/三维演奏室.html": {
+    "id": "8a1a2d1e22c34145b8427c3c42e7a46e",
+    "feedbackPending": true,
     "updatedAt": "2026-12-22",
     "commit": "ba3923b46053418f7d6936c97b42cd600757c731",
     "version": "v2.2",
