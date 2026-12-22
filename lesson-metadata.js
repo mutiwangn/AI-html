@@ -723,9 +723,12 @@ window.AIHTML_METADATA = {
   },
   "./四上3.5设计我们的乐器/": {
     "id": "234b95242eee02a7c22156758211ce67",
-    "updatedAt": "2026-12-08T08:22:32Z",
-    "commit": "5a99557d2c34b1b4d5195c458359a27734c9bb6d",
-    "updateSummary": "v2.0 平面设计室：明确设计需求和评价，支持十种材料自由拼搭、手绘标注、结构冲突与固定缺失定位；同图生成可旋转三维模型并试听，导出制作图及可编辑作品。"
+    "updatedAt": "2026-12-22",
+    "commit": "b6c2213a5c6d3053ecea75b2159a61b15fdedaa2",
+    "version": "v3.0",
+    "teachingType": "工程设计",
+    "teachingTypeCommit": "b6c2213a5c6d3053ecea75b2159a61b15fdedaa2",
+    "updateSummary": "生活材料设计室 v3.0，选拨动、吹奏或敲击，比较 12 种材料的模拟音色，调整结构和固定方式，试奏并导出基础设计图与工程详图。"
   },
   "./四上3.6改进我们的乐器/": {
     "id": "9c0a3bad86a7dbcaaa8e458244dec60e",
