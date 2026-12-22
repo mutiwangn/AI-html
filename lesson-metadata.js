@@ -705,6 +705,13 @@ window.AIHTML_METADATA = {
     "teachingType": "互动探究",
     "teachingTypeCommit": "faef9df602c9d6336c2a6510402a9e68a5f7a2e6"
   },
+  "./四上3.4乐器的声音变化/三维演奏室.html": {
+    "updatedAt": "2026-12-22",
+    "commit": "ba3923b46053418f7d6936c97b42cd600757c731",
+    "version": "v2.2",
+    "updateSummary": "三维演奏室 v2.2：吉他琴弦特写与慢放，支持按弦位置、松紧和拨弦力度的 A/B 对比；保留排箫、古乐馆与简谱演奏。",
+    "teachingType": "互动探究"
+  },
   "./四上3.4乐器的声音变化/": {
     "id": "41b09ed14241858ff3382fe0dc7f9837",
     "updatedAt": "2026-11-29T09:44:33Z",
