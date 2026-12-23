@@ -994,8 +994,8 @@ window.AIHTML_METADATA = {
   },
   "./五上4.2火山喷发对地表的作用/": {
     "id": "11139364e21773b782eed9385afc75d0",
-    "updatedAt": "2026-11-14T05:13:34Z",
-    "commit": "f713739ff2a05e831f43a34a2cba5375f0cb3037"
+    "updatedAt": "2026-12-23T14:29:39Z",
+    "commit": "57be654e0486ca5588ba6e00cb1d329d6846b0fc"
   },
   "./五上4.3地震对地表的作用/": {
     "id": "53ecfd4400bf3f656eeb126e4343bac3",
