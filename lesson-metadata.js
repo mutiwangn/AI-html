@@ -989,8 +989,8 @@ window.AIHTML_METADATA = {
   },
   "./五上4.1地球的表面/": {
     "id": "30f62b0ecaae2a21851367d9355c9b9d",
-    "updatedAt": "2026-11-14T05:37:33Z",
-    "commit": "7b3fff959413c87184460ae6b6f25f05722df71d"
+    "updatedAt": "2026-12-23T09:56:08Z",
+    "commit": "a392deb5682cbd94ee9b6b95836c07d201eb0940"
   },
   "./五上4.2火山喷发对地表的作用/": {
     "id": "11139364e21773b782eed9385afc75d0",
