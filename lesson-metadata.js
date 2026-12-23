@@ -749,12 +749,12 @@ window.AIHTML_METADATA = {
   },
   "./四上3.8保护听力/": {
     "id": "e0ce3eef40cdae005cff9e2a72dd9e92",
-    "updatedAt": "2026-12-10T08:57:04Z",
-    "commit": "e6faa2a6b84450ba06c583b674166ba6e6d60bd8",
-    "version": "2.0",
-    "updateSummary": "新增外耳、中耳、内耳及逐结构透明聚焦；追踪声波到神经信号，比较五类结构故障、强声与持续噪声，保留保护方案和实测记录。",
+    "updatedAt": "2026-12-23T02:09:16Z",
+    "commit": "8cde7ed0c8ee6b757285fcbb9dfb299e08261635",
+    "version": "3.2",
+    "updateSummary": "人耳实验室 v3.2，旋转三维人耳，逐个观察结构。追踪振动和神经信号，同步比较八种听觉情形，在生活场景中探究距离、音量和时长的影响。",
     "teachingType": "互动探究",
-    "teachingTypeCommit": "e6faa2a6b84450ba06c583b674166ba6e6d60bd8"
+    "teachingTypeCommit": "8cde7ed0c8ee6b757285fcbb9dfb299e08261635"
   },
   "./四下3.2点亮小灯泡/": {
     "id": "da31ea25e68ed82147b8a37121756472",
