@@ -91,7 +91,7 @@
         var bookHref = '#book-' + book.id;
         return '<article class="book-entry" data-book="' + book.id + '">' +
           '<a class="book-cover-link" id="cover-link-' + book.id + '" data-book-link href="' + bookHref + '" aria-label="展开' + escapeHTML(book.title) + '的单元与课时">' +
-            '<img src="' + escapeHTML(book.cover) + '" alt="' + escapeHTML(book.title) + '《科学》教材封面" width="520" height="735" decoding="async">' +
+            '<img src="' + escapeHTML(book.cover) + '" alt="' + escapeHTML(book.title) + '《科学》教材封面" width="520" height="735" decoding="async" loading="lazy">' +
           '</a>' +
           '<div class="book-heading"><h2><a id="grade-link-' + book.id + '" data-book-link href="' + bookHref + '">' + escapeHTML(book.title.replace(/[上下]册$/, '')) + '</a></h2>' +
             '</div>' +
@@ -255,15 +255,6 @@
         nextButton.title = after ? after.title : '已到最后一册';
       }
 
-      function animateBookChange(fromBook, toBook) {
-        var direction = parseInt(toBook.id, 10) > parseInt(fromBook.id, 10) ? 'next' : 'prev';
-        focusLayout.className = focusLayout.className.replace(' is-switching', '');
-        focusLayout.setAttribute('data-slide', direction);
-        /* 同方向连续切换时，强制从第一帧重新播放。 */
-        focusLayout.offsetWidth;
-        focusLayout.className += ' is-switching';
-      }
-
       function measureChrome() {
         var root = document.documentElement;
         root.style.setProperty('--header-size', document.querySelector('.site-header').offsetHeight + 'px');
@@ -302,8 +293,7 @@
             renderFocus(book, requestedUnit);
           }
           updateBookNavigation(book);
-          if (previousBook && previousBook.id !== book.id) animateBookChange(previousBook, book);
-          else if (!previousBook) {
+          if (!previousBook || previousBook.id !== book.id) {
             focusLayout.className = focusLayout.className.replace(' is-switching', '');
             focusLayout.removeAttribute('data-slide');
           }
